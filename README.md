@@ -2,8 +2,6 @@
 
 RPower est un projet de jeu développé en **.NET, C# et XAML**, réalisé par trois jeunes développeurs dans le cadre de leur première année de **BUT Informatique** à l'**UCA**. Ce projet a pour objectif de permettre aux étudiants de développer leurs compétences en programmation tout en créant un jeu unique et interactif.
 
----
-
 ## Concept du jeu
 
 RPower est une version **personnalisée du célèbre jeu Puissance 4**. Le jeu intègre :
@@ -14,16 +12,12 @@ RPower est une version **personnalisée du célèbre jeu Puissance 4**. Le jeu i
 
 Le projet est à la fois un exercice technique et une opportunité de créativité pour les étudiants, qui peuvent expérimenter avec de nouvelles mécaniques de jeu.
 
----
-
 ## Technologies utilisées
 
 - **Langage :** C#
 - **Framework :** .NET
 - **Interface utilisateur :** XAML
 - **Gestion du projet :** Git
-
----
 
 ## Objectifs pédagogiques
 
@@ -32,8 +26,6 @@ Le projet est à la fois un exercice technique et une opportunité de créativit
 - Travailler en équipe sur un projet réel de développement logiciel.
 - Ajouter des fonctionnalités innovantes tout en respectant des règles existantes.
 - Améliorer les compétences en logique, algorithmes et design d’interface.
-
----
 
 ## Liens Utiles
 
