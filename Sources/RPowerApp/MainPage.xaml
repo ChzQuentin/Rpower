@@ -17,6 +17,10 @@
                 Text="Hi Everybody!"
                 Style="{StaticResource Headline}"
                 SemanticProperties.HeadingLevel="Level1" />
+            <Label
+                Text="Hi Everybody!"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
 
             <Label
                 Text="Welcome to RPower&#10;The Best Connect 4 App"
