@@ -21,7 +21,7 @@ Le projet est à la fois un exercice technique et une opportunité de créativit
 - **Langage :** C#
 - **Framework :** .NET
 - **Interface utilisateur :** XAML
-- **Gestion du projet :** Git (optionnel selon votre workflow)
+- **Gestion du projet :** Git
 
 ---
 
@@ -31,4 +31,4 @@ Le projet est à la fois un exercice technique et une opportunité de créativit
 - Concevoir et développer une interface graphique interactive.
 - Travailler en équipe sur un projet réel de développement logiciel.
 - Ajouter des fonctionnalités innovantes tout en respectant des règles existantes.
-- Améliorer les compétences en **logique, algorithmes et design d’interface**.
+- Améliorer les compétences en logique, algorithmes et design d’interface.
