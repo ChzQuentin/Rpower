@@ -8,27 +8,59 @@
         <VerticalStackLayout
             Padding="30,0"
             Spacing="25">
-            <!--<Label
-                Text="Hi Everybody!"
-                Style="{StaticResource Headline}"
-                SemanticProperties.HeadingLevel="Level1" />-->
-            <!--<Label
-                Text="Hi Everybody!"
-                Style="{StaticResource Headline}"
-                SemanticProperties.HeadingLevel="Level1" />-->
+            <!--<Image
+                Source="connect4.jpg"
+                HeightRequest="185"
+                Aspect="AspectFit"
+                SemanticProperties.Description="dot net bot in a hovercraft number nine" />
 
-            <!--<Label
+            <Label
+                Text="Hi Everybody!"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+            <Label
+                Text="Hi Everybody!"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
                 Text="Welcome to RPower&#10;The Best Connect 4 App"
                 Style="{StaticResource SubHeadline}"
                 SemanticProperties.HeadingLevel="Level2"
                 SemanticProperties.Description="Welcome to dot net Multi platform App U I" />-->
 
-            <!--<Button
-                x:Name="CounterBtn"
-                Text="Click me" 
-                SemanticProperties.Hint="Counts the number of times you click"
-                Clicked="OnCounterClicked"
-                HorizontalOptions="Fill" />-->
+            <AbsoluteLayout>
+                <Button
+                    AbsoluteLayout.LayoutBounds="125, 130, 165, 70"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="Transparent"
+                    BorderColor="White"
+                    BorderWidth="2"/>
+                <Button
+                    AbsoluteLayout.LayoutBounds="325, 130, 155, 70"
+                    AbsoluteLayout.LayoutFlags="None" 
+                    BackgroundColor="Transparent"
+                    BorderColor="White"
+                    BorderWidth="2"/>
+                <Button
+                    AbsoluteLayout.LayoutBounds="140, 225, 135, 70"
+                    AbsoluteLayout.LayoutFlags="None"
+                    BackgroundColor="Transparent"
+                    BorderColor="White"
+                    BorderWidth="2"/>
+                <Button
+                    AbsoluteLayout.LayoutBounds="340, 225, 130, 70"
+                    AbsoluteLayout.LayoutFlags="None" 
+                    BackgroundColor="Transparent"
+                    BorderColor="White"
+                    BorderWidth="2"/>
+                <Button
+                    AbsoluteLayout.LayoutBounds="850, 400, 60, 70"
+                    AbsoluteLayout.LayoutFlags="None" 
+                    BackgroundColor="Transparent"
+                    BorderColor="White"
+                    BorderWidth="2"/>
+            </AbsoluteLayout>
 
         </VerticalStackLayout>
     </ScrollView>
