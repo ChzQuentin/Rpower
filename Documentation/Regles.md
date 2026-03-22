@@ -27,7 +27,7 @@ RPower est basé sur le **jeu classique Puissance 4**, avec quelques éléments 
 
 Pour rendre chaque partie unique, des événements aléatoires peuvent survenir à chaque tour.  
 
-- **Probabilité** : chaque tour, un événement peut survenir selon une probabilité définie (par exemple 30%).  
+- **Probabilité** : chaque tour, il y a 30% de chance que survienne un évènement.  
 - **Effets** : un événement peut affecter le plateau, un joueur ou les deux, et durer un ou plusieurs tours.
 
 ### Événements environnementaux
