@@ -54,7 +54,7 @@ L’ambiance est :
 - Métallique
 - Oppressante
 
-Le style graphique est en pixel art, pour une question de simplicité et favorisant l’immersion.
+Le style graphique est en pixel art pour une question de simplicité de design.
 
 ### Particularité du gameplay
 En plus des règles classiques du Puissance 4, des **événements aléatoires** (d'où RPower pour RandomPower) viendront perturber les parties.
