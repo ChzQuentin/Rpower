@@ -32,7 +32,7 @@ L’objectif est de transformer un jeu classique en une expérience originale en
 
 ## 3. Présentation du jeu
 
-RPower est une version revisitée du **Puissance 4**, enrichie par des mécaniques et une ambiance immersive.
+RPower est une version du Puissance 4 amélioré par de nouvelles mécaniques et une ambiance immersive.
 
 ### Modes de jeu
 - Joueur vs Joueur (local)
@@ -58,9 +58,7 @@ L’ambiance est :
 Le style graphique est en pixel art, pour une question de simplicité et favorisant l’immersion.
 
 ### Particularité du gameplay
-En plus des règles classiques du Puissance 4, des **événements aléatoires** viendront perturber les parties :
-- Cases inutilisables
-- Déplacement de jeton
+En plus des règles classiques du Puissance 4, des **événements aléatoires** (d'où RPower pour RandomPower) viendront perturber les parties.
 
 ## 4. Objectifs de l’application
 Le projet poursuit plusieurs objectifs :
@@ -69,11 +67,11 @@ Le projet poursuit plusieurs objectifs :
 - Apprendre à développer une application complète
 - Travailler l’architecture et l’organisation du code
 - Maîtriser l’environnement **.NET / C# / XAML**
-- Créer une **interface utilisateur fluide (UX)**
+- Créer une **UX fluide**
 
 ### Objectifs produit
 - Concevoir un jeu Puissance 4 unique
-- Proposer une expérience différenciante des autres
+- Proposer une expérience immersive
 
 ### Objectifs organisationnels
 - Simuler le fonctionnement d’une startup

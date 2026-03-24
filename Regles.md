@@ -11,10 +11,10 @@ RPower est basé sur le **Puissance 4**, avec quelques éléments uniques pour r
 
 ### Déroulement d’une partie
 
-1. Les joueurs jouent à tour de rôle.
-2. À son tour, un joueur choisit une colonne et y insère un pion.
-3. Le pion tombe jusqu’à la position la plus basse disponible dans la colonne.
-4. Le tour passe ensuite à l’autre joueur.
+- Les joueurs jouent à tour de rôle.
+- À son tour, un joueur choisit une colonne et y insère un pion.
+- Le pion tombe jusqu’à la position la plus basse disponible dans la colonne.
+- Le tour passe ensuite à l’autre joueur.
 
 ### Règles importantes
 
@@ -60,12 +60,12 @@ Pour rendre chaque partie unique, des événements aléatoires peuvent survenir 
 
 ## 3. Gestion des pions et événements
 
-- Un événement peut **déplacer ou détruire des pions** selon son effet.
+- Un événement peut déplacer ou détruire des pions selon son effet.
 - Si une case affectée est vide, l’événement n’a aucun impact.
-- Un événement ne valide pas directement un alignement de pions. L’alignement est vérifié **après le tour complet du joueur**.
+- Un événement ne valide pas directement un alignement de pions. L’alignement est vérifié après le tour complet du joueur.
 
 ## 4. Fin de partie
 
-- Un joueur gagne si il aligne 4 pions.
+- Un joueur gagne si il aligne 4 pions, il récupère une victoire dans les scores.
 - Dans le cas ou la grille est entièrement rempli, il y a match nul donc on lance un évènement correspondant pour relancer la partie jusqu'à ce qu'il y ait un gagnant.
 - Le personnage du joueur qui perd subit une animation où l’adversaire le neutralise.
