@@ -42,9 +42,8 @@ RPower est une version du Puissance 4 amélioré par de nouvelles mécaniques :
 - Historique des parties
 - Ajout et classement des joueurs
 
-### Fonctionnalités facultatives
+### Ajout personnel
 - Système de replay des parties
-- Difficultés variables (Easy, Medium, Hard)
 
 ### Univers
 Le jeu se déroule dans un paquebot abandonné, où des combats à mort ont lieu entre différents groupes.
@@ -105,7 +104,7 @@ RPower se distingue des autres Puissance 4 par :
 
 ### Identité unique
 - Univers sombre et original dans un paquebot abandonné
-- Thématique forte :
+- Thématique :
   > *"CONNECT 4 OR DIE"*
 
 ### Innovations de gameplay
