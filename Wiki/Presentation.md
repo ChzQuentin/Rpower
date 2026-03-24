@@ -31,20 +31,19 @@ Ce choix repose sur plusieurs éléments :
 L’objectif est de transformer un jeu classique en une expérience originale en y ajoutant de nouvelles règles. Le jeu sera développé en local uniquement, sans mode en ligne, afin de rester cohérent avec les contraintes de temps et de complexité.
 
 ## 3. Présentation du jeu
-
-RPower est une version du Puissance 4 amélioré par de nouvelles mécaniques et une ambiance immersive.
+RPower est une version du Puissance 4 amélioré par de nouvelles mécaniques :
 
 ### Modes de jeu
 - Joueur vs Joueur
 - Joueur vs Bot
 
 ### Fonctionnalités principales
-- Sauvegarde et restauration (persistance au démarage de l'application)
-- Système de replay de partie
+- Sauvegarde et restauration (persistance au redémarage de l'application)
 - Historique des parties
-- Classement des joueurs
+- Ajout et classement des joueurs
 
 ### Fonctionnalités facultatives
+- Système de replay de partie
 - difficultés variables (Easy, Medium, Hard)
 
 ### Univers
