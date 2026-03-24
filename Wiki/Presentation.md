@@ -1,4 +1,4 @@
-# Présentation du projet — RPower
+# Présentation — RPower
 
 ## 1. Contexte
 
@@ -38,13 +38,13 @@ RPower est une version du Puissance 4 amélioré par de nouvelles mécaniques :
 - Joueur vs Bot
 
 ### Fonctionnalités principales
-- Sauvegarde et restauration (persistance au redémarage de l'application)
+- Sauvegarde et restauration des parties (persistance au redémarage de l'application)
 - Historique des parties
 - Ajout et classement des joueurs
 
 ### Fonctionnalités facultatives
-- Système de replay de partie
-- difficultés variables (Easy, Medium, Hard)
+- Système de replay des parties
+- Difficultés variables (Easy, Medium, Hard)
 
 ### Univers
 Le jeu se déroule dans un paquebot abandonné, où des combats à mort ont lieu entre différents groupes.

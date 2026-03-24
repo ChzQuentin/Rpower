@@ -1,4 +1,4 @@
-# Règles du jeu
+# Règles — RPower
 
 ## 1. Règles générales
 
