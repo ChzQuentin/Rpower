@@ -2,7 +2,7 @@
 
 ## 1. Contexte
 
-Le projet **RPower** est développé dans le cadre d’une évaluation de semestre du BUT Informatique. Il est réalisé sur une durée de deux mois par une équipe de trois développeurs juniors : Axel, Rayane et Quentin.
+Le projet **RPower** est développé dans le cadre d’une évaluation de semestre du BUT Informatique. Il est réalisé sur une durée de deux mois par une équipe de trois développeurs juniors : Quentin Cheze, Axel de Gouyon et Rayane Briki.
 
 Le projet suit une organisation en plusieurs jalons :
 
@@ -28,12 +28,7 @@ Ce choix repose sur plusieurs éléments :
 - Fort potentiel d’évolution
 - Possibilités de personnalisation souvent sous-exploitées
 
-L’objectif est de transformer un jeu classique en une expérience originale en y ajoutant :
-- De nouvelles règles
-- Une complexité accrue
-- Une identité forte
-
-Le jeu sera développé en local uniquement, sans mode en ligne, afin de rester cohérent avec les contraintes de temps et de complexité.
+L’objectif est de transformer un jeu classique en une expérience originale en y ajoutant de nouvelles règles. Le jeu sera développé en local uniquement, sans mode en ligne, afin de rester cohérent avec les contraintes de temps et de complexité.
 
 ## 3. Présentation du jeu
 
@@ -44,11 +39,15 @@ RPower est une version revisitée du **Puissance 4**, enrichie par des mécaniqu
 - Joueur vs IA (intelligence artificielle basique)
 
 ### Fonctionnalités principales
-- Système de replay de partie (persistance au démarage de l'application)
+- Sauvegarde et restauration (persistance au démarage de l'application)
+- Système de replay de partie
 - Historique des parties
 - Classement des joueurs
 
-### Univers et direction artistique
+### Fonctionnalités facultatives
+- difficultés variables (Easy, Medium, Hard)
+
+### Univers
 Le jeu se déroule dans un paquebot abandonné, où des combats à mort ont lieu entre différents groupes.
 
 L’ambiance est :
@@ -89,7 +88,7 @@ On peut proposer de nombreuses possibilités d’évolution :
 
 ### Améliorations du gameplay
 - IA avancée (intégration de modèles type LLM)
-- Nouvelles variantes de jeu (2v2, difficultés variables)
+- 2v2
 
 ### Fonctionnalités sociales
 - Chat entre joueurs
