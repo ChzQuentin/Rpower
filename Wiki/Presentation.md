@@ -35,8 +35,8 @@ L’objectif est de transformer un jeu classique en une expérience originale en
 RPower est une version du Puissance 4 amélioré par de nouvelles mécaniques et une ambiance immersive.
 
 ### Modes de jeu
-- Joueur vs Joueur (local)
-- Joueur vs IA (intelligence artificielle basique)
+- Joueur vs Joueur
+- Joueur vs Bot
 
 ### Fonctionnalités principales
 - Sauvegarde et restauration (persistance au démarage de l'application)
