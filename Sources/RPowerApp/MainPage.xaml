@@ -29,9 +29,10 @@
                 SemanticProperties.HeadingLevel="Level2"
                 SemanticProperties.Description="Welcome to dot net Multi platform App U I" />-->
 
-            <AbsoluteLayout>
-                <Button
-                    AbsoluteLayout.LayoutBounds="125, 130, 165, 70"
+            <!--<AbsoluteLayout>
+
+                    <Button
+                        AbsoluteLayout.LayoutBounds="125, 130, 165, 70"
                     AbsoluteLayout.LayoutFlags="None"
                     BackgroundColor="Transparent"
                     BorderColor="White"
@@ -41,7 +42,7 @@
                     AbsoluteLayout.LayoutFlags="None" 
                     BackgroundColor="Transparent"
                     BorderColor="White"
-                    BorderWidth="2"/>
+                    BorderWidth="2"/> 
                 <Button
                     AbsoluteLayout.LayoutBounds="140, 225, 135, 70"
                     AbsoluteLayout.LayoutFlags="None"
@@ -60,7 +61,17 @@
                     BackgroundColor="Transparent"
                     BorderColor="White"
                     BorderWidth="2"/>
-            </AbsoluteLayout>
+            </AbsoluteLayout>-->
+            <Grid>
+                <AbsoluteLayout>
+                    <Button x:Name="btn1"
+                        AbsoluteLayout.LayoutBounds="125, 130, 165, 70"
+                        AbsoluteLayout.LayoutFlags="None"
+                        BackgroundColor="Transparent"
+                        BorderColor="White"
+                        BorderWidth="2" />
+                </AbsoluteLayout>
+            </Grid>
 
         </VerticalStackLayout>
     </ScrollView>
