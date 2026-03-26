@@ -2,7 +2,7 @@
 
 RPower est un projet de jeu développé en **.NET, C# et XAML**, réalisé par trois jeunes développeurs : Quentin Cheze, Axel de Gouyon et Rayane Briki.  
 Ce projet a pour objectif de nous permettre de développer nos compétences en programmation tout en créant un jeu intéressant.
-[Lien vers le wiki](https://codefirst.iut.uca.fr/gitlab/IUT_INF63/2026_1A_G12_MAUI/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/-/wikis/home)
+
 ## Concept du jeu
 
 RPower est une version **personnalisée du célèbre jeu Puissance 4**. Le jeu intègre :
@@ -30,6 +30,7 @@ Le projet est à la fois un exercice technique et une opportunité de créativit
 
 ## Liens Utiles
 
-- https://docs.google.com/document/d/1GuUp4D5FE-QprDnrQWEZd83SfGIGmkZct9yPM5f8ljw/edit?usp=sharing
-- https://www.notion.so/IHM-Puissance-4-3260c924b97280c185d0cc36e923df33?source=copy_link
-- https://codefirst.iut.uca.fr/kubernetes/iut-inf63-mchcoursdoc/dotnet-csharp-maui/fr/
+- [Wiki](https://codefirst.iut.uca.fr/gitlab/IUT_INF63/2026_1A_G12_MAUI/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/-/wikis/home)
+- [Google Document](https://docs.google.com/document/d/1GuUp4D5FE-QprDnrQWEZd83SfGIGmkZct9yPM5f8ljw/edit?usp=sharing)
+- [Notion](https://www.notion.so/IHM-Puissance-4-3260c924b97280c185d0cc36e923df33?source=copy_link)
+- [Documentation](https://codefirst.iut.uca.fr/kubernetes/iut-inf63-mchcoursdoc/dotnet-csharp-maui/fr/)
