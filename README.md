@@ -31,6 +31,3 @@ Le projet est à la fois un exercice technique et une opportunité de créativit
 ## Liens Utiles
 
 - [Wiki](https://codefirst.iut.uca.fr/gitlab/IUT_INF63/2026_1A_G12_MAUI/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/-/wikis/home)
-- [Google Document](https://docs.google.com/document/d/1GuUp4D5FE-QprDnrQWEZd83SfGIGmkZct9yPM5f8ljw/edit?usp=sharing)
-- [Notion](https://www.notion.so/IHM-Puissance-4-3260c924b97280c185d0cc36e923df33?source=copy_link)
-- [Documentation](https://codefirst.iut.uca.fr/kubernetes/iut-inf63-mchcoursdoc/dotnet-csharp-maui/fr/)
