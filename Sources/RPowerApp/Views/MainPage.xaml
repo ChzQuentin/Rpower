@@ -22,12 +22,13 @@
                 BorderColor="#A9A9A9"
                 BorderWidth="1"/>
 
-            <Button
+                <Button Text="RULES"
                 AbsoluteLayout.LayoutBounds="0.18, 16, 165, 90"
                 AbsoluteLayout.LayoutFlags="PositionProportional"
                 BackgroundColor="#1A1A1A"
                 BorderColor="#A9A9A9"
-                BorderWidth="1"/>
+                BorderWidth="1"
+                Clicked="OnRulesClicked"/>
 
             <Button Text="SCORE"                
                 AbsoluteLayout.LayoutBounds="0.45, 16, 165, 90"
