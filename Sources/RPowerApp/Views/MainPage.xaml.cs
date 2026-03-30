@@ -7,6 +7,10 @@ public partial class MainPage : ContentPage
         InitializeComponent();
     }
 
+    private async void OnCreditClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(CreditPage));
+    }
     private async void OnScoreClicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(ScorePage));
