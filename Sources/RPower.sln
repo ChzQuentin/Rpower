@@ -5,6 +5,8 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RPowerApp", "RPowerApp\RPowerApp.csproj", "{65D56697-C778-4E11-9ED1-446A7FF11C4E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ModelLib", "ModelLib\ModelLib.csproj", "{15B25C35-1A82-4F83-B782-D8210462AD5F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,18 @@ Global
 		{65D56697-C778-4E11-9ED1-446A7FF11C4E}.Release|x64.Build.0 = Release|Any CPU
 		{65D56697-C778-4E11-9ED1-446A7FF11C4E}.Release|x86.ActiveCfg = Release|Any CPU
 		{65D56697-C778-4E11-9ED1-446A7FF11C4E}.Release|x86.Build.0 = Release|Any CPU
+		{15B25C35-1A82-4F83-B782-D8210462AD5F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{15B25C35-1A82-4F83-B782-D8210462AD5F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{15B25C35-1A82-4F83-B782-D8210462AD5F}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{15B25C35-1A82-4F83-B782-D8210462AD5F}.Debug|x64.Build.0 = Debug|Any CPU
+		{15B25C35-1A82-4F83-B782-D8210462AD5F}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{15B25C35-1A82-4F83-B782-D8210462AD5F}.Debug|x86.Build.0 = Debug|Any CPU
+		{15B25C35-1A82-4F83-B782-D8210462AD5F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{15B25C35-1A82-4F83-B782-D8210462AD5F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{15B25C35-1A82-4F83-B782-D8210462AD5F}.Release|x64.ActiveCfg = Release|Any CPU
+		{15B25C35-1A82-4F83-B782-D8210462AD5F}.Release|x64.Build.0 = Release|Any CPU
+		{15B25C35-1A82-4F83-B782-D8210462AD5F}.Release|x86.ActiveCfg = Release|Any CPU
+		{15B25C35-1A82-4F83-B782-D8210462AD5F}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
