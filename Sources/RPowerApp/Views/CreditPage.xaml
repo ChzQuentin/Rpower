@@ -3,10 +3,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RPowerApp.Views.CreditPage"
              Title="CreditPage">
+
     <VerticalStackLayout>
-        <Label 
+        <Label
             Text="Credit"
-            VerticalOptions="Center" 
+            VerticalOptions="Center"
             HorizontalOptions="Center" />
     </VerticalStackLayout>
 </ContentPage>

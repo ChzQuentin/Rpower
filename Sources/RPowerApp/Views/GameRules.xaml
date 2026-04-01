@@ -42,7 +42,7 @@
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="6"/>
                     </Border.StrokeShape>
-                    <Image Source="logo.jpg" Aspect="AspectFit"/>
+                    <Image Source="logo.png" Aspect="AspectFit"/>
                 </Border>
 
                 <Label Text="1. General Rules"
@@ -145,7 +145,6 @@
                             BorderWidth="1"
                             TextColor="White"
                             FontSize="16"
-                            HorizontalOptions="EndAndExpand"
                             WidthRequest="100"
                             HeightRequest="45"/>
                 </HorizontalStackLayout>
