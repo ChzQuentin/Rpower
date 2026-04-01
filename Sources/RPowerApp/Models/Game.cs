@@ -1,15 +1,11 @@
-namespace RPowerApp.Models;
+using System;
+using System.Collections.Generic;
+using System.Text;
 
-public class Game : ContentPage
+namespace RPowerApp.Models
 {
-	public Game()
-	{
-		Content = new VerticalStackLayout
-		{
-			Children = {
-				new Label { HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, Text = "Welcome to .NET MAUI!"
-				}
-			}
-		};
-	}
+    internal class Game
+    {
+        public int sample;
+    }
 }

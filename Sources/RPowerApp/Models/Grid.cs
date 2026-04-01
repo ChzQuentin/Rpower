@@ -1,15 +1,11 @@
-namespace RPowerApp.Models;
+using System;
+using System.Collections.Generic;
+using System.Text;
 
-public class Grid : ContentPage
+namespace RPowerApp.Models
 {
-	public Grid()
-	{
-		Content = new VerticalStackLayout
-		{
-			Children = {
-				new Label { HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, Text = "Welcome to .NET MAUI!"
-				}
-			}
-		};
-	}
+    internal class Grid
+    {
+        public int sample;
+    }
 }
