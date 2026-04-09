@@ -4,8 +4,7 @@ using System.Text;
 
 namespace RPowerApp.Model
 {
-    public class Player
+    internal class Player
     {
-       
     }
 }

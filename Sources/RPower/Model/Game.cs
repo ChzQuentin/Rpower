@@ -2,11 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-
 namespace RPowerApp.Model
 {
-    public class Game
+    internal class Game
     {
-       
     }
 }
