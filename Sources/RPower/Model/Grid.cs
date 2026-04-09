@@ -1,4 +1,5 @@
 ﻿using Model;
+using RPowerApp.Model;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -15,7 +16,7 @@ namespace RPowerApp.Models
      
         private Pawn[,] pawns;
 
-        public Grid()
+        public Grid(int COLS ,int  ROWS)
         {
             
             this.pawns = new Pawn[COLS, ROWS];
