@@ -2,9 +2,11 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace RPowerApp.Model
+namespace RPowerApp.Models
 {
-    internal class Colors
+    public enum Colors
     {
+        BLACK,
+        WHITE,
     }
 }
