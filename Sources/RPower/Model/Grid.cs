@@ -1,11 +1,11 @@
-﻿using Model;
+﻿
 using RPowerApp.Model;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Text;
 
-namespace RPowerApp.Models
+namespace RPowerApp.Model
 {
     public class Grid
     {

@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.4.11626.88
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RPowerApp", "RPowerApp.csproj", "{22109FD9-D8CC-BFC6-B8BA-75CF63C4F05F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TESTE", "..\TESTE\TESTE.csproj", "{4BAA4941-0602-4306-814E-26BBFC9972F9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{22109FD9-D8CC-BFC6-B8BA-75CF63C4F05F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22109FD9-D8CC-BFC6-B8BA-75CF63C4F05F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22109FD9-D8CC-BFC6-B8BA-75CF63C4F05F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22109FD9-D8CC-BFC6-B8BA-75CF63C4F05F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4BAA4941-0602-4306-814E-26BBFC9972F9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4BAA4941-0602-4306-814E-26BBFC9972F9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4BAA4941-0602-4306-814E-26BBFC9972F9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4BAA4941-0602-4306-814E-26BBFC9972F9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {65E9FD54-3A52-4FBE-97A8-B9762A999525}
+	EndGlobalSection
+EndGlobal
