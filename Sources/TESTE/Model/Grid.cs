@@ -48,5 +48,19 @@ namespace RPowerApp.Model
         {
             return pawns;
         }
+        public bool IsGridFull()
+        {
+            for (int y = 0; y < 6; y++)
+            {
+                for (int x = 0; x < 7; x++)
+                {
+                    if (Get(x, y) == null)
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
     }
 }

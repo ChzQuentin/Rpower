@@ -3,7 +3,7 @@ using RPowerApp.Model;
 
 
 Player p1 = new Player("Rayane", Colors.BLACK);
-Player p2 = new Player("IA ", Colors.WHITE) ;
+Player p2 = new Player("IA ", Colors.WHITE);
 Game monJeu = new Game(7, 6, p1, p2);
 monJeu.Grid.Set(0, 0, new Pawn(Colors.BLACK));
 Console.WriteLine($"Joueur1 : {p1.Name}");
