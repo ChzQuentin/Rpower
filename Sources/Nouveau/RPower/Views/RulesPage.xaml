@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RPower.Views.RulesPage"
+             Title="Rules"
+             BackgroundImageSource="homepage.png">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <HorizontalStackLayout Grid.Row="0" HorizontalOptions="End" Padding="10">
+            <Border BackgroundColor="#1A1A1A"
+                    Stroke="#A9A9A9"
+                    StrokeThickness="1"
+                    Padding="10,6">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="4"/>
+                </Border.StrokeShape>
+                <Label Text="Settings" TextColor="#A9A9A9" FontSize="14"/>
+            </Border>
+        </HorizontalStackLayout>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <Label Text="DEATH RULES"
+                       TextColor="White"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+
+                <Label Text="Read the rules or you die"
+                       TextColor="#A9A9A9"
+                       FontSize="14"
+                       HorizontalOptions="Center"/>
+
+                <Border BackgroundColor="#1A1A1A"
+                        Stroke="#A9A9A9"
+                        StrokeThickness="1"
+                        HeightRequest="150"
+                        HorizontalOptions="Center"
+                        WidthRequest="220">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="6"/>
+                    </Border.StrokeShape>
+                    <Image Source="logo.png" Aspect="AspectFit"/>
+                </Border>
+
+                <Label Text="1. General Rules"
+                       TextColor="White"
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+
+                <Label TextColor="#A9A9A9" FontSize="14">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Goal: " TextColor="White" FontAttributes="Bold"/>
+                            <Span Text="Align 4 tokens of your color before your opponent.&#10;" TextColor="#A9A9A9"/>
+                            <Span Text="Grid: " TextColor="White" FontAttributes="Bold"/>
+                            <Span Text="6 rows x 7 columns.&#10;" TextColor="#A9A9A9"/>
+                            <Span Text="Players: " TextColor="White" FontAttributes="Bold"/>
+                            <Span Text="2&#10;" TextColor="#A9A9A9"/>
+                            <Span Text="Tokens: " TextColor="White" FontAttributes="Bold"/>
+                            <Span Text="21 per player (iron vs copper)." TextColor="#A9A9A9"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+                <Label Text="How to play"
+                       TextColor="White"
+                       FontSize="16"
+                       FontAttributes="Bold"/>
+
+                <Label TextColor="#A9A9A9" FontSize="14"
+                       Text="• Players take turns.&#10;• On your turn, choose a column and drop a token.&#10;• The token falls to the lowest available position.&#10;• Turn passes to the other player."/>
+
+                <Label Text="Important rules"
+                       TextColor="White"
+                       FontSize="16"
+                       FontAttributes="Bold"/>
+
+                <Label TextColor="#A9A9A9" FontSize="14"
+                       Text="• Tokens can only be placed in non-full columns.&#10;• Tokens always fall to the bottom.&#10;• An alignment can be horizontal, vertical or diagonal."/>
+
+                <Label Text="2. Random Events"
+                       TextColor="White"
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+
+                <Label TextColor="#A9A9A9" FontSize="14"
+                       Text="Each turn has a 30% chance of triggering a random event. Events can affect the board, a player, or both."/>
+
+                <Label Text="Environmental Events"
+                       TextColor="White"
+                       FontSize="16"
+                       FontAttributes="Bold"/>
+
+                <Label TextColor="#A9A9A9" FontSize="14"
+                       Text="• Rat passage: 1–3 random tokens ejected.&#10;• Engine vibration: All tokens shift down one slot.&#10;• Internal wave: All tokens shift one slot to the right.&#10;• Steam leak: A 3x3 zone becomes inaccessible for 2 turns.&#10;• Unstable floor: A random column shakes, last token ejected.&#10;• Storm: An entire column is emptied."/>
+
+                <Label Text="Player Events"
+                       TextColor="White"
+                       FontSize="16"
+                       FontAttributes="Bold"/>
+
+                <Label TextColor="#A9A9A9" FontSize="14"
+                       Text="• Shaky hand: Token may fall in adjacent column for 3 turns.&#10;• Adrenaline: Play twice in a row.&#10;• Panic: Cannot play in central columns for 3 turns.&#10;• Perfect aim: Choose exactly where your token lands.&#10;• Fatigue: Your move is delayed to the next turn."/>
+
+                <Label Text="Draw Events"
+                       TextColor="White"
+                       FontSize="16"
+                       FontAttributes="Bold"/>
+
+                <Label TextColor="#A9A9A9" FontSize="14"
+                       Text="• Sudden death: Grid reset, next 3-token alignment wins.&#10;• Ship's judgment: Random tokens removed until a winner emerges.&#10;• Partial reset: The top half of the grid is cleared."/>
+
+                <Label Text="3. Token &amp; Event Rules"
+                       TextColor="White"
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+
+                <Label TextColor="#A9A9A9" FontSize="14"
+                       Text="• Events can move or destroy tokens.&#10;• If an affected slot is empty, the event has no impact.&#10;• Events do not directly validate alignments — checked after the full turn."/>
+
+                <Label Text="4. End of Game"
+                       TextColor="White"
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+
+                <Label TextColor="#A9A9A9" FontSize="14"
+                       Text="• A player wins by aligning 4 tokens and earns a victory in the scores.&#10;• If the grid is full, a draw event is triggered until there is a winner.&#10;• The losing player's character is neutralized by the winner in an animation."/>
+
+                <HorizontalStackLayout HorizontalOptions="Fill" Spacing="10">
+                    <Button Text="EXIT"
+                            BackgroundColor="#1A1A1A"
+                            BorderColor="#A9A9A9"
+                            BorderWidth="1"
+                            TextColor="White"
+                            FontSize="16"
+                            WidthRequest="100"
+                            HeightRequest="45"/>
+
+                    <Button Text="Read →"
+                            BackgroundColor="#1A1A1A"
+                            BorderColor="#A9A9A9"
+                            BorderWidth="1"
+                            TextColor="White"
+                            FontSize="16"
+                            WidthRequest="100"
+                            HeightRequest="45"/>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>
