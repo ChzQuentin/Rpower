@@ -1,7 +1,7 @@
 {
   "profiles": {
-    "Profile 1": {
-      "commandName": "Executable"
+    "Windows Machine": {
+      "commandName": "Project"
     }
   }
 }
