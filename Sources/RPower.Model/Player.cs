@@ -2,15 +2,22 @@
 
 namespace RPower.Model
 {
-    public class Player 
+    public class Player
     {
-        public string Name { get; set; }
-        public Colors Color { get; set; }
-        public Player(string Name , Colors c)
+        public string Name
         {
-            this.Name = Name;
+            get;
+            set;
+        }
+        public Color Color
+        {
+            get;
+            set;
+        }
+        public Player(string n, Color c)
+        {
+            this.Name = n;
             this.Color = c;
-            
         }
     }
 }

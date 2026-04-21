@@ -2,7 +2,7 @@
 
 namespace RPower.Model
 {
-    public enum Colors
+    public enum Color
     {
         RED,
         YELLOW

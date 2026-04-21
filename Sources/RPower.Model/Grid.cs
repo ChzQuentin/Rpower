@@ -4,51 +4,46 @@ namespace RPower.Model
 {
     public class Grid
     {
-        public const int COLS = 7;
-        public const int ROWS = 6;
-     
-        private Pawn[,] pawns;
+        public const int COLS = 6;
+        public const int ROWS = 5;
+        private readonly Pawn?[,] grid;
 
-        public Grid(int COLS ,int  ROWS)
+        public Grid()
         {
-            
-            this.pawns = new Pawn[COLS, ROWS];
+            this.grid = new Pawn?[COLS, ROWS];
         }
 
-        public Pawn? Get (int x, int y)
+        public Pawn? Get(int x, int y)
         {
-          
-            if (x >= 0 && x < COLS && y >= 0 && y < ROWS)
+            if (IsValidPosition(x, y))
             {
-                return pawns[x, y];
+                return grid[x, y];
             }
             return null;
         }
-       
-        public void Set(int x, int y, Pawn p)
+
+        public bool Set(int x, int y, Pawn p)
         {
-            
-            if (x >= 0 && x < COLS && y >= 0 && y < ROWS)
+            if (IsValidPosition(x, y))
             {
-                pawns[x, y] = p;
+                grid[x, y] = p;
+                return true;
             }
+            return false;
         }
-       
-        public Pawn[,] Const()
+
+        private bool IsValidPosition(int x, int y)
         {
-            return pawns;
+            return x >= 0 && x < COLS && y >= 0 && y < ROWS;
         }
 
         public bool IsGridFull()
         {
-            for (int y = 0; y < 6; y++)
+            for (int x = 0; x < COLS; x++)
             {
-                for (int x = 0; x < 7; x++)
+                if (grid[x, ROWS] == null)
                 {
-                    if (Get(x, y) == null)
-                    {
-                        return false;
-                    }
+                    return false;
                 }
             }
             return true;
