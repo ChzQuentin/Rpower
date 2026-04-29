@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="RPower.Model/RPower.Model.csproj" />
   <Project Path="RPower/RPower.csproj">
     <Deploy Solution="Debug|*" />
   </Project>
