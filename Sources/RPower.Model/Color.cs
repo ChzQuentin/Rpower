@@ -1,10 +1,16 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Text;
 
 namespace RPower.Model
 {
+    #region Proprietes
+
     public enum Color
     {
-        RED,
-        YELLOW
+        YELLOW,
+        RED
     }
+
+    #endregion
 }

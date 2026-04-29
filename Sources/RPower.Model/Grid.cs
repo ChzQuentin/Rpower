@@ -1,12 +1,20 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Text;
 
 namespace RPower.Model
 {
     public class Grid
     {
-        public const int COLS = 6;
-        public const int ROWS = 5;
+        #region Proprietes
+
+        public const int COLS = 7;
+        public const int ROWS = 6;
         private readonly Pawn?[,] grid;
+
+        #endregion
+
+        #region Methodes
 
         public Grid()
         {
@@ -15,21 +23,20 @@ namespace RPower.Model
 
         public Pawn? Get(int x, int y)
         {
-            if (IsValidPosition(x, y))
+            if (!IsValidPosition(x, y))
             {
-                return grid[x, y];
+                throw new ArgumentOutOfRangeException(nameof(x), "Not valid position");
             }
-            return null;
+            return grid[x, y];
         }
 
-        public bool Set(int x, int y, Pawn p)
+        public void Set(int x, int y, Pawn p)
         {
-            if (IsValidPosition(x, y))
+            if (!IsValidPosition(x, y))
             {
-                grid[x, y] = p;
-                return true;
+                throw new ArgumentOutOfRangeException(nameof(x), "Not valid position");
             }
-            return false;
+            grid[x, y] = p;
         }
 
         private bool IsValidPosition(int x, int y)
@@ -41,12 +48,27 @@ namespace RPower.Model
         {
             for (int x = 0; x < COLS; x++)
             {
-                if (grid[x, ROWS] == null)
+                if (!IsColumnFull(x))
                 {
                     return false;
                 }
             }
             return true;
         }
+
+        public bool IsColumnFull(int column)
+        {
+            if (column < 0 || column >= COLS)
+            {
+                throw new ArgumentOutOfRangeException(nameof(column), "Not valid column");
+            }
+            if (grid[column, ROWS - 1] == null)
+            {
+                return false;
+            }
+            return true;
+        }
+
+        #endregion
     }
 }
