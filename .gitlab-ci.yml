@@ -1,10 +1,10 @@
 stages:
-    - 🏗️build
-    - 🧪tests
-    - ☢️code-analysis
+    - build
+    - tests
+    - code-analysis
 
 build:
-  stage: 🏗️ build
+  stage: build
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
     - cd Sources/
@@ -13,7 +13,7 @@ build:
     - dotnet publish RPower.Console.slnx -c Release --no-restore -o $CI_PROJECT_DIR/build/release
 
 tests:
-  stage: 🧪tests
+  stage: tests
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
     - cd Sources/
@@ -23,7 +23,7 @@ tests:
     - job: build
 
 sonar_analysis:
-  stage: ☢️code-analysis
+  stage: code-analysis
   image: codefirst.iut.uca.fr/macheval/codefirstimages/dotnet10:main
   variables:
     SONAR_PROJECT_KEY: rpower_console
