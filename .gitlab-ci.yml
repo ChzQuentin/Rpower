@@ -30,7 +30,7 @@ tests:
   needs:
     - job: build
 
-sonar_analysis:
+sonar-analysis:
   stage: code-analysis
   image: codefirst.iut.uca.fr/macheval/codefirstimages/dotnet10:main
   variables:
