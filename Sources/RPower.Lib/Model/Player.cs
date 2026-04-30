@@ -2,18 +2,23 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace RPower.Model
+namespace RPower.Lib.Model
 {
-    public class Pawn
+    public class Player : IPlayer
     {
         #region Proprietes
 
+        public string Name
+        {
+            get;
+            set;
+        }
         public Color Color
         {
             get;
             set
             {
-                if(value != Color.YELLOW && value != Color.RED)
+                if (value != Color.YELLOW && value != Color.RED)
                 {
                     throw new ArgumentException("Color not valid");
                 }
@@ -25,8 +30,9 @@ namespace RPower.Model
 
         #region Methodes
 
-        public Pawn(Color c)
+        public Player(string n, Color c)
         {
+            this.Name = n;
             this.Color = c;
         }
 

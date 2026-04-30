@@ -8,7 +8,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\RPower.Model\RPower.Model.csproj" />
+    <ProjectReference Include="..\RPower.Lib\RPower.Lib.csproj" />
   </ItemGroup>
 
 </Project>

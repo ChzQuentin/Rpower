@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace RPower.Model
+namespace RPower.Lib.Model
 {
     public interface IPlayer
     {

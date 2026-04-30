@@ -1,5 +1,5 @@
 ﻿using System;
-using RPower.Model;
+using RPower.Lib.Model;
 
 Player p1 = new Player("Humain", Color.RED);
 Player p2 = new Player("Bot", Color.YELLOW);

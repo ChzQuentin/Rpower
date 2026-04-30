@@ -1,5 +1,5 @@
 <Solution>
   <Project Path="RPower.Console/RPower.Console.csproj" />
-  <Project Path="RPower.Model/RPower.Model.csproj" Id="e548be4b-6721-4eed-b78a-8cc059d06b01" />
+  <Project Path="RPower.Lib/RPower.Lib.csproj" />
   <Project Path="RPower.Test/RPower.Test.csproj" Id="140c6208-229f-4273-b078-c777616ee65a" />
 </Solution>

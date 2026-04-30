@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace RPower.Model
+namespace RPower.Lib.Model
 {
-    public class Player : IPlayer
+    public class Bot : IPlayer
     {
         #region Proprietes
 
@@ -30,7 +30,7 @@ namespace RPower.Model
 
         #region Methodes
 
-        public Player(string n, Color c)
+        public Bot(string n, Color c)
         {
             this.Name = n;
             this.Color = c;
