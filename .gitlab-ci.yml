@@ -5,7 +5,7 @@ build:
   stage: 🏗️build
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
-    - cd 2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/Sources/
+    - cd Sources/
     - dotnet restore RPower.slnx
     - dotnet restore RPower.Lib.slnx
     - dotnet build RPower.slnx -c Release --no-restore
