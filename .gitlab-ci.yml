@@ -2,6 +2,14 @@ stages:
     - build
     - tests
     - code-analysis
+    - push
+
+include:
+  - project: 'IUT_INF63/generic-ci'
+    ref: 'main'
+    file:
+      - 'build/.documentation-build.yml'
+      - 'deploy/.docker-deploy.yml'
 
 build:
   stage: build
@@ -38,3 +46,20 @@ sonar_analysis:
     - dotnet sonarscanner end /d:sonar.login=$SONAR_TOKEN
   needs:
     - job: build
+
+build-doxygen-documentation:
+  extends: .build-documentation
+  stage: build
+  variables:
+    DOXYGEN_FOLDER_PATH: Documentation/Doxygen/
+    DOC_TYPE: DOXYGEN
+    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/mchsamples/preparationamphis/doxygen
+    DESTINATION_REGISTRY_IMAGE_VERSION: main
+  needs:
+    - job: build
+
+push-doxygen-documentation:
+  extends: .push-documentation-image
+  stage: push
+  needs:
+    - build-doxygen-documentation
