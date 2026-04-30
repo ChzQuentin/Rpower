@@ -16,7 +16,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\RPower.Lib\RPower.Lib.csproj" />
-    <ProjectReference Include="..\RPower.Model\RPower.Lib.csproj" />
   </ItemGroup>
 
   <ItemGroup>
