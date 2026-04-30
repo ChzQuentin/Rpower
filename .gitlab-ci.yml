@@ -1,0 +1,13 @@
+stages:
+    - 🏗️build
+
+build:
+  stage: 🏗️build
+  image: mcr.microsoft.com/dotnet/sdk:10.0
+  script:
+    - cd CM4_part3/Shopping/Sources/
+    - dotnet restore Shopping.slnx
+    - dotnet build Shopping.slnx -c Release --no-restore
+    - dotnet publish Shopping.slnx -c Release --no-restore -o $CI_PROJECT_DIR/build/release
+  rules:
+    - when: manual
