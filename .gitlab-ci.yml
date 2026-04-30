@@ -1,11 +1,22 @@
 stages:
     - 🏗️build
+    - 🧪tests
 
 build:
-  stage: 🏗️build
+  stage: 🏗️ build
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
     - cd Sources/
     - dotnet restore RPower.Console.slnx
     - dotnet build RPower.Console.slnx -c Release --no-restore
     - dotnet publish RPower.Console.slnx -c Release --no-restore -o $CI_PROJECT_DIR/build/release
+
+tests:
+  stage: 🧪tests
+  image: mcr.microsoft.com/dotnet/sdk:10.0
+  script:
+    - cd Sources/
+    - dotnet restore RPower.Console.slnx
+    - dotnet test RPower.Console.slnx -c Release --no-restore
+  needs:
+    - job: build
