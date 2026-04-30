@@ -1,6 +1,7 @@
 stages:
     - 🏗️build
     - 🧪tests
+    - ☢️code-analysis
 
 build:
   stage: 🏗️ build
@@ -18,5 +19,22 @@ tests:
     - cd Sources/
     - dotnet restore RPower.Console.slnx
     - dotnet test RPower.Console.slnx -c Release --no-restore
+  needs:
+    - job: build
+
+sonar_analysis:
+  stage: ☢️code-analysis
+  image: codefirst.iut.uca.fr/macheval/codefirstimages/dotnet10:main
+  variables:
+    SONAR_PROJECT_KEY: rpower_console
+  script:
+    - cd Sources/
+    - dotnet restore RPower.Console.slnx
+    - dotnet sonarscanner begin /k:$SONAR_PROJECT_KEY /d:sonar.host.url=$SONAR_HOST /d:sonar.coverageReportPaths="coveragereport/SonarQube.xml" /d:sonar.coverage.exclusions="Tests/**" /d:sonar.login=$SONAR_TOKEN
+    - dotnet build RPower.Console.slnx -c Release --no-restore
+    - dotnet test RPower.Console.slnx --logger trx --no-restore /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura --collect "XPlat Code Coverage"
+    - reportgenerator -reports:"**/coverage.cobertura.xml" -reporttypes:SonarQube -targetdir:"coveragereport"
+    - dotnet publish RPower.Console.slnx -c Release --no-restore -o $CI_PROJECT_DIR/build/release
+    - dotnet sonarscanner end /d:sonar.login=$SONAR_TOKEN
   needs:
     - job: build
