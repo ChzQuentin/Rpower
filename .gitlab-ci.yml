@@ -5,9 +5,10 @@ build:
   stage: 🏗️build
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
-    - cd CM4_part3/Shopping/Sources/
-    - dotnet restore Shopping.slnx
-    - dotnet build Shopping.slnx -c Release --no-restore
-    - dotnet publish Shopping.slnx -c Release --no-restore -o $CI_PROJECT_DIR/build/release
-  rules:
-    - when: manual
+    - cd 2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/Sources/
+    - dotnet restore RPower.slnx
+    - dotnet restore RPower.Lib.slnx
+    - dotnet build RPower.slnx -c Release --no-restore
+    - dotnet build RPower.Lib.slnx -c Release --no-restore
+    - dotnet publish RPower.slnx -c Release --no-restore -o $CI_PROJECT_DIR/build/release
+    - dotnet publish RPower.Lib.slnx -c Release --no-restore -o $CI_PROJECT_DIR/build/release
