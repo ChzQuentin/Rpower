@@ -53,7 +53,7 @@ build-doxygen-documentation:
   variables:
     DOXYGEN_FOLDER_PATH: Documentation/doxygen/
     DOC_TYPE: DOXYGEN
-    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/gitlab/IUT_INF63/2026_1A_G12_MAUI/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/doxygen
+    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/gitlab/iut_inf63/2026_1a_g12_maui/2026_1a_g2_de-gouyon_cheze_briki/doxygen
     DESTINATION_REGISTRY_IMAGE_VERSION: main
   needs:
     - job: build
