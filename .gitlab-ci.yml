@@ -58,6 +58,17 @@ build-doxygen-documentation:
   needs:
     - job: build
 
+build-doxygen-documentation:
+  extends: .build-documentation
+  stage: build
+  variables:
+    DOXYGEN_FOLDER_PATH: Documentation/doxygen/
+    DOC_TYPE: DOXYGEN
+    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/gitlab/IUT_INF63/2026_1A_G12_MAUI/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/doxygen
+    DESTINATION_REGISTRY_IMAGE_VERSION: main
+  needs:
+    - job: build
+
 push-doxygen-documentation:
   extends: .push-documentation-image
   stage: push
