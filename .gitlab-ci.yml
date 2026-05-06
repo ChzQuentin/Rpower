@@ -3,6 +3,7 @@ stages:
     - tests
     - code-analysis
     - push
+    - deploy
 
 include:
   - project: 'IUT_INF63/generic-ci'
