@@ -69,7 +69,7 @@ deploy-my-pod:
   extends: .deploy-image
   stage: deploy
   variables:
-      CONTAINER_NAME: 2026_1A_G2_DE-GOUYON_CHEZE_BRIKI
+      CONTAINER_NAME: doc-2026-1a-g2-de-gouyon-cheze-briki
       CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/iut_inf63/2026_1a_g12_maui/2026_1a_g2_de-gouyon_cheze_briki/doxygen:main
       NAMESPACE_NAME: axdegouyon
       NAMESPACE_TOKEN: $NAMESPACE_TOKEN

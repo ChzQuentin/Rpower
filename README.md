@@ -31,4 +31,4 @@ Le projet est à la fois un exercice technique et une opportunité de créativit
 ## Lien
 
 - [Wiki](https://codefirst.iut.uca.fr/gitlab/IUT_INF63/2026_1A_G12_MAUI/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/-/wikis/home)
-- [Documentation](https://codefirst.iut.uca.fr/kubernetes/axdegouyon/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/)
+- [Documentation](https://codefirst.iut.uca.fr/kubernetes/axdegouyon/doc-2026-1a-g2-de-gouyon-cheze-briki/)
