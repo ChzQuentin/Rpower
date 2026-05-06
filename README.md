@@ -27,3 +27,8 @@ Le projet est à la fois un exercice technique et une opportunité de créativit
 - Travailler en équipe sur un projet de développement logiciel.
 - Ajouter des fonctionnalités innovantes tout en respectant des règles existantes.
 - Améliorer les compétences en logique, algorithmes et design d’interface.
+
+## Lien
+
+- [Wiki](https://codefirst.iut.uca.fr/gitlab/IUT_INF63/2026_1A_G12_MAUI/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/-/wikis/home)
+- [Documentation](https://codefirst.iut.uca.fr/kubernetes/axdegouyon/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/)
