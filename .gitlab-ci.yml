@@ -35,7 +35,7 @@ sonar-analysis:
   stage: code-analysis
   image: codefirst.iut.uca.fr/macheval/codefirstimages/dotnet10:main
   variables:
-    SONAR_PROJECT_KEY: rpower_console
+    SONAR_PROJECT_KEY: 2026_1A_G2_DE-GOUYON_CHEZE_BRIKI
   script:
     - cd Sources/
     - dotnet restore RPower.Console.slnx
