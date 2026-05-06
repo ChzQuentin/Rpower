@@ -1,6 +1,6 @@
 PROJECT_NAME           = "RPower"
 PROJECT_BRIEF          = "The best Power 4 game ever!"
-PROJECT_LOGO           = images/rpower.png
+PROJECT_LOGO           = Images/rpower.png
 OUTPUT_DIRECTORY       = /docs/doxygen
 OPTIMIZE_OUTPUT_JAVA   = YES
 EXTRACT_ALL            = YES
@@ -23,7 +23,7 @@ HTML_HEADER            =
 HTML_FOOTER            = footer.html
 HTML_STYLESHEET        =
 HTML_EXTRA_STYLESHEET  =
-HTML_EXTRA_FILES       = images/codefirst.png
+HTML_EXTRA_FILES       = Images/codefirst.png
 HTML_COLORSTYLE_HUE    = 215
 HTML_COLORSTYLE_SAT    = 45
 HTML_COLORSTYLE_GAMMA  = 240
