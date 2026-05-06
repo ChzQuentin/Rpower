@@ -45,18 +45,7 @@ sonar-analysis:
     - dotnet publish RPower.Console.slnx -c Release --no-restore -o $CI_PROJECT_DIR/build/release
     - dotnet sonarscanner end /d:sonar.login=$SONAR_TOKEN
   needs:
-    - job: build
-
-build-doxygen-documentation:
-  extends: .build-documentation
-  stage: build
-  variables:
-    DOXYGEN_FOLDER_PATH: Documentation/Doxygen/
-    DOC_TYPE: DOXYGEN
-    DESTINATION_REGISTRY_IMAGE_NAME: codefirst.iut.uca.fr/iut_inf63/mchsamples/preparationamphis/doxygen
-    DESTINATION_REGISTRY_IMAGE_VERSION: main
-  needs:
-    - job: build
+    - job: tests
 
 build-doxygen-documentation:
   extends: .build-documentation
@@ -74,3 +63,14 @@ push-doxygen-documentation:
   stage: push
   needs:
     - build-doxygen-documentation
+
+deploy-my-pod:
+  extends: .deploy-image
+  stage: deploy
+  variables:
+      CONTAINER_NAME: rpower
+      CONTAINER_IMAGE_PATH: codefirst.iut.uca.fr/gitlab/IUT_INF63/2026_1A_G12_MAUI/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/doxygen:main
+      NAMESPACE_NAME: axdegouyon
+      NAMESPACE_TOKEN: $NAMESPACE_TOKEN
+  needs:
+    - push-doxygen-documentation
