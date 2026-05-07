@@ -66,6 +66,7 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\RPower.Lib\RPower.Lib.csproj" />
+	  <ProjectReference Include="..\TestManagers\TestManagers.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
