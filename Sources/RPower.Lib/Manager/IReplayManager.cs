@@ -1,4 +1,5 @@
-﻿namespace RPower.Lib.Manager
+﻿// IReplayManager.cs
+namespace RPower.Lib.Manager
 {
     public interface IReplayManager
     {
