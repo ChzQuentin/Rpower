@@ -1,5 +1,9 @@
+<<<<<<< HEAD
+﻿using RPower.Lib.Model;
+=======
 ﻿// WinChecker.cs
 using RPower.Lib.Model;
+>>>>>>> d1ea03488eab5824870d2f3c7d43487ae107ffc1
 
 namespace RPower.Lib.Manager
 {
