@@ -5,10 +5,10 @@ using System.Text;
 
 namespace RPower.Lib.Manager
 {
-    public  class TiredEventManager : IPlayerEventManager
+    public  class TiredEventManager : PlayerEventManager
     {
         static int? ColonneEnAttente  = null; 
-        public int Execute (Grid g , int col)
+        public override int  Execute (Grid g , int col)
         {
             if (ColonneEnAttente.HasValue)
             {
