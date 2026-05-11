@@ -7,9 +7,20 @@ namespace RPower.Lib.Manager
 {
     public  class TiredEventManager : IPlayerEventManager
     {
+        static int? ColonneEnAttente  = null; 
         public int Execute (Grid g , int col)
         {
-            return 12; 
+            if (ColonneEnAttente.HasValue)
+            {
+                int ColonneLiberer = ColonneEnAttente.Value;
+                ColonneEnAttente = null;
+                return ColonneLiberer;
+            }
+            ColonneEnAttente = col;
+            return -1; 
+
+
         }
+        
     }
 }
