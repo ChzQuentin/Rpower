@@ -14,10 +14,13 @@ namespace RPower.Lib.Manager
             {
                 return col; 
             }
-            for (int i = 0; i < g.COLS; i++)
+            for (int i = 0; i < Grid.COLS; i++)
             {
-
+                if (i!=ColonneCentral && !g.IsColumnFull(i)){
+                    return i;
+                }
             }
+            return col;
             
         }
     }

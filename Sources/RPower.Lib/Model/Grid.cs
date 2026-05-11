@@ -8,8 +8,8 @@ namespace RPower.Lib.Model
     {
         #region Proprietes
 
-        public const int COLS = 6;
-        public const int ROWS = 5;
+        public const int COLS = 7;
+        public const int ROWS = 6;
         private readonly Pawn?[,] grid;
 
         #endregion
