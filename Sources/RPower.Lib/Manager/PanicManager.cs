@@ -1,0 +1,24 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using RPower.Lib.Model; 
+
+namespace RPower.Lib.Manager
+{
+    public class PanicManager  : IplayerEventManager
+    {
+       public  int Execute(Grid g , int col)
+        {
+            int ColonneCentral = 3;
+            if (col != ColonneCentral)
+            {
+                return col; 
+            }
+            for (int i = 0; i < g.COLS; i++)
+            {
+
+            }
+            
+        }
+    }
+}
