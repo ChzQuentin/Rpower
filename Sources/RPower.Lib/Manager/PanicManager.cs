@@ -5,9 +5,9 @@ using RPower.Lib.Model;
 
 namespace RPower.Lib.Manager
 {
-    public class PanicManager  : IPlayerEventManager
+    public class PanicManager  : PlayerEventManager
     {
-       public  int Execute(Grid g , int col)
+       public override int Execute(Grid g , int col)
         {
             int ColonneCentral = 3;
             if (col != ColonneCentral)
