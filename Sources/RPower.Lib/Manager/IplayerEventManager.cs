@@ -5,7 +5,7 @@ using RPower.Lib.Model;
 
 namespace RPower.Lib.Manager
 {
-    internal interface IplayerEventManager
+    internal interface IPlayerEventManager
     {
         public int Execute(Grid g, int clo); 
     }

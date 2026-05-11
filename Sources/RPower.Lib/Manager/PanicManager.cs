@@ -5,7 +5,7 @@ using RPower.Lib.Model;
 
 namespace RPower.Lib.Manager
 {
-    public class PanicManager  : IplayerEventManager
+    public class PanicManager  : IPlayerEventManager
     {
        public  int Execute(Grid g , int col)
         {
