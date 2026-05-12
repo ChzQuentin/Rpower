@@ -5,7 +5,7 @@ namespace RPower.Test
 {
     public class Test
     {
-        [Fact]
+        [Fact] // test en condition normal 
         public void Execute_Adrenaline_ShouldPlaceSecondPawnInSameColumn()
         {
             // --- ARRANGE ---
@@ -14,20 +14,20 @@ namespace RPower.Test
             Pawn p = new Pawn(Color.RED);
             adrenaline.Adhrenaline(p);
 
-            // On pré-remplit la ligne 0
+          
             g.Set(3, 0, p);
 
             // --- ACT ---
-            // L'event va chercher la prochaine ligne vide (la ligne 1)
+            
             adrenaline.Execute(g, 3);
 
             // --- ASSERT ---
-            // On vérifie que la ligne 1 contient bien le pion bonus
+           
             Assert.NotNull(g.Get(3, 1));
             Assert.Equal(Color.RED, g.Get(3, 1).Color);
         }
 
-        [Fact]      //teste de valeur négative 
+        [Fact]      //test de valeur négative 
         public void Execute_Adrenaline_WithNegativeColumn_ShouldNotCrash()
         {
             // --- ARRANGE ---
@@ -36,14 +36,14 @@ namespace RPower.Test
             adrenaline.Adhrenaline(new Pawn(Color.RED));
 
             // --- ACT ---
-            // Si ton code n'a pas de IF de sécurité, ce test va échouer (Exception)
+            // 
             int result = adrenaline.Execute(g, -5);
 
             // --- ASSERT ---
-            Assert.Equal(-5, result); // On vérifie qu'il a juste ignoré et renvoyé la valeur
+            Assert.Equal(-5, result); 
         }
 
-        [Fact]    // teste de valeur trop grande 
+        [Fact]    // test de valeur trop grande 
         public void Execute_Adrenaline_WithTooLargeColumn_ShouldNotCrash()
         {
             // --- ARRANGE ---
@@ -57,5 +57,61 @@ namespace RPower.Test
             // --- ASSERT ---
             Assert.Equal(20, result);
         }
+        [Fact]    //test tremblingHand avec une valeur négative pour la colonne 
+        public void Execute_TremblingHand_WithNegativeColumn_ShouldReturnValidColumn()
+        {
+            // --- ARRANGE ---
+            Grid g = new Grid();
+            TremblingHandEvent trembling = new TremblingHandEvent();
+
+            // --- ACT ---
+            int result = trembling.Execute(g, -5);
+
+            // --- ASSERT ---
+           
+            Assert.True(result >= 0 && result < Grid.COLS);
+        }
+        [Fact]  //test tremblingHand pour une valeur trop grande 
+        public void Execute_TremblingHand_WithTooLargeColumn_ShouldReturnValidColumn()
+        {
+            // --- ARRANGE ---
+            Grid g = new Grid();
+            TremblingHandEvent trembling = new TremblingHandEvent();
+
+            // --- ACT ---
+            int result = trembling.Execute(g, 50);
+
+            // --- ASSERT ---
+            Assert.True(result >= 0 && result < Grid.COLS);
+        }
+        [Fact]  // test en condition normal 
+        public void Execute_TremblingHand_ShouldFindTheOnlyFreeColumn()
+        {
+            // --- ARRANGE ---
+            Grid g = new Grid();
+            TremblingHandEvent trembling = new TremblingHandEvent();
+            Pawn p = new Pawn(Color.RED);
+
+            
+            for (int c = 0; c < Grid.COLS; c++)
+            {
+                if (c == 4) continue; 
+
+                for (int r = 0; r < Grid.ROWS; r++)
+                {
+                    g.Set(c, r, p); 
+                }
+            }
+
+            // --- ACT ---
+            // On demande n'importe quelle colonne (ex: 0)
+            int result = trembling.Execute(g, 0);
+
+            // --- ASSERT ---
+           
+            Assert.Equal(4, result);
+        }
+
     }
+
 }
