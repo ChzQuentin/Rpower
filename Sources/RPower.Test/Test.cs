@@ -158,6 +158,81 @@ namespace RPower.Test
             Assert.Equal(3, secondResult);   
         }
 
+
+
+        [Fact]   // test pour savoir si les pion decendent 
+        public void Execute_UnstableFloor_ShouldMovePawnDown()
+        {
+            // --- ARRANGE ---
+            Grid g = new Grid();
+            InstableFloorEvent floor = new InstableFloorEvent();
+            Pawn p = new Pawn(Color.RED);
+
+           
+            for (int c = 0; c < Grid.COLS; c++)
+            {
+                g.Set(c, 1, p);
+            }
+
+            // --- ACT ---
+            floor.Execute(g);
+
+            // --- ASSERT ---
+            
+            bool foundInRow0 = false;
+            for (int c = 0; c < Grid.COLS; c++)
+            {
+                if (g.Get(c, 0) != null)
+                {
+                    foundInRow0 = true;
+                    break;
+                }
+            }
+
+            Assert.True(foundInRow0, "Un pion aurait dû descendre de la ligne 1 à la ligne 0.");
+        }
+        [Fact]  // teste de quand on a un pion pour savoir si il est supprimer 
+        public void Execute_UnstableFloor_ShouldEjectBottomPawn()
+        {
+            // --- ARRANGE ---
+            Grid g = new Grid();
+            InstableFloorEvent floor = new InstableFloorEvent();
+            Pawn p = new Pawn(Color.YELLOW);
+
+            
+            for (int c = 0; c < Grid.COLS; c++) g.Set(c, 0, p);
+
+            // --- ACT ---
+            floor.Execute(g);
+
+            // --- ASSERT ---
+           
+            int emptyCount = 0;
+            for (int c = 0; c < Grid.COLS; c++)
+            {
+                if (g.Get(c, 0) == null) emptyCount++;
+            }
+
+            Assert.Equal(1, emptyCount);
+        }
+        [Fact] // teste pour savoir si la case du haute est devenu vide 
+        public void Execute_UnstableFloor_ShouldLeaveTopRowEmpty()
+        {
+            // --- ARRANGE ---
+            Grid g = new Grid();
+            InstableFloorEvent floor = new InstableFloorEvent();
+
+            for (int r = 0; r < Grid.ROWS; r++) g.Set(0, r, new Pawn(Color.RED));
+
+            // --- ACT ---
+           
+            for (int i = 0; i < 20; i++) floor.Execute(g);
+
+            // --- ASSERT ---
+            
+            Assert.Null(g.Get(0, Grid.ROWS - 1));
+        }
+
     }
 
 }
