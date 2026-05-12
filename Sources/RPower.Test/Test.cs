@@ -104,12 +104,58 @@ namespace RPower.Test
             }
 
             // --- ACT ---
-            // On demande n'importe quelle colonne (ex: 0)
+           
             int result = trembling.Execute(g, 0);
 
             // --- ASSERT ---
            
             Assert.Equal(4, result);
+        }
+
+        [Fact] // test vace une valeur négative 
+        public void Execute_TiredEvent_WithNegativeColumn_ShouldStillStoreIt()
+        {
+            // --- ARRANGE ---
+            Grid g = new Grid();
+            TiredEventManager tired = new TiredEventManager();
+
+            // --- ACT ---
+            tired.Execute(g, -5);          
+            int result = tired.Execute(g, 3); 
+
+            // --- ASSERT ---
+            Assert.Equal(-5, result);
+        }
+
+        [Fact]  // teste avec une valeur trop grande 
+        public void Execute_TiredEvent_WithTooLargeColumn_ShouldStillStoreIt()
+        {
+            // --- ARRANGE ---
+            Grid g = new Grid();
+            TiredEventManager tired = new TiredEventManager();
+
+            // --- ACT ---
+            tired.Execute(g, 50);
+            int result = tired.Execute(g, 2);
+
+            // --- ASSERT ---
+            Assert.Equal(50, result);
+        }
+
+        [Fact]  // teste en condition normal 
+        public void Execute_TiredEvent_ShouldWaitFirstTurnAndReleaseSecondTurn()
+        {
+            // --- ARRANGE ---
+            Grid g = new Grid();
+            TiredEventManager tired = new TiredEventManager();
+
+            // --- ACT ---
+            int firstResult = tired.Execute(g, 3);  
+            int secondResult = tired.Execute(g, 0); 
+
+            // --- ASSERT ---
+            Assert.Equal(-1, firstResult);  
+            Assert.Equal(3, secondResult);   
         }
 
     }
