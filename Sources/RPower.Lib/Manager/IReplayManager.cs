@@ -1,10 +1,11 @@
-﻿// IReplayManager.cs
+using RPower.Lib.Model;
+
 namespace RPower.Lib.Manager
 {
     public interface IReplayManager
     {
-        void RecordMove(int col);
-        void Replay(Model.Grid g);
-        List<int> GetLastMoves();
+        void RecordMove(Move move);
+        void ReplayGame(Game g, Move[] moves);
+        void Reset();
     }
 }

@@ -1,33 +1,29 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace RPower.Lib.Model
 {
-    public class RatPassageEvent : EnvironmentalEvent
+    public class RatPassageEvent : GameEvent
     {
+        private static readonly Random random = new Random();
         public override int Weight => 14;
-        public static readonly Random Random = new Random();
 
-        public override void Execute(Grid g)
+        public override void Trigger(string s) { }
+
+        public void Execute(Grid g)
         {
-            int nbPionsAManger = Random.Next(1, 4);
-            int mange = 0;
-            int tentativesMax = 5; // Pour éviter une boucle infinie si la grille est presque vide
-            int essais = 0;
-            while (mange < nbPionsAManger && essais < tentativesMax)
+            int nbToEat = random.Next(1, 4);
+            int eaten = 0;
+            int maxTries = 5;
+            int tries = 0;
+            while (eaten < nbToEat && tries < maxTries)
             {
-                int col = Random.Next(0, Grid.COLS);
-                int row = Random.Next(0, Grid.ROWS);
+                int col = random.Next(0, Grid.COLS);
+                int row = random.Next(0, Grid.ROWS);
                 if (g.Get(col, row) != null)
                 {
                     g.Set(col, row, null);
-                    mange++;
+                    eaten++;
                 }
-                essais++;
+                tries++;
             }
-
         }
-
     }
 }

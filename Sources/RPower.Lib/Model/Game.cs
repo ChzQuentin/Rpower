@@ -1,43 +1,30 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace RPower.Lib.Model
+﻿namespace RPower.Lib.Model
 {
     public class Game
     {
-        #region Proprietes
-
         private static readonly Random random = new Random();
-        public int Id
-        {
-            get;
-            private set;
-        }
-        public Grid Grid
-        {
-            get;
-            private set;
-        }
-        public Player[] Players
-        {
-            get;
-            private set;
-        }
 
-        #endregion
+        public readonly int Id;
+        public string CurrentPlayerName { get; set; }
+        public Grid Grid { get; private set; }
+        public Player[] Players { get; private set; }
 
-        #region Methodes
-
-        public Game(Player p1, Player p2)
+        public Game(int gameId, string player1Name, string player2Name, string player1Color, string player2Color, bool p1IsBot = false, bool p2IsBot = false)
         {
-            Id = random.Next();
+            Id = gameId;
             Grid = new Grid();
             Players = new Player[2];
-            Players[0] = p1;
-            Players[1] = p2;
+            Players[0] = new Player(player1Name, Enum.Parse<Color>(player1Color, true), p1IsBot);
+            Players[1] = new Player(player2Name, Enum.Parse<Color>(player2Color, true), p2IsBot);
+            CurrentPlayerName = player1Name;
         }
 
-        #endregion
+        public Game(int gameId, Player p1, Player p2)
+        {
+            Id = gameId;
+            Grid = new Grid();
+            Players = new Player[2] { p1, p2 };
+            CurrentPlayerName = p1.Name;
+        }
     }
 }

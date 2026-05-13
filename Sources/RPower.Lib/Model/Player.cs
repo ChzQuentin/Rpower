@@ -1,41 +1,27 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace RPower.Lib.Model
+﻿namespace RPower.Lib.Model
 {
-    public class Player : IPlayer
+    public class Player
     {
-        #region Proprietes
+        public string Name { get; set; }
 
-        public string Name
-        {
-            get;
-            set;
-        }
         public Color Color
         {
             get;
             set
             {
                 if (value != Color.YELLOW && value != Color.RED)
-                {
                     throw new ArgumentException("Color not valid");
-                }
                 field = value;
             }
         }
 
-        #endregion
+        public bool IsBot { get; set; }
 
-        #region Methodes
-
-        public Player(string n, Color c)
+        public Player(string name, Color color, bool isBot = false)
         {
-            this.Name = n;
-            this.Color = c;
+            Name = name;
+            Color = color;
+            IsBot = isBot;
         }
-
-        #endregion
     }
 }
