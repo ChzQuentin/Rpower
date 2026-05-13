@@ -1,22 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace RPower.Lib.Model
 {
-    public class InstableFloorEvent : EnvironmentalEvent
+    public class InstableFloorEvent : GameEvent
     {
-        public static readonly Random random = new Random();
+        private static readonly Random random = new Random();
         public override int Weight => 8;
 
-        public override void Execute (Grid g)
+        public override void Trigger(string s) { }
+
+        public void Execute(Grid g)
         {
-            int TargetCol = random.Next(0, Grid.COLS);
+            int targetCol = random.Next(0, Grid.COLS);
             for (int r = 0; r < Grid.ROWS - 1; r++)
-            {
-                g.Set(TargetCol, r, g.Get(TargetCol, r + 1));
-            }
-            g.Set(TargetCol, Grid.ROWS - 1, null);
+                g.Set(targetCol, r, g.Get(targetCol, r + 1));
+            g.Set(targetCol, Grid.ROWS - 1, null);
         }
     }
 }

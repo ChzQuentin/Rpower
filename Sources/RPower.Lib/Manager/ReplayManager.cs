@@ -1,35 +1,34 @@
-﻿// ReplayManager.cs
+using RPower.Lib.Model;
+
 namespace RPower.Lib.Manager
 {
     public class ReplayManager : IReplayManager
     {
-        private List<int> moves = new List<int>();
+        private readonly List<Move> moves = new List<Move>();
 
-        public void RecordMove(int col)
+        public void RecordMove(Move move)
         {
-            moves.Add(col);
-            Console.WriteLine($"Move recorded: column {col}");
+            moves.Add(move);
         }
 
-        public void Replay(Model.Grid g)
+        public void ReplayGame(Game g, Move[] moves)
         {
-            if (moves.Count == 0)
+            if (moves.Length == 0)
             {
                 Console.WriteLine("No moves to replay.");
                 return;
             }
-
-            Console.WriteLine("Replaying moves:");
-            foreach (int col in moves)
-            {
-                Console.WriteLine($"-> Column {col}");
-            }
+            Console.WriteLine("\n=== Replay ===");
+            for (int i = 0; i < moves.Length; i++)
+                Console.WriteLine($"Turn {i + 1} — {moves[i].PlayerName} : column {moves[i].PlayerChoiceColumn + 1}");
+            Console.WriteLine("==============");
         }
 
-        public List<int> GetLastMoves()
+        public void Reset()
         {
-            Console.WriteLine($"Move history ({moves.Count} moves): [{string.Join(", ", moves)}]");
-            return moves;
+            moves.Clear();
         }
+
+        public Move[] GetMoves() => moves.ToArray();
     }
 }
