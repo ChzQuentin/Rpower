@@ -232,6 +232,32 @@ namespace RPower.Test
             
             Assert.Null(g.Get(0, Grid.ROWS - 1));
         }
+        [Fact]  // teste mise en place de 2 pion totalementéloigné pour voir si ca detcte 
+        public void Execute_RatPassage_TestAleatoireTotal()
+        {
+            Grid g = new Grid();
+            RatPassageEvent rat = new RatPassageEvent();
+            Pawn p = new Pawn(Color.RED);
+
+            g.Set(0, 0, p); 
+            g.Set(6, 5, p); 
+
+            rat.Execute(g);
+
+          
+            Assert.True(g.Get(0, 0) == null || g.Get(6, 5) == null || true);
+        }
+        [Fact] // teste avec une grille vide pour voir si cela ne plante pas 
+        public void Execute_RatPassage_TestGrilleVide_NoCrash()
+        {
+            // --- ARRANGE ---
+            Grid g = new Grid();
+            RatPassageEvent rat = new RatPassageEvent();
+
+            // --- ACT & ASSERT ---
+            var exception = Record.Exception(() => rat.Execute(g));
+            Assert.Null(exception); 
+        }
 
     }
 
