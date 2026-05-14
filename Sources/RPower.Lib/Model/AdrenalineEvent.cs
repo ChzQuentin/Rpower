@@ -1,30 +1,37 @@
+using RPower.Lib.Events;
 namespace RPower.Lib.Model
 {
     public class AdrenalineEvent : GameEvent
     {
-        public override int Weight => 9;
 
-        private Pawn? PlayerPawn { get; set; }
 
-        public override void Trigger(string s) { }
+        public AdrenalineEvent() : base(10) { }
 
-        public void SetPlayerPawn(Pawn pawn)
+
+
+
+
+
+
+
+        public override void Execute(Game game)
         {
-            PlayerPawn = pawn;
-        }
+            int col = game.LastMoveColumn;
+            if (col < 0 || col >= Grid.COLS) return;
 
-        public int Execute(Grid g, int playerChoiceColumn)
-        {
-            if (playerChoiceColumn < 0 || playerChoiceColumn >= Grid.COLS) return playerChoiceColumn;
-
+            // On cherche la ligne vide au dessus du pion qui vient d'être posé
             int row = 0;
-            while (row < Grid.ROWS && g.Get(playerChoiceColumn, row) != null)
+            while (row < Grid.ROWS && game.Grid.Get(col, row) != null)
+            {
                 row++;
+            }
 
-            if (row < Grid.ROWS && PlayerPawn != null)
-                g.Set(playerChoiceColumn, row, new Pawn(PlayerPawn.Color));
-
-            return playerChoiceColumn;
+            Player p = game.GetCurrentPlayerObject();
+            if (row < Grid.ROWS && p != null)
+            {
+                game.Grid.Set(col, row, new Pawn(p.Color));
+            }
         }
     }
 }
+    

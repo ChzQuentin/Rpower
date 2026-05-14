@@ -2,17 +2,21 @@ namespace RPower.Lib.Model
 {
     public class StormEvent : GameEvent
     {
-        public override int Weight => 6;
-
-        public override void Trigger(string s) { }
-
-        public void Execute(Grid g)
+        public StormEvent() : base(12) { }
+        private static readonly Random Random = new Random(); 
+        public override void Execute(Game game)
         {
-            var random = new Random();
-            int col = random.Next(0, Grid.COLS);
-            for (int r = 0; r < Grid.ROWS - 1; r++)
-                g.Set(col, r, g.Get(col, r + 1));
-            g.Set(col, Grid.ROWS - 1, null);
+            Grid g = game.Grid;
+
+            // On choisit une colonne au hasard (0 à 6)
+            int targetCol = Random.Next(0, Grid.COLS);
+
+            // On vide toute la colonne (toutes les lignes de 0 à 5)
+            for (int r = 0; r < Grid.ROWS; r++)
+            {
+                g.Set(targetCol, r, null);
+            }
+
         }
     }
 }

@@ -13,11 +13,14 @@ namespace TestManagers
             // Arrange
             var replay = new ReplayManager();
 
+            var move = new Move("Joueur1", 3);
+
             // Act
-            replay.RecordMove(3);
+            replay.RecordMove(move);
 
             // Assert
-            Assert.Contains(3, replay.GetLastMoves());
+            var allMoves = replay.GetMoves();
+            Assert.Contains(move, allMoves);
         }
 
         [Fact] //2
@@ -26,14 +29,25 @@ namespace TestManagers
         {
             // Arrange
             var replay = new ReplayManager();
+            var move1 = new Move("Joueur1", 1);
+            var move2 = new Move("Joueur2", 4);
+            var move3 = new Move("Joueur1", 6);
 
             // Act
-            replay.RecordMove(1);
-            replay.RecordMove(4);
-            replay.RecordMove(6);
+            replay.RecordMove(move1);
+            replay.RecordMove(move2);
+            replay.RecordMove(move3);
 
             // Assert
-            Assert.Equal(new List<int> { 1, 4, 6 }, replay.GetLastMoves());
+            var results = replay.GetMoves(); // On récupère le tableau de Move[]
+
+            // On vérifie qu'on a bien 3 éléments
+            Assert.Equal(3, results.Length);
+
+            // On vérifie que les colonnes enregistrées sont bien 1, 4 et 6
+            Assert.Equal(1, results[0].PlayerChoiceColumn);
+            Assert.Equal(4, results[1].PlayerChoiceColumn);
+            Assert.Equal(6, results[2].PlayerChoiceColumn);
         }
 
         [Fact] //3
@@ -44,7 +58,7 @@ namespace TestManagers
             var replay = new ReplayManager();
 
             // Act
-            var result = replay.GetLastMoves();
+            var result = replay.GetMoves();
 
             // Assert
             Assert.Empty(result);
@@ -55,26 +69,37 @@ namespace TestManagers
         public void Replay_AvecCoups_AfficheSansException()
         {
             // Arrange
+            var move1 = new Move("Joueur1", 2);
+            var move2 = new Move("Joueur2", 5);
             var replay = new ReplayManager();
             var grid = new Grid();
-            replay.RecordMove(2);
-            replay.RecordMove(5);
+            replay.RecordMove(move1);
+            replay.RecordMove(move2);
+            
+            var game = new Game(1, "Joueur1", "Joueur2", "Red", "Yellow", false, false);
+
+            var movesToReplay = replay.GetMoves();
 
             // Act & Assert
-            var exception = Record.Exception(() => replay.Replay(grid));
+            var exception = Record.Exception(() => replay.ReplayGame(game, movesToReplay));
             Assert.Null(exception);
         }
 
-        [Fact] //5
-        //Réussite
-        public void Replay_AucunCoup_AfficheSansException()
+        [Fact]
+        public void ReplayGame_AucunCoup_AfficheSansException()
         {
-            // Arrange
+            // --- ARRANGE ---
             var replay = new ReplayManager();
-            var grid = new Grid();
 
-            // Act & Assert
-            var exception = Record.Exception(() => replay.Replay(grid));
+            // Ton constructeur demande ces paramètres :
+            var game = new Game(1, "J1", "J2", "Red", "Yellow", false, false);
+
+            // --- ACT & ASSERT ---
+            // 1. On change le nom par ReplayGame
+            // 2. On passe 'game' au lieu de 'grid'
+            // 3. On passe un tableau de Move vide (puisqu'il n'y a pas de coups)
+            var exception = Record.Exception(() => replay.ReplayGame(game, new Move[0]));
+
             Assert.Null(exception);
         }
     }

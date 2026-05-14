@@ -3,20 +3,43 @@ namespace RPower.Lib.Model
     public class TremblingHandEvent : GameEvent
     {
         private static readonly Random random = new Random();
-        public override int Weight => 11;
+        public TremblingHandEvent() : base(15) { }
 
-        public override void Trigger(string s) { }
-
-        public int Execute(Grid g, int playerChoiceColumn)
+        public override void Execute(Game game)
         {
-            int start = random.Next(0, Grid.COLS);
-            for (int i = 0; i < Grid.COLS; i++)
+            Grid g = game.Grid;
+            int colonneInitiale = game.LastMoveColumn;
+
+            int decalage;
+            if (random.Next(0, 2) == 0)
             {
-                int c = (start + i) % Grid.COLS;
-                if (g.Get(c, Grid.ROWS - 1) == null)
-                    return c;
+                decalage = -1; 
             }
-            return playerChoiceColumn;
+            else
+            {
+                decalage = 1;  
+            }
+
+            int nouvelleColonne = colonneInitiale + decalage;
+
+            if (nouvelleColonne < 0 || nouvelleColonne >= Grid.COLS || g.IsColumnFull(nouvelleColonne))
+            {
+          
+                int pointDeDepart = random.Next(0, Grid.COLS);
+                for (int i = 0; i < Grid.COLS; i++)
+                {
+                    int c = (pointDeDepart + i) % Grid.COLS;
+                    if (!g.IsColumnFull(c))
+                    {
+                        nouvelleColonne = c;
+                        break; 
+                    }
+                }
+
+
+            }
+            game.LastMoveColumn = nouvelleColonne;
         }
     }
 }
+
