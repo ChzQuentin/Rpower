@@ -54,7 +54,7 @@ namespace RPower.Lib.Manager
             Pawn pawn = new Pawn(currentPlayer.Color);
             game.Grid.Set(column, row, pawn);
 
-            Move move = new Move(currentPlayer.Name, t, column);
+            Move move = new Move(currentPlayer.Name, column);
             _replayManager.RecordMove(move);
             MoveMade?.Invoke(this, new MoveMadeEventArgs(currentPlayer, column, row));
 

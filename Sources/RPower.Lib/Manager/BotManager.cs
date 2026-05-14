@@ -8,6 +8,7 @@ namespace RPower.Lib.Manager
 
         public bool HasThreeInRow(Grid grid, Color botColor)
             => CountMax(grid, botColor) >= 3;
+       
 
         public bool OpponentHasThreeInRow(Grid grid, Color botColor)
         {

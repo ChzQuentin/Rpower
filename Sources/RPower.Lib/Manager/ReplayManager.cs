@@ -1,4 +1,5 @@
 using RPower.Lib.Model;
+using System; 
 
 namespace RPower.Lib.Manager
 {
@@ -9,19 +10,20 @@ namespace RPower.Lib.Manager
         public void RecordMove(Move move)
         {
             moves.Add(move);
+            
         }
 
         public void ReplayGame(Game g, Move[] moves)
         {
             if (moves.Length == 0)
             {
-                Console.WriteLine("No moves to replay.");
+                System.Console.WriteLine("No moves to replay.");
                 return;
             }
-            Console.WriteLine("\n=== Replay ===");
+            System.Console.WriteLine("\n=== Replay ===");
             for (int i = 0; i < moves.Length; i++)
-                Console.WriteLine($"Turn {i + 1} — {moves[i].PlayerName} : column {moves[i].PlayerChoiceColumn + 1}");
-            Console.WriteLine("==============");
+                System.Console.WriteLine($"Turn {i + 1} — {moves[i].PlayerName} : column {moves[i].PlayerChoiceColumn + 1}");
+            System.Console.WriteLine("==============");
         }
 
         public void Reset()

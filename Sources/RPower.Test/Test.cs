@@ -5,258 +5,312 @@ namespace RPower.Test
 {
     public class Test
     {
-        [Fact] // test en condition normal 
+        [Fact] // test en condition normale
         public void Execute_Adrenaline_ShouldPlaceSecondPawnInSameColumn()
         {
             // --- ARRANGE ---
-            Grid g = new Grid();
-            AdhrenalineEventManager adrenaline = new AdhrenalineEventManager();
-            Pawn p = new Pawn(Color.RED);
-            adrenaline.Adhrenaline(p);
+            // On utilise ton constructeur exact : ID, Nom1, Nom2, Couleur1, Couleur2, Bot1, Bot2
+            Game game = new Game(1, "Joueur1", "Joueur2", "Red", "Yellow", false, false);
+            game.CurrentPlayerName = "Joueur1";
 
-          
-            g.Set(3, 0, p);
+            game.LastMoveColumn = 3;
+
+            // On récupère le joueur pour avoir sa couleur (Red ici)
+            Player p = game.GetCurrentPlayerObject();
+            game.Grid.Set(3, 0, new Pawn(p.Color));
+
+            AdrenalineEvent adrenaline = new AdrenalineEvent();
 
             // --- ACT ---
-            
-            adrenaline.Execute(g, 3);
+            adrenaline.Execute(game);
 
             // --- ASSERT ---
-           
-            Assert.NotNull(g.Get(3, 1));
-            Assert.Equal(Color.RED, g.Get(3, 1).Color);
+            Assert.NotNull(game.Grid.Get(3, 1));
+            Assert.Equal(p.Color, game.Grid.Get(3, 1).Color);
         }
 
-        [Fact]      //test de valeur négative 
+        [Fact] // test de valeur négative
         public void Execute_Adrenaline_WithNegativeColumn_ShouldNotCrash()
         {
             // --- ARRANGE ---
-            Grid g = new Grid();
-            AdhrenalineEventManager adrenaline = new AdhrenalineEventManager();
-            adrenaline.Adhrenaline(new Pawn(Color.RED));
+            Game game = new Game(1, "Joueur1", "Joueur2", "Red", "Yellow", false, false);
+            game.LastMoveColumn = -5;
+
+            AdrenalineEvent adrenaline = new AdrenalineEvent();
 
             // --- ACT ---
-            // 
-            int result = adrenaline.Execute(g, -5);
+            adrenaline.Execute(game);
 
             // --- ASSERT ---
-            Assert.Equal(-5, result); 
+            Assert.Equal(-5, game.LastMoveColumn);
         }
 
-        [Fact]    // test de valeur trop grande 
+        [Fact] // test de valeur trop grande
         public void Execute_Adrenaline_WithTooLargeColumn_ShouldNotCrash()
         {
             // --- ARRANGE ---
-            Grid g = new Grid();
-            AdhrenalineEventManager adrenaline = new AdhrenalineEventManager();
-            adrenaline.Adhrenaline(new Pawn(Color.RED));
+            Game game = new Game(1, "Joueur1", "Joueur2", "Red", "Yellow", false, false);
+            game.LastMoveColumn = 20;
+
+            AdrenalineEvent adrenaline = new AdrenalineEvent();
 
             // --- ACT ---
-            int result = adrenaline.Execute(g, 20);
+            adrenaline.Execute(game);
 
             // --- ASSERT ---
-            Assert.Equal(20, result);
+            Assert.Equal(20, game.LastMoveColumn);
         }
-        [Fact]    //test tremblingHand avec une valeur négative pour la colonne 
+
+
+
+
+
+
+
+
+
+
+        [Fact] // test tremblingHand avec une valeur négative pour la colonne
         public void Execute_TremblingHand_WithNegativeColumn_ShouldReturnValidColumn()
         {
             // --- ARRANGE ---
-            Grid g = new Grid();
+            Game game = new Game(1, "Joueur1", "Joueur2", "Red", "Yellow", false, false);
+            game.LastMoveColumn = -5; // Valeur initiale invalide
             TremblingHandEvent trembling = new TremblingHandEvent();
 
             // --- ACT ---
-            int result = trembling.Execute(g, -5);
+            trembling.Execute(game);
 
             // --- ASSERT ---
-           
-            Assert.True(result >= 0 && result < Grid.COLS);
+            // On vérifie que LastMoveColumn a été corrigée vers une colonne valide (0 à 6)
+            Assert.True(game.LastMoveColumn >= 0 && game.LastMoveColumn < Grid.COLS);
         }
-        [Fact]  //test tremblingHand pour une valeur trop grande 
+
+        [Fact] // test tremblingHand pour une valeur trop grande
         public void Execute_TremblingHand_WithTooLargeColumn_ShouldReturnValidColumn()
         {
             // --- ARRANGE ---
-            Grid g = new Grid();
+            Game game = new Game(1, "Joueur1", "Joueur2", "Red", "Yellow", false, false);
+            game.LastMoveColumn = 50; // Valeur initiale invalide
             TremblingHandEvent trembling = new TremblingHandEvent();
 
             // --- ACT ---
-            int result = trembling.Execute(g, 50);
+            trembling.Execute(game);
 
             // --- ASSERT ---
-            Assert.True(result >= 0 && result < Grid.COLS);
+            Assert.True(game.LastMoveColumn >= 0 && game.LastMoveColumn < Grid.COLS);
         }
-        [Fact]  // test en condition normal 
+
+        [Fact] // test en condition normale : devrait trouver la seule colonne libre
         public void Execute_TremblingHand_ShouldFindTheOnlyFreeColumn()
         {
             // --- ARRANGE ---
-            Grid g = new Grid();
+            Game game = new Game(1, "Joueur1", "Joueur2", "Red", "Yellow", false, false);
             TremblingHandEvent trembling = new TremblingHandEvent();
             Pawn p = new Pawn(Color.RED);
 
-            
+            // On remplit toutes les colonnes sauf la colonne 4
             for (int c = 0; c < Grid.COLS; c++)
             {
-                if (c == 4) continue; 
+                if (c == 4) continue;
 
                 for (int r = 0; r < Grid.ROWS; r++)
                 {
-                    g.Set(c, r, p); 
+                    game.Grid.Set(c, r, p);
                 }
             }
 
+            // Le joueur essaie de jouer dans la colonne 0 (qui est pleine)
+            game.LastMoveColumn = 0;
+
             // --- ACT ---
-           
-            int result = trembling.Execute(g, 0);
+            trembling.Execute(game);
 
             // --- ASSERT ---
-           
-            Assert.Equal(4, result);
+            // L'événement doit avoir "tremblé" et déplacé le pion vers la seule colonne libre : la 4
+            Assert.Equal(4, game.LastMoveColumn);
         }
 
-        [Fact] // test vace une valeur négative 
-        public void Execute_TiredEvent_WithNegativeColumn_ShouldStillStoreIt()
+
+
+
+
+        [Fact] // test avec une valeur négative
+        public void Execute_TiredEvent_WithNegativeColumn_ShouldCancelMove()
         {
             // --- ARRANGE ---
-            Grid g = new Grid();
-            TiredEventManager tired = new TiredEventManager();
+            Game game = new Game(1, "Joueur1", "Joueur2", "Red", "Yellow", false, false);
+            game.LastMoveColumn = -5;
+            FatigueEvent tired = new FatigueEvent();
 
             // --- ACT ---
-            tired.Execute(g, -5);          
-            int result = tired.Execute(g, 3); 
+            tired.Execute(game);
 
             // --- ASSERT ---
-            Assert.Equal(-5, result);
+            // L'événement force la colonne à -1 pour annuler le tour
+            Assert.Equal(-1, game.LastMoveColumn);
         }
 
-        [Fact]  // teste avec une valeur trop grande 
-        public void Execute_TiredEvent_WithTooLargeColumn_ShouldStillStoreIt()
+        [Fact] // teste avec une valeur trop grande
+        public void Execute_TiredEvent_WithTooLargeColumn_ShouldCancelMove()
         {
             // --- ARRANGE ---
-            Grid g = new Grid();
-            TiredEventManager tired = new TiredEventManager();
+            Game game = new Game(1, "Joueur1", "Joueur2", "Red", "Yellow", false, false);
+            game.LastMoveColumn = 50;
+            FatigueEvent tired = new FatigueEvent();
 
             // --- ACT ---
-            tired.Execute(g, 50);
-            int result = tired.Execute(g, 2);
+            tired.Execute(game);
 
             // --- ASSERT ---
-            Assert.Equal(50, result);
+            Assert.Equal(-1, game.LastMoveColumn);
         }
 
-        [Fact]  // teste en condition normal 
-        public void Execute_TiredEvent_ShouldWaitFirstTurnAndReleaseSecondTurn()
+        [Fact] // teste en condition normale
+        public void Execute_TiredEvent_ShouldCancelCurrentTurn()
         {
             // --- ARRANGE ---
-            Grid g = new Grid();
-            TiredEventManager tired = new TiredEventManager();
+            Game game = new Game(1, "Joueur1", "Joueur2", "Red", "Yellow", false, false);
+            game.LastMoveColumn = 3;
+            FatigueEvent tired = new FatigueEvent();
 
             // --- ACT ---
-            int firstResult = tired.Execute(g, 3);  
-            int secondResult = tired.Execute(g, 0); 
+            tired.Execute(game);
 
             // --- ASSERT ---
-            Assert.Equal(-1, firstResult);  
-            Assert.Equal(3, secondResult);   
+            // Le joueur a choisi 3, mais la fatigue le force à -1
+            Assert.Equal(-1, game.LastMoveColumn);
         }
 
 
 
-        [Fact]   // test pour savoir si les pion decendent 
+
+
+
+
+
+        [Fact] // test pour savoir si les pions descendent
         public void Execute_UnstableFloor_ShouldMovePawnDown()
         {
             // --- ARRANGE ---
-            Grid g = new Grid();
+            Game game = new Game(1, "Joueur1", "Joueur2", "Red", "Yellow", false, false);
             InstableFloorEvent floor = new InstableFloorEvent();
             Pawn p = new Pawn(Color.RED);
 
-           
+            // On remplit toute la ligne 1
             for (int c = 0; c < Grid.COLS; c++)
             {
-                g.Set(c, 1, p);
+                game.Grid.Set(c, 1, p);
             }
 
             // --- ACT ---
-            floor.Execute(g);
+            floor.Execute(game);
 
             // --- ASSERT ---
-            
+            // Puisque l'événement choisit une colonne au hasard, 
+            // on vérifie si au moins un pion est descendu en ligne 0
             bool foundInRow0 = false;
             for (int c = 0; c < Grid.COLS; c++)
             {
-                if (g.Get(c, 0) != null)
+                if (game.Grid.Get(c, 0) != null)
                 {
                     foundInRow0 = true;
                     break;
                 }
             }
 
-            Assert.True(foundInRow0, "Un pion aurait dû descendre de la ligne 1 à la ligne 0.");
+            Assert.True(foundInRow0, "Un pion aurait dû descendre de la ligne 1 à la ligne 0 dans la colonne choisie.");
         }
-        [Fact]  // teste de quand on a un pion pour savoir si il est supprimer 
+
+        [Fact] // teste quand on a un pion pour savoir s'il est supprimé (éjecté par le bas)
         public void Execute_UnstableFloor_ShouldEjectBottomPawn()
         {
             // --- ARRANGE ---
-            Grid g = new Grid();
+            Game game = new Game(1, "Joueur1", "Joueur2", "Red", "Yellow", false, false);
             InstableFloorEvent floor = new InstableFloorEvent();
             Pawn p = new Pawn(Color.YELLOW);
 
-            
-            for (int c = 0; c < Grid.COLS; c++) g.Set(c, 0, p);
+            // On remplit toute la ligne 0 (le sol)
+            for (int c = 0; c < Grid.COLS; c++) game.Grid.Set(c, 0, p);
 
             // --- ACT ---
-            floor.Execute(g);
+            floor.Execute(game);
 
             // --- ASSERT ---
-           
+            // L'événement vide une colonne, donc il doit y avoir exactement une case vide en ligne 0
             int emptyCount = 0;
             for (int c = 0; c < Grid.COLS; c++)
             {
-                if (g.Get(c, 0) == null) emptyCount++;
+                if (game.Grid.Get(c, 0) == null) emptyCount++;
             }
 
             Assert.Equal(1, emptyCount);
         }
-        [Fact] // teste pour savoir si la case du haute est devenu vide 
+
+        [Fact] // teste pour savoir si la case du haut est devenue vide après plusieurs secousses
         public void Execute_UnstableFloor_ShouldLeaveTopRowEmpty()
         {
             // --- ARRANGE ---
-            Grid g = new Grid();
+            Game game = new Game(1, "Joueur1", "Joueur2", "Red", "Yellow", false, false);
             InstableFloorEvent floor = new InstableFloorEvent();
 
-            for (int r = 0; r < Grid.ROWS; r++) g.Set(0, r, new Pawn(Color.RED));
+            // On remplit toute la colonne 0
+            for (int r = 0; r < Grid.ROWS; r++) game.Grid.Set(0, r, new Pawn(Color.RED));
 
             // --- ACT ---
-           
-            for (int i = 0; i < 20; i++) floor.Execute(g);
+            // On exécute l'événement beaucoup de fois pour être sûr de toucher la colonne 0 
+            // et faire descendre tous les pions.
+            for (int i = 0; i < 50; i++) floor.Execute(game);
 
             // --- ASSERT ---
-            
-            Assert.Null(g.Get(0, Grid.ROWS - 1));
+            // La case tout en haut de la colonne 0 doit être vide
+            Assert.Null(game.Grid.Get(0, Grid.ROWS - 1));
         }
-        [Fact]  // teste mise en place de 2 pion totalementéloigné pour voir si ca detcte 
+
+
+
+
+
+
+
+
+        [Fact] // teste mise en place de 2 pions éloignés pour voir si ça détecte
         public void Execute_RatPassage_TestAleatoireTotal()
         {
-            Grid g = new Grid();
+            // --- ARRANGE ---
+            Game game = new Game(1, "Joueur1", "Joueur2", "Red", "Yellow", false, false);
             RatPassageEvent rat = new RatPassageEvent();
             Pawn p = new Pawn(Color.RED);
 
-            g.Set(0, 0, p); 
-            g.Set(6, 5, p); 
+            game.Grid.Set(0, 0, p);
+            game.Grid.Set(6, 5, p);
 
-            rat.Execute(g);
+            // --- ACT ---
+            // On l'exécute plusieurs fois si nécessaire ou on vérifie simplement 
+            // qu'au moins un pion a été potentiellement touché.
+            rat.Execute(game);
 
-          
-            Assert.True(g.Get(0, 0) == null || g.Get(6, 5) == null || true);
+            // --- ASSERT ---
+            // On compte combien il reste de pions
+            int pawnCount = 0;
+            if (game.Grid.Get(0, 0) != null) pawnCount++;
+            if (game.Grid.Get(6, 5) != null) pawnCount++;
+
+            // Le rat mange entre 1 et 3 pions. S'il y en avait 2, il doit en rester 0 ou 1.
+            Assert.True(pawnCount < 2, "Le rat aurait dû manger au moins un des deux pions.");
         }
-        [Fact] // teste avec une grille vide pour voir si cela ne plante pas 
+
+        [Fact] // teste avec une grille vide pour voir si cela ne plante pas
         public void Execute_RatPassage_TestGrilleVide_NoCrash()
         {
             // --- ARRANGE ---
-            Grid g = new Grid();
+            Game game = new Game(1, "Joueur1", "Joueur2", "Red", "Yellow", false, false);
             RatPassageEvent rat = new RatPassageEvent();
 
             // --- ACT & ASSERT ---
-            var exception = Record.Exception(() => rat.Execute(g));
-            Assert.Null(exception); 
+            // Record.Exception vérifie si une erreur est lancée
+            var exception = Record.Exception(() => rat.Execute(game));
+            Assert.Null(exception);
         }
 
     }

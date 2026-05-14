@@ -1,10 +1,6 @@
 using System;
 using System.Collections.Generic;
-using RPower.Lib.Events;
-using RPower.Lib.Model;
-
-// On définit un alias clair pour lever l'ambiguïté signalée par le compilateur
-using GameEventModel = RPower.Lib.Model.GameEvent;
+using RPower.Lib.Model; 
 
 namespace RPower.Lib.Manager
 {
@@ -12,8 +8,8 @@ namespace RPower.Lib.Manager
     {
         private static readonly Random random = new Random();
 
-        // Utilisation de l'alias GameEventModel pour garantir qu'on utilise le bon type
-        private readonly List<GameEventModel> _environmentalEvents = new List<GameEventModel>
+        // On utilise directement le nom de la classe de base GameEvent
+        private readonly List<GameEvent> _environmentalEvents = new List<GameEvent>
         {
             new StormEvent(),
             new SteamLeakEvent(),
@@ -21,7 +17,7 @@ namespace RPower.Lib.Manager
             new RatPassageEvent()
         };
 
-        private readonly List<GameEventModel> _playerEvents = new List<GameEventModel>
+        private readonly List<GameEvent> _playerEvents = new List<GameEvent>
         {
             new PanicEvent(),
             new AdrenalineEvent(),
@@ -33,56 +29,48 @@ namespace RPower.Lib.Manager
 
         public void TryEvent(Game game, int playerChoiceColumn, int t)
         {
+            // On s'assure que la colonne choisie par le joueur est stockée 
+            // pour que les événements puissent la lire/modifier
+            game.LastMoveColumn = playerChoiceColumn;
+
             if (random.NextDouble() >= 0.30) return;
 
             bool useEnvironmental = random.NextDouble() < 0.5;
             if (useEnvironmental)
             {
                 int idx = random.Next(0, _environmentalEvents.Count);
-                GameEventModel ev = _environmentalEvents[idx];
-                ApplyEnvironmentalEvent(ev, game.Grid);
+                GameEvent ev = _environmentalEvents[idx];
+
+                // On passe l'objet 'game' entier et non plus juste la grille
+                ApplyEnvironmentalEvent(ev, game);
+
                 GameEventTriggered?.Invoke(this, new GameEventTriggeredArgs(ev.GetType().Name, null));
             }
             else
             {
                 int idx = random.Next(0, _playerEvents.Count);
-                GameEventModel ev = _playerEvents[idx];
+                GameEvent ev = _playerEvents[idx];
 
+                // On récupère le joueur actuel (t % 2)
                 Player currentPlayer = game.Players[t % 2];
-                ApplyPlayerEvent(ev, game, currentPlayer, playerChoiceColumn);
+
+                ApplyPlayerEvent(ev, game);
+
                 GameEventTriggered?.Invoke(this, new GameEventTriggeredArgs(ev.GetType().Name, currentPlayer));
             }
         }
 
-        private static void ApplyEnvironmentalEvent(GameEventModel ev, Grid grid)
+        private static void ApplyEnvironmentalEvent(GameEvent ev, Game game)
         {
-            switch (ev)
-            {
-                case StormEvent storm: storm.Execute(grid); break;
-                case SteamLeakEvent steam: steam.Execute(grid); break;
-                case InstableFloorEvent floor: floor.Execute(grid); break;
-                case RatPassageEvent rat: rat.Execute(grid); break;
-            }
+            // Toutes nos méthodes Execute prennent désormais l'objet Game en paramètre
+            ev.Execute(game);
         }
 
-        private static void ApplyPlayerEvent(GameEventModel ev, Game game, Player player, int column)
+        private static void ApplyPlayerEvent(GameEvent ev, Game game)
         {
-            switch (ev)
-            {
-                case PanicEvent panic:
-                    panic.Execute(game.Grid, column);
-                    break;
-                case AdrenalineEvent adr:
-                    adr.SetPlayerPawn(new Pawn(player.Color));
-                    adr.Execute(game.Grid, column);
-                    break;
-                case TremblingHandEvent tremble:
-                    tremble.Execute(game.Grid, column);
-                    break;
-                case FatigueEvent fatigue:
-                    fatigue.Execute(game);
-                    break;
-            }
+            // Toutes nos méthodes Execute prennent désormais l'objet Game en paramètre
+            // La colonne est déjà dans game.LastMoveColumn
+            ev.Execute(game);
         }
     }
 

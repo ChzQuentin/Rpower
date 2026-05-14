@@ -20,7 +20,7 @@ namespace RPower.Lib.Manager
             return true;
         }
 
-        public bool IsColumnFull(Grid grid)
+        public bool IsGridFull(Grid grid )
         {
             return grid.IsGridFull();
         }

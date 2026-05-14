@@ -8,7 +8,17 @@
         public string CurrentPlayerName { get; set; }
         public Grid Grid { get; private set; }
         public Player[] Players { get; private set; }
+        public Move LastMove { get; set; }
+        public List<GameEvent> GameEvents { get; private set; }
+        public int LastMoveColumn { get; set;  }
 
+        
+        
+        
+        
+        
+        
+        
         public Game(int gameId, string player1Name, string player2Name, string player1Color, string player2Color, bool p1IsBot = false, bool p2IsBot = false)
         {
             Id = gameId;
@@ -25,6 +35,17 @@
             Grid = new Grid();
             Players = new Player[2] { p1, p2 };
             CurrentPlayerName = p1.Name;
+        }
+        public Player GetCurrentPlayerObject()
+        {
+            for (int i = 0; i < Players.Length; i++)
+            {
+                if (Players[i].Name == CurrentPlayerName)
+                {
+                    return Players[i];
+                }
+            }
+            return null;
         }
     }
 }

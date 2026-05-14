@@ -6,10 +6,10 @@
         public readonly int TAxis;
         public readonly int PlayerChoiceColumn;
 
-        public Move(string playerName, int tAxis, int playerChoiceColumn)
+        public Move(string playerName, int playerChoiceColumn)
         {
             PlayerName = playerName;
-            TAxis = tAxis;
+           
             PlayerChoiceColumn = playerChoiceColumn;
         }
     }
