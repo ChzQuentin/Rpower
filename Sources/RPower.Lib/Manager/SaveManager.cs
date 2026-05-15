@@ -27,9 +27,9 @@ namespace RPower.Lib.Manager
 
         public bool UseStub()
         {
-            System.Console.Write("Voulez-vous utiliser le Stub de test ? (o/n) : ");
+            System.Console.Write("Do you want to use a stub? (y/yes for yes): (if no, the game will be played normally) ");
             string? reponse = System.Console.ReadLine()?.ToLower();
-            return reponse == "o" || reponse == "oui";
+            return reponse == "y" || reponse == "yes";
         }
     }
 }
