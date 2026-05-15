@@ -2,6 +2,12 @@ using RPower.Lib.Model;
 
 namespace RPower.Lib.Manager
 {
+    /// <summary>
+    /// Manager pour gérer la logique de manipulation de la grille, y compris l'ajout de pions,
+    /// le déplacement de pions, la vérification des colonnes pleines, et d'autres opérations liées à l'état de la grille.
+    /// Ce manager est responsable de s'assurer que les règles de placement des pions sont respectées et de fournir des méthodes pour interagir avec la grille
+    /// de manière cohérente et efficace.
+    /// </summary>
     public class GridManager : IGridManager
     {
         public bool AddPawn(Grid grid, int column, bool isBot)
@@ -20,7 +26,7 @@ namespace RPower.Lib.Manager
             return true;
         }
 
-        public bool IsGridFull(Grid grid )
+        public bool IsGridFull(Grid grid)
         {
             return grid.IsGridFull();
         }
@@ -37,6 +43,21 @@ namespace RPower.Lib.Manager
                 if (grid.Get(column, y) == null) return y;
             }
             return Grid.ROWS - 1;
+        }
+
+        public void CompactColumn(Grid grid, int col)
+        {
+            int writeRow = 0;
+            for (int r = 0; r < Grid.ROWS; r++)
+            {
+                Pawn? p = grid.Get(col, r);
+                if (p != null)
+                {
+                    grid.Set(col, writeRow, p);
+                    if (writeRow != r) grid.Set(col, r, null);
+                    writeRow++;
+                }
+            }
         }
     }
 }
