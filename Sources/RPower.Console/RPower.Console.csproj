@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\RPower.Lib\RPower.Lib.csproj" />
+    <ProjectReference Include="..\RPower.Stub\RPower.Stub.csproj" />
   </ItemGroup>
 
 </Project>

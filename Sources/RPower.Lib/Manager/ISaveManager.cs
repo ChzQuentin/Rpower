@@ -14,6 +14,6 @@ namespace RPower.Lib.Manager
     {
         void SaveGame(int slot, Game game);
         Game? LoadGame(int slot);
-        bool UseStub(Game game);
+        bool UseStub();
     }
 }

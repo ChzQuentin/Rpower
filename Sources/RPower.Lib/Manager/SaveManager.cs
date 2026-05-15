@@ -25,9 +25,11 @@ namespace RPower.Lib.Manager
             return game;
         }
 
-        public bool UseStub(Game game)
+        public bool UseStub()
         {
-            return true;
+            System.Console.Write("Voulez-vous utiliser le Stub de test ? (o/n) : ");
+            string? reponse = System.Console.ReadLine()?.ToLower();
+            return reponse == "o" || reponse == "oui";
         }
     }
 }
