@@ -9,7 +9,6 @@ namespace MonProjet
     {
         static void Main(string[] args)
         {
-            // Votre code ici
         }
     }
 }
