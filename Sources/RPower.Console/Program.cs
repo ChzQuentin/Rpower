@@ -2,6 +2,7 @@
 using RPower.Lib.Events;
 using RPower.Lib.Manager;
 using RPower.Lib.Model;
+using RPower.Stub; 
 
 namespace RPower.Console
 {
@@ -44,8 +45,7 @@ namespace RPower.Console
         /// <param name="args">Arguments de la ligne de commande (non utilisés).</param>
         static void Main(string[] args)
         {
-                //<<<<<<< HEAD
-            // Enregistrement des gestionnaires d'événements pour les événements du GameManager
+            // Abonnements aux événements d'origine (inchangé)
             _gameMgr.GameStarted += OnGameStarted;
             _gameMgr.TurnChanged += OnTurnChanged;
             _gameMgr.MoveMade += OnMoveMade;
@@ -54,15 +54,34 @@ namespace RPower.Console
 
             AfficherTitre();
 
+            // 1. On instancie le manager (qui est notre Stub)
+            SaveManager stubManager = new RPower.Stub.StubSaveManager();
+
             bool rejouer = true;
-            while (rejouer)// Boucle principale pour gérer les parties successives
+            while (rejouer)
             {
                 _tourIndex = 0;
                 _partieTerminee = false;
 
-                (Player p1, Player p2) = SaisirMenu();
+                Game nouvellePartie;
 
-                Game nouvellePartie = new Game(_rng.Next(1000, 9999), p1, p2);// Création d'une nouvelle partie avec un identifiant aléatoire et les joueurs sélectionnés(utile pour le replay)
+                // 2. On laisse le choix à l'utilisateur à chaque partie
+                if (stubManager.UseStub())
+                {
+                    // MODE STUB : On charge directement la partie de test
+                    System.Console.WriteLine("\n Chargement de la partie du Stub (MonsieurBatache vs RPowerIA)...");
+                    nouvellePartie = stubManager.LoadGame(1)!;
+                }
+                else
+                {
+                    // MODE NORMAL : Saisie manuelle à la main comme avant !
+                    System.Console.WriteLine("\n[MODE NORMAL] Lancement de la configuration manuelle...");
+                    (Player p1, Player p2) = SaisirMenu();
+                    nouvellePartie = new Game(_rng.Next(1000, 9999), p1, p2);
+                }
+
+                // Le reste de la boucle de jeu ne bouge pas d'un poil
+                nouvellePartie.ResetGrid();
                 _gameMgr.StartGame(nouvellePartie);
 
                 while (!_partieTerminee)
@@ -70,12 +89,12 @@ namespace RPower.Console
                     Player joueurActuel = nouvellePartie.Players[_tourIndex % 2];
                     int colonne = ChoisirColonne(nouvellePartie, joueurActuel);
 
-                    try// Tente de jouer le tour avec la colonne choisie et gère les exceptions en affichant un message d'erreur
+                    try
                     {
                         _gameMgr.PlayTurn(nouvellePartie, colonne, _tourIndex);
                         _tourIndex++;
                     }
-                    catch (Exception ex)// Capture toute exception pouvant survenir lors de PlayTurn (comme une colonne pleine ou bloquée) et affiche un message d'erreur
+                    catch (Exception ex)
                     {
                         System.Console.WriteLine($"Erreur : {ex.Message}");
                     }
@@ -85,8 +104,6 @@ namespace RPower.Console
             }
 
             System.Console.WriteLine("\nThanks for playing RPower! See you soon!");
-           // =======
-            //>>>>>>> 3f36d36e10d0d3678f52b22cf7da16366e50c6b7
         }
         /// <summary>
         /// Affiche sur la console les noms et les couleurs des deux joueurs, puis attend que l'utilisateur appuie sur
