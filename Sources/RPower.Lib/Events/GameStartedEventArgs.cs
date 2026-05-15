@@ -2,6 +2,9 @@ using RPower.Lib.Model;
 
 namespace RPower.Lib.Events
 {
+    /// <summary>
+    /// Evenement representant les arguments d'un evenement de debut de partie, incluant les deux joueurs qui vont s'affronter.
+    /// </summary>
     public class GameStartedEventArgs : EventArgs
     {
         public Player Player1 { get; }

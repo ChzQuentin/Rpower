@@ -1,5 +1,8 @@
 ﻿namespace RPower.Lib.Model
 {
+    /// <summary>
+    /// Model représentant un pion dans le jeu de Puissance 4, caractérisé par sa couleur (jaune ou rouge).
+    /// </summary>
     public class Pawn
     {
         public Color Color

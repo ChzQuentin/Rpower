@@ -1,5 +1,8 @@
 namespace RPower.Lib.Model
 {
+    /// <summary>
+    /// modele d'événement de "main tremblante" qui modifie la colonne choisie par le joueur de manière aléatoire,
+    /// </summary>
     public class TremblingHandEvent : GameEvent
     {
         private static readonly Random random = new Random();

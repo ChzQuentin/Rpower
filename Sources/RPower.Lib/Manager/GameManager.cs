@@ -4,6 +4,12 @@ using RPower.Lib.Manager;
 
 namespace RPower.Lib.Manager
 {
+    /// <summary>
+    /// Manager central du jeu, responsable de la logique principale de déroulement d'une partie,
+    /// de la gestion des tours, de l'interaction avec les autres managers (WinManager, ReplayManager, GridManager, BotManager, EventManager),
+    /// et de la communication avec l'interface utilisateur via des événements. C'est le cœur du moteur de jeu qui orchestre tous les aspects du jeu
+    /// pour assurer une expérience fluide et cohérente.
+    /// </summary>
     public class GameManager
     {
         public const float EVENT_PROBABILITY = 0.30f;
@@ -28,6 +34,9 @@ namespace RPower.Lib.Manager
         public event EventHandler<GameHistoryRequestedEventArgs>? GameHistoryRequested;
         public event EventHandler<PlayerRankingRequestedEventArgs>? PlayerRankingRequested;
         public event EventHandler<GameReplayRequestedEventArgs>? GameReplayRequested;
+        public event EventHandler<SuddenDeathStartedEventArgs>? SuddenDeathStarted;
+        public event EventHandler<ShipJudgmentExecutedEventArgs>? ShipJudgmentExecuted;
+        public event EventHandler<PartialResetEventArgs>? PartialResetExecuted;
 
         public Game? CurrentGame { get; private set; }
 
@@ -45,10 +54,21 @@ namespace RPower.Lib.Manager
                 throw new InvalidOperationException("No game in progress.");
 
             Player currentPlayer = game.Players[t % 2];
-            int column = playerChoiceColumn;
+            game.LastMoveColumn = playerChoiceColumn;
 
-            if (random.NextDouble() < EVENT_PROBABILITY)
-                _eventManager.TryEvent(game, column, t);
+            int column = game.LastMoveColumn;
+
+            if (column < 0 || column >= Grid.COLS)
+            {
+                game.DecrementBlockedColumns();
+                Player nextPlayer = game.Players[(t + 1) % 2];
+                game.CurrentPlayerName = nextPlayer.Name;
+                TurnChanged?.Invoke(this, new TurnChangedEventArgs(nextPlayer));
+                return;
+            }
+
+            if (game.IsColumnBlocked(column))
+                throw new InvalidOperationException($"Column {column + 1} is blocked by steam! Choose another one.");
 
             int row = _gridManager.FindFirstEmptyRow(game.Grid, column);
             Pawn pawn = new Pawn(currentPlayer.Color);
@@ -57,6 +77,9 @@ namespace RPower.Lib.Manager
             Move move = new Move(currentPlayer.Name, column);
             _replayManager.RecordMove(move);
             MoveMade?.Invoke(this, new MoveMadeEventArgs(currentPlayer, column, row));
+
+            if (random.NextDouble() < EVENT_PROBABILITY)
+                _eventManager.TryEvent(game, playerChoiceColumn, t);
 
             Player? winner = _winManager.GetWinner(game);
             if (winner != null)
@@ -67,10 +90,48 @@ namespace RPower.Lib.Manager
 
             if (game.Grid.IsGridFull())
             {
-                GameEnded?.Invoke(this, new GameEndedEventArgs(null));
-                return;
+                int roll = random.Next(0, 3);
+                if (roll == 0)
+                {
+                    // Mort subite : reset grille, la partie continue
+                    game.ResetGrid();
+                    SuddenDeathStarted?.Invoke(this, new SuddenDeathStartedEventArgs());
+                }
+                else if (roll == 1)
+                {
+                    // Jugement du navire : supprime des pions jusqu'à un gagnant
+                    var removed = new List<(int, int)>();
+                    int maxTries = Grid.COLS * Grid.ROWS * 2;
+                    int tries = 0;
+                    while (_winManager.GetWinner(game) == null && tries < maxTries)
+                    {
+                        int col = random.Next(0, Grid.COLS);
+                        int r = random.Next(0, Grid.ROWS);
+                        if (game.Grid.Get(col, r) != null)
+                        {
+                            game.Grid.Set(col, r, null);
+                            removed.Add((col, r));
+                        }
+                        tries++;
+                    }
+                    Player? shipWinner = _winManager.GetWinner(game);
+                    ShipJudgmentExecuted?.Invoke(this, new ShipJudgmentExecutedEventArgs(removed));
+                    GameEnded?.Invoke(this, new GameEndedEventArgs(shipWinner));
+                    return;
+                }
+                else
+                {
+                    // Reset partiel : vide la moitié haute (lignes 3 à 5) puis compacte
+                    for (int x = 0; x < Grid.COLS; x++)
+                        for (int y = Grid.ROWS / 2; y < Grid.ROWS; y++)
+                            game.Grid.Set(x, y, null);
+                    for (int x = 0; x < Grid.COLS; x++)
+                        _gridManager.CompactColumn(game.Grid, x);
+                    PartialResetExecuted?.Invoke(this, new PartialResetEventArgs(Grid.ROWS / 2));
+                }
             }
 
+            game.DecrementBlockedColumns();
             Player next = game.Players[(t + 1) % 2];
             game.CurrentPlayerName = next.Name;
             TurnChanged?.Invoke(this, new TurnChangedEventArgs(next));
@@ -87,5 +148,7 @@ namespace RPower.Lib.Manager
 
         public ReplayManager ReplayManager => _replayManager;
         public BotManager BotManager => _botManager;
+
+        public EventManager EventManager => _eventManager;
     }
 }

@@ -1,18 +1,22 @@
 namespace RPower.Lib.Model
 {
+    /// <summary>
+    /// Model pour représenter un événement de sol instable dans le jeu,
+    /// </summary>
     public class InstableFloorEvent : GameEvent
     {
         private static readonly Random random = new Random();
 
         public InstableFloorEvent() : base(14) { }
 
-
-
-
         public override void Execute(Game game)
         {
             Grid g = game.Grid;
             int targetCol = random.Next(0, Grid.COLS);
+
+            if (g.Get(targetCol, 0) != null)
+                g.SetScarred(targetCol, 0);
+
             for (int r = 0; r < Grid.ROWS - 1; r++)
             {
                 g.Set(targetCol, r, g.Get(targetCol, r + 1));

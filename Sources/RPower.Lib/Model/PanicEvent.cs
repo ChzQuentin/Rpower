@@ -1,5 +1,8 @@
 namespace RPower.Lib.Model
 {
+    /// <summary>
+    /// Model pour représenter un événement de panique dans le jeu, qui se déclenche lorsque le joueur choisit de jouer dans la colonne centrale de la grille.
+    /// </summary>
     public class PanicEvent : GameEvent
     {
 

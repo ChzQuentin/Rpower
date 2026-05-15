@@ -1,19 +1,17 @@
 namespace RPower.Lib.Model
 {
+    /// <summary>
+    ///modele d'événement pour représenter le passage d'un rat dans la grille, qui peut manger des pions et laisser des cicatrices sur les cases où il est passé.
+    /// </summary>
     public class RatPassageEvent : GameEvent
     {
         private static readonly Random random = new Random();
 
         public RatPassageEvent() : base(14) { }
 
-
-
-
-
         public override void Execute(Game game)
         {
             Grid g = game.Grid;
-
 
             int nbToEat = random.Next(1, 4);
             int eaten = 0;
@@ -26,6 +24,7 @@ namespace RPower.Lib.Model
                 if (g.Get(col, row) != null)
                 {
                     g.Set(col, row, null);
+                    g.SetScarred(col, row);
                     eaten++;
                 }
                 tries++;
