@@ -25,7 +25,7 @@ namespace RPower.Lib.Manager
             return game;
         }
 
-        public bool UseStub()
+        public virtual bool UseStub()
         {
             System.Console.Write("Do you want to use a stub? (y/yes for yes): (if no, the game will be played normally) ");
             string? reponse = System.Console.ReadLine()?.ToLower();
