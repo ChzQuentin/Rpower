@@ -1,0 +1,212 @@
+using RPower.Lib.Manager;
+using RPower.Lib.Model;
+using Xunit;
+
+namespace RPower.Test
+{
+    public class GameManagerTests
+    {
+        private Game NewGame() => new Game(1, "J1", "J2", "Red", "Yellow", false, false);
+
+        [Fact]
+        public void StartGame_DéclenchementsEventGameStarted()
+        {
+            var gm = new GameManager();
+            bool fired = false;
+            gm.GameStarted += (_, _) => fired = true;
+            gm.StartGame(NewGame());
+            Assert.True(fired);
+        }
+
+        [Fact]
+        public void StartGame_DéclenchementsEventTurnChanged()
+        {
+            var gm = new GameManager();
+            bool fired = false;
+            gm.TurnChanged += (_, _) => fired = true;
+            gm.StartGame(NewGame());
+            Assert.True(fired);
+        }
+
+        [Fact]
+        public void StartGame_CurrentGameAssigné()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            gm.StartGame(game);
+            Assert.Same(game, gm.CurrentGame);
+        }
+
+        [Fact]
+        public void StartGame_ReplayManagerReset()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            gm.StartGame(game);
+            gm.PlayTurn(game, 0, 0);
+            gm.StartGame(NewGame());
+            Assert.Empty(gm.ReplayManager.GetMoves());
+        }
+
+        [Fact]
+        public void PlayTurn_SansStartGame_LèveInvalidOperationException()
+        {
+            var gm = new GameManager();
+            Assert.Throws<InvalidOperationException>(() => gm.PlayTurn(NewGame(), 0, 0));
+        }
+
+        [Fact]
+        public void PlayTurn_ColonneValide_DéclenchementsEventMoveMade()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            gm.StartGame(game);
+            bool fired = false;
+            gm.MoveMade += (_, _) => fired = true;
+            gm.PlayTurn(game, 0, 0);
+            Assert.True(fired);
+        }
+
+        [Fact]
+        public void PlayTurn_ColonneValide_PionPoséDansGrille()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            gm.StartGame(game);
+            gm.PlayTurn(game, 3, 0);
+            Assert.NotNull(game.Grid.Get(3, 0));
+        }
+
+        [Fact]
+        public void PlayTurn_ColonneNégative_PasseTourSansCrash()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            gm.StartGame(game);
+            var ex = Record.Exception(() => gm.PlayTurn(game, -1, 0));
+            Assert.Null(ex);
+        }
+
+        [Fact]
+        public void PlayTurn_ColonneTropGrande_PasseTourSansCrash()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            gm.StartGame(game);
+            var ex = Record.Exception(() => gm.PlayTurn(game, 99, 0));
+            Assert.Null(ex);
+        }
+
+        [Fact]
+        public void PlayTurn_ColonneBloquée_NeCrashePas()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            gm.StartGame(game);
+            game.BlockedColumns[0] = 3;
+            var ex = Record.Exception(() => gm.PlayTurn(game, 0, 0));
+            Assert.Null(ex);
+        }
+
+        [Fact]
+        public void PlayTurn_ColonneBloquée_DécrémenteLeCompteur()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            gm.StartGame(game);
+            game.BlockedColumns[0] = 3;
+            gm.PlayTurn(game, 0, 0);
+            // Après le tour (colonne bloquée ou non), DecrementBlockedColumns est appelé
+            Assert.True(!game.BlockedColumns.ContainsKey(0) || game.BlockedColumns[0] < 3);
+        }
+
+        [Fact]
+        public void PlayTurn_QuandGagnant_DéclenchementsEventGameEnded()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            gm.StartGame(game);
+            bool ended = false;
+            gm.GameEnded += (_, _) => ended = true;
+            game.Grid.Set(0, 0, new Pawn(Color.RED));
+            game.Grid.Set(1, 0, new Pawn(Color.RED));
+            game.Grid.Set(2, 0, new Pawn(Color.RED));
+            gm.PlayTurn(game, 3, 0);
+            Assert.True(ended);
+        }
+
+        [Fact]
+        public void PlayTurn_LastMoveAssigné()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            gm.StartGame(game);
+            gm.PlayTurn(game, 2, 0);
+            Assert.Equal(2, game.LastMove.PlayerChoiceColumn);
+        }
+
+        [Fact]
+        public void PlayTurn_TurnNumberBienTransmisDansLastMove()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            gm.StartGame(game);
+            gm.PlayTurn(game, 2, 4);
+            Assert.Equal(4, game.LastMove.TurnNumber);
+        }
+
+        [Fact]
+        public void PlayTurn_CoupEnregistréDansReplay()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            gm.StartGame(game);
+            gm.PlayTurn(game, 2, 0);
+            Assert.Single(gm.ReplayManager.GetMoves());
+        }
+
+        [Fact]
+        public void IsGameOver_GrilleVide_RetourneFalse()
+        {
+            var gm = new GameManager();
+            Assert.False(gm.IsGameOver(NewGame()));
+        }
+
+        [Fact]
+        public void IsGameOver_QuatreAlignés_RetourneTrue()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            for (int i = 0; i < 4; i++) game.Grid.Set(i, 0, new Pawn(Color.RED));
+            Assert.True(gm.IsGameOver(game));
+        }
+
+        [Fact]
+        public void IsGameOver_GrilleRemplieSansGagnant_RetourneTrue()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            for (int x = 0; x < Grid.COLS; x++)
+                for (int y = 0; y < Grid.ROWS; y++)
+                    game.Grid.Set(x, y, new Pawn((x + y) % 2 == 0 ? Color.RED : Color.YELLOW));
+            Assert.True(gm.IsGameOver(game));
+        }
+
+        [Fact]
+        public void FindGameSave_RetourneTrue()
+        {
+            var gm = new GameManager();
+            Assert.True(gm.FindGameSave(NewGame()));
+        }
+
+        [Fact]
+        public void FindGameSave_DéclenchementsEventGameSaveRequested()
+        {
+            var gm = new GameManager();
+            bool fired = false;
+            gm.GameSaveRequested += (_, _) => fired = true;
+            gm.FindGameSave(NewGame());
+            Assert.True(fired);
+        }
+    }
+}

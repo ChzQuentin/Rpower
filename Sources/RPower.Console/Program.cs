@@ -75,7 +75,7 @@ namespace RPower.Console
                 else
                 {
                     // MODE NORMAL : Saisie manuelle à la main comme avant !
-                    System.Console.WriteLine("\n[MODE NORMAL] Lancement de la configuration manuelle...");
+                    System.Console.WriteLine("\nPour tester le stub de sauvgarde de partie il faut l'activer dans le code (true dans StubSaveManager)");
                     (Player p1, Player p2) = SaisirMenu();
                     nouvellePartie = new Game(_rng.Next(1000, 9999), p1, p2);
                 }
