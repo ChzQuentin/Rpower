@@ -15,5 +15,7 @@ namespace RPower.Lib.Manager
         bool DropPawn(Grid grid, int xAxis, int yAxis, int yAxis2);
         bool IsGridFull(Grid grid);
         bool IsColumnFull(Grid grid, int yAxis, int xAxis);
+        int FindFirstEmptyRow(Grid grid, int column);
+        void CompactColumn(Grid grid, int col);
     }
 }
