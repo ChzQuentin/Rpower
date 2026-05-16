@@ -6,37 +6,40 @@ PROJECT_LOGO           = ../../Images/rpower.png
 # Output
 OUTPUT_DIRECTORY       = /docs/doxygen
 OPTIMIZE_OUTPUT_JAVA   = YES
-
-# Extraction Options
-EXTRACT_ALL            = YES
-EXTRACT_PRIVATE        = NO
-EXTRACT_PRIV_VIRTUAL   = NO
-EXTRACT_PACKAGE        = NO
-EXTRACT_STATIC         = YES
-EXTRACT_LOCAL_CLASSES  = YES
-EXTRACT_LOCAL_METHODS  = NO
-SORT_MEMBER_DOCS       = NO
-SHOW_NAMESPACES        = YES
+GENERATE_HTML          = YES
 
 # Input
 INPUT                  = ../../Sources
-EXCLUDE_PATTERNS       = */RPower.Test/*
-EXCLUDE_PATTERNS       += */bin/*
-EXCLUDE_PATTERNS       += */obj/*
+FILE_PATTERNS          = *.cs
+RECURSIVE              = YES
 
-# HTML Output
-GENERATE_HTML          = YES
+EXCLUDE_PATTERNS       = */RPower.Test/*
+EXCLUDE_PATTERNS      += */bin/*
+EXCLUDE_PATTERNS      += */obj/*
+
+# Extraction
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+
+# C#
+OPTIMIZE_OUTPUT_FOR_C  = NO
+OPTIMIZE_OUTPUT_JAVA   = YES
+OPTIMIZE_FOR_FORTRAN   = NO
+
+# Parsing C#
+EXTENSION_MAPPING      = cs=C#
+
+# Source browser
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = YES
+
+# HTML
 HTML_OUTPUT            = html
-HTML_FILE_EXTENSION    = .html
-HTML_HEADER            =
 HTML_FOOTER            = footer.html
-HTML_STYLESHEET        =
-HTML_EXTRA_STYLESHEET  =
 HTML_EXTRA_FILES       = ../../Images/codefirst.png
+
 HTML_COLORSTYLE_HUE    = 215
 HTML_COLORSTYLE_SAT    = 45
 HTML_COLORSTYLE_GAMMA  = 240
 HTML_TIMESTAMP         = NO
-HTML_DYNAMIC_MENUS     = YES
-HTML_DYNAMIC_SECTIONS  = NO
-HTML_INDEX_NUM_ENTRIES = 100
