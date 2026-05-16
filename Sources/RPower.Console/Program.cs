@@ -43,7 +43,7 @@ namespace RPower.Console
         /// message d'erreur. Propose de rejouer via LireOuiNon et affiche un message d'au revoir. Utilise
         /// l'entrée/sortie console et a des effets de bord via le gestionnaire de jeu et les événements.</remarks>
         /// <param name="args">Arguments de la ligne de commande (non utilisés).</param>
-        static void Main(string[] args)
+        internal static void Main(string[] args)
         {
             // Abonnements aux événements d'origine (inchangé)
             _gameMgr.GameStarted += OnGameStarted;
