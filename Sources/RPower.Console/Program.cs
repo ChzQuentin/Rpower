@@ -15,7 +15,7 @@ namespace RPower.Console
     /// _partieTerminee) et fournit des utilitaires pour l'affichage de la grille, la saisie utilisateur et la gestion
     /// du replay. Conçu pour une application console monopolisant le thread principal ; non thread-safe.</remarks>
     [ExcludeFromCodeCoverage]
-    internal class Program
+    internal static class Program
     {
         private const string PION_ROUGE = " R "; // Représentation textuelle d'un pion rouge dans la console
         private const string PION_JAUNE = " Y ";// Représentation textuelle d'un pion jaune dans la console
@@ -31,15 +31,13 @@ namespace RPower.Console
 
         private static readonly Random _rng = new Random(); // Générateur d'aléatoires pour les événements et les bots
         private static readonly GameManager _gameMgr = new GameManager();
-        private static int _tourIndex = 0;
-        private static bool _partieTerminee = false;
 
         /// <summary>
         /// Démarre l'application et exécute la boucle principale du jeu en orchestrant les événements, la saisie
         /// utilisateur, la gestion des tours et la logique de rejouer.
         /// </summary>
         /// <remarks>Enregistre les gestionnaires d'événements, affiche le titre et lance une boucle de
-        /// parties. Pour chaque partie, initialise _tourIndex et _partieTerminee, obtient les joueurs via SaisirMenu,
+        /// parties. Pour chaque partie, initialise tourIndex et partieTerminee, obtient les joueurs via SaisirMenu,
         /// crée une nouvelle Game avec un identifiant aléatoire et appelle _gameMgr.StartGame. Dans la boucle de tours,
         /// choisit une colonne, appelle _gameMgr.PlayTurn, incrémente le tour et capture les exceptions en affichant un
         /// message d'erreur. Propose de rejouer via LireOuiNon et affiche un message d'au revoir. Utilise
@@ -47,11 +45,19 @@ namespace RPower.Console
         /// <param name="args">Arguments de la ligne de commande (non utilisés).</param>
         internal static void Main(string[] args)
         {
+            int tourIndex = 0;
+            bool partieTerminee = false;
+
             // Abonnements aux événements d'origine (inchangé)
             _gameMgr.GameStarted += OnGameStarted;
             _gameMgr.TurnChanged += OnTurnChanged;
             _gameMgr.MoveMade += OnMoveMade;
-            _gameMgr.GameEnded += OnGameEnded;
+            _gameMgr.GameEnded += (s, e) =>
+            {
+                partieTerminee = true;
+                string message = e.IsDraw ? "No winner (Draw)!" : $"{e.Winner!.Name} Wins!";
+                AfficherFin(message);
+            };
             _gameMgr.EventManager.GameEventTriggered += OnGameEventTriggered;
 
             AfficherTitre();
@@ -62,8 +68,8 @@ namespace RPower.Console
             bool rejouer = true;
             while (rejouer)
             {
-                _tourIndex = 0;
-                _partieTerminee = false;
+                tourIndex = 0;
+                partieTerminee = false;
 
                 Game nouvellePartie;
 
@@ -86,15 +92,15 @@ namespace RPower.Console
                 nouvellePartie.ResetGrid();
                 _gameMgr.StartGame(nouvellePartie);
 
-                while (!_partieTerminee)
+                while (!partieTerminee)
                 {
-                    Player joueurActuel = nouvellePartie.Players[_tourIndex % 2];
+                    Player joueurActuel = nouvellePartie.Players[tourIndex % 2];
                     int colonne = ChoisirColonne(nouvellePartie, joueurActuel);
 
                     try
                     {
-                        _gameMgr.PlayTurn(nouvellePartie, colonne, _tourIndex);
-                        _tourIndex++;
+                        _gameMgr.PlayTurn(nouvellePartie, colonne, tourIndex);
+                        tourIndex++;
                     }
                     catch (Exception ex)
                     {
@@ -107,11 +113,12 @@ namespace RPower.Console
 
             System.Console.WriteLine("\nThanks for playing RPower! See you soon!");
         }
+
         /// <summary>
         /// Affiche sur la console les noms et les couleurs des deux joueurs, puis attend que l'utilisateur appuie sur
         /// Entrée.
         /// </summary>
-        /// <remarks>Effet de bord : écrit sur la console et bloque le thread courant en attendant l'appui
+        /// <remarks>Effet de bord : écrit sur la console et bloque le thread courant en attendant l'appui
         /// sur Entrée.</remarks>
         /// <param name="sender">L'objet émetteur de l'événement.</param>
         /// <param name="e">Arguments de l'événement fournissant Player1 et Player2 ainsi que leurs couleurs.</param>
@@ -121,6 +128,7 @@ namespace RPower.Console
             System.Console.WriteLine("Press Enter to start...");
             System.Console.ReadLine();
         }
+
         /// <summary>
         /// Gère l'événement TurnChanged : efface la console, affiche la grille et indique le joueur courant ainsi que
         /// sa couleur.
@@ -133,6 +141,7 @@ namespace RPower.Console
             AfficherGrille(_gameMgr.CurrentGame!);
             System.Console.WriteLine($"\nTurn of {e.CurrentPlayer.Name} ({CouleurLabel(e.CurrentPlayer.Color)})");
         }
+
         /// <summary>
         /// Gére les movements
         /// </summary>
@@ -145,19 +154,7 @@ namespace RPower.Console
             System.Console.WriteLine($"\n{e.Player.Name} played column {e.Column + 1}.");
             System.Threading.Thread.Sleep(500);
         }
-        /// <summary>
-        /// Gère la fin de la partie en marquant l'état comme terminé et en affichant le message de résultat.
-        /// </summary>
-        /// <remarks>Met à jour le drapeau de fin de partie et appelle AfficherFin avec la grille courante
-        /// pour afficher le résultat.</remarks>
-        /// <param name="sender">Expéditeur de l'événement.</param>
-        /// <param name="e">Arguments d'événement indiquant si la partie est nulle et, le cas échéant, le joueur vainqueur.</param>
-        private static void OnGameEnded(object? sender, GameEndedEventArgs e)
-        {
-            _partieTerminee = true;
-            string message = e.IsDraw ? "No winner (Draw)!" : $"{e.Winner!.Name} Wins!";
-            AfficherFin(_gameMgr.CurrentGame!.Grid, message);
-        }
+
         /// <summary>
         /// Affiche les informations d'un événement de jeu dans la console, indique le joueur affecté si présent et
         /// suspend l'exécution pendant 9 secondes.
@@ -183,6 +180,7 @@ namespace RPower.Console
             System.Console.WriteLine("Press Enter to continue...");
             System.Console.ReadLine();
         }
+
         /// <summary>
         /// Récupère le nom lisible et la description de l'effet associés à un nom d'événement.
         /// </summary>
@@ -242,6 +240,7 @@ namespace RPower.Console
 
             return (p1, p2);
         }
+
         /// <summary>
         /// Récupère le nom du joueur via la console et crée une instance de Player avec ce nom, la couleur spécifiée et
         /// </summary>
@@ -260,7 +259,7 @@ namespace RPower.Console
         /// </summary>
         /// <param name="game"></param>
         /// <param name="joueur"></param>
-        /// <returns> 
+        /// <returns>
         /// Retourne l'indice de la colonne choisie par le joueur (0-based). Si le joueur est un bot, utilise BotManager pour choisir la colonne,
         /// en vérifiant qu'elle n'est pas bloquée. Si elle est bloquée, choisit la première colonne non bloquée et non pleine.
         /// Affiche le choix du bot dans la console. Si le joueur est humain, demande une entrée jusqu'à ce qu'une colonne valide soit choisie (non bloquée et non pleine)
@@ -269,23 +268,7 @@ namespace RPower.Console
         static int ChoisirColonne(Game game, Player joueur)
         {
             if (joueur.IsBot)
-            {
-                int col = _gameMgr.BotManager.ChooseColumn(game.Grid, joueur.Color);// Demande au BotManager de choisir une colonne pour le bot
-                if (game.IsColumnBlocked(col))
-                {
-                    for (int i = 0; i < Grid.COLS; i++)
-                    {
-                        if (!game.IsColumnBlocked(i) && !game.Grid.IsColumnFull(i))// Si la colonne choisie par le bot est bloquée, cherche la première colonne non bloquée et non pleine
-                        {
-                            col = i;
-                            break;
-                        }
-                    }
-                }
-                System.Console.WriteLine($"{joueur.Name} (Bot) chooses column {col + 1}.");
-                System.Threading.Thread.Sleep(1000);
-                return col;
-            }
+                return ChoisirColonnePourBot(game, joueur);
 
             while (true)
             {
@@ -302,6 +285,32 @@ namespace RPower.Console
                 System.Console.WriteLine("This column is full! Try another one.");// Si la colonne est pleine, affiche un message d'erreur et continue à demander une colonne
             }
         }
+
+        /// <summary>
+        /// Choisit une colonne pour le bot en évitant les colonnes bloquées ou pleines.
+        /// </summary>
+        /// <param name="game"></param>
+        /// <param name="joueur"></param>
+        /// <returns></returns>
+        static int ChoisirColonnePourBot(Game game, Player joueur)
+        {
+            int col = _gameMgr.BotManager.ChooseColumn(game.Grid, joueur.Color);// Demande au BotManager de choisir une colonne pour le bot
+            if (game.IsColumnBlocked(col))
+            {
+                for (int i = 0; i < Grid.COLS; i++)
+                {
+                    if (!game.IsColumnBlocked(i) && !game.Grid.IsColumnFull(i))// Si la colonne choisie par le bot est bloquée, cherche la première colonne non bloquée et non pleine
+                    {
+                        col = i;
+                        break;
+                    }
+                }
+            }
+            System.Console.WriteLine($"{joueur.Name} (Bot) chooses column {col + 1}.");
+            System.Threading.Thread.Sleep(1000);
+            return col;
+        }
+
         /// <summary>
         /// Affiche la grille de jeu dans la console, en utilisant des symboles pour représenter les pions rouges, jaunes, vides et scarred.
         /// </summary>
@@ -329,50 +338,60 @@ namespace RPower.Console
             {
                 System.Console.Write(" |");
                 for (int x = 0; x < Grid.COLS; x++)
-                {
-                    if (game.IsColumnBlocked(x))
-                    {
-                        System.Console.ForegroundColor = ConsoleColor.Magenta;
-                        System.Console.Write(" X ");
-                        System.Console.ResetColor();
-                        System.Console.Write("|");
-                    }
-                    else
-                    {
-                        Pawn? pion = grille.Get(x, y);
-                        if (pion == null)
-                        {
-                            if (grille.IsScarred(x, y))
-                            {
-                                System.Console.ForegroundColor = ConsoleColor.Magenta;
-                                System.Console.Write(PION_SCARRED);
-                                System.Console.ResetColor();
-                            }
-                            else
-                            {
-                                System.Console.Write(PION_VIDE);
-                            }
-                            System.Console.Write("|");
-                        }
-                        else
-                        {
-                            System.Console.ForegroundColor = (pion.Color == Color.RED) ? ConsoleColor.Red : ConsoleColor.Yellow;
-                            System.Console.Write(pion.Color == Color.RED ? PION_ROUGE : PION_JAUNE);
-                            System.Console.ResetColor();
-                            System.Console.Write("|");
-                        }
-                    }
-                }
+                    AfficherCellule(game, grille, x, y);
                 System.Console.WriteLine("\n " + SEPARATEUR);
             }
         }
+
+        /// <summary>
+        /// Affiche le contenu d'une cellule de la grille dans la console.
+        /// </summary>
+        /// <param name="game"></param>
+        /// <param name="grille"></param>
+        /// <param name="x"></param>
+        /// <param name="y"></param>
+        static void AfficherCellule(Game game, Grid grille, int x, int y)
+        {
+            if (game.IsColumnBlocked(x))
+            {
+                System.Console.ForegroundColor = ConsoleColor.Magenta;
+                System.Console.Write(" X ");
+                System.Console.ResetColor();
+                System.Console.Write("|");
+            }
+            else
+            {
+                Pawn? pion = grille.Get(x, y);
+                if (pion == null)
+                {
+                    if (grille.IsScarred(x, y))
+                    {
+                        System.Console.ForegroundColor = ConsoleColor.Magenta;
+                        System.Console.Write(PION_SCARRED);
+                        System.Console.ResetColor();
+                    }
+                    else
+                    {
+                        System.Console.Write(PION_VIDE);
+                    }
+                    System.Console.Write("|");
+                }
+                else
+                {
+                    System.Console.ForegroundColor = (pion.Color == Color.RED) ? ConsoleColor.Red : ConsoleColor.Yellow;
+                    System.Console.Write(pion.Color == Color.RED ? PION_ROUGE : PION_JAUNE);
+                    System.Console.ResetColor();
+                    System.Console.Write("|");
+                }
+            }
+        }
+
         /// <summary>
         /// Affiche la grille finale de la partie avec un message indiquant le résultat (gagnant ou match nul) et propose au joueur de revoir l'historique des coups.
         /// Si le joueur accepte, utilise le ReplayManager pour rejouer la partie en affichant chaque coup.
         /// </summary>
-        /// <param name="grille"></param>
         /// <param name="message"></param>
-        static void AfficherFin(Grid grille, string message)
+        static void AfficherFin(string message)
         {
             System.Console.Clear();
             AfficherGrille(_gameMgr.CurrentGame!);
@@ -388,6 +407,7 @@ namespace RPower.Console
                 System.Console.ReadLine();
             }
         }
+
         /// <summary>
         /// Affiche le titre du jeu "RPOWER" dans la console avec un encadrement décoratif, puis efface la console avant d'afficher le titre.
         /// </summary>
@@ -398,6 +418,7 @@ namespace RPower.Console
             System.Console.WriteLine("║            RPOWER            ║");
             System.Console.WriteLine("╚══════════════════════════════╝\n");
         }
+
         /// <summary>
         /// Affiche les règles du jeu dans la console, expliquant les conditions de victoire et la probabilité d'événements aléatoires,
         /// puis attend que l'utilisateur appuie sur Entrée pour revenir au menu.
@@ -526,6 +547,7 @@ namespace RPower.Console
             System.Console.WriteLine("\nPress ENTER to return to menu...");
             System.Console.ReadLine();
         }
+
         /// <summary>
         /// Lit une chaîne de caractères non vide depuis la console en affichant une invite.
         /// Continue à demander tant que l'entrée est vide ou ne contient que des espaces.
@@ -541,6 +563,7 @@ namespace RPower.Console
                 if (!string.IsNullOrWhiteSpace(input)) return input;// Si l'entrée n'est pas vide ou ne contient pas que des espaces, la retourne; sinon, continue à demander
             }
         }
+
         /// <summary>
         /// Lit un entier depuis la console en affichant une invite, et continue à demander tant que l'entrée n'est pas un entier valide
         /// ou n'est pas dans la plage spécifiée (min-max).
@@ -575,6 +598,7 @@ namespace RPower.Console
                 if (input == "n") return false;
             }
         }
+
         /// Les méthodes utilitaires suivantes fournissent des fonctionnalités d'affichage et de saisie pour la console,
         /// ainsi que des conversions de données spécifiques au jeu (comme CouleurLabel pour afficher les couleurs des joueurs).
         /// Elles sont utilisées à travers le code pour maintenir une interface utilisateur cohérente et gérer les interactions avec l'utilisateur.

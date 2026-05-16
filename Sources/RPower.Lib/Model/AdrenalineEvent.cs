@@ -27,7 +27,7 @@ namespace RPower.Lib.Model
                 row++;
             }
 
-            Player p = game.GetCurrentPlayerObject();
+            Player? p = game.GetCurrentPlayerObject();
             if (row < Grid.ROWS && p != null)
             {
                 game.Grid.Set(col, row, new Pawn(p.Color));
@@ -35,4 +35,3 @@ namespace RPower.Lib.Model
         }
     }
 }
-    
