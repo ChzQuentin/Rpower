@@ -68,13 +68,21 @@ namespace RPower.Lib.Manager
             }
 
             if (game.IsColumnBlocked(column))
-                throw new InvalidOperationException($"Column {column + 1} is blocked by steam! Choose another one.");
+            {
+                // La colonne est bloquée par SteamLeak : on passe le tour sans planter
+                game.DecrementBlockedColumns();
+                Player nextPlayer = game.Players[(t + 1) % 2];
+                game.CurrentPlayerName = nextPlayer.Name;
+                TurnChanged?.Invoke(this, new TurnChangedEventArgs(nextPlayer));
+                return;
+            }
 
             int row = _gridManager.FindFirstEmptyRow(game.Grid, column);
             Pawn pawn = new Pawn(currentPlayer.Color);
             game.Grid.Set(column, row, pawn);
 
-            Move move = new Move(currentPlayer.Name, column);
+            Move move = new Move(currentPlayer.Name, column, t);
+            game.LastMove = move;
             _replayManager.RecordMove(move);
             MoveMade?.Invoke(this, new MoveMadeEventArgs(currentPlayer, column, row));
 
@@ -93,8 +101,9 @@ namespace RPower.Lib.Manager
                 int roll = random.Next(0, 3);
                 if (roll == 0)
                 {
-                    // Mort subite : reset grille, la partie continue
+                    // Mort subite : reset grille, condition victoire passe à 3
                     game.ResetGrid();
+                    game.WinningCondition = 3;
                     SuddenDeathStarted?.Invoke(this, new SuddenDeathStartedEventArgs());
                 }
                 else if (roll == 1)

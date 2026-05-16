@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using RPower.Lib.Model; 
+using RPower.Lib.Model;
 
 namespace RPower.Lib.Manager
 {
@@ -36,11 +36,7 @@ namespace RPower.Lib.Manager
 
         public void TryEvent(Game game, int playerChoiceColumn, int t)
         {
-            // On s'assure que la colonne choisie par le joueur est stockée 
-            // pour que les événements puissent la lire/modifier
             game.LastMoveColumn = playerChoiceColumn;
-
-            if (random.NextDouble() >= 0.30) return;
 
             bool useEnvironmental = random.NextDouble() < 0.5;
             if (useEnvironmental)

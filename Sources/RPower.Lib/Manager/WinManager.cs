@@ -14,6 +14,11 @@ namespace RPower.Lib.Manager
     {
         public bool IsWinner(Grid grid)
         {
+            return IsWinnerWithCondition(grid, 4);
+        }
+
+        public bool IsWinnerWithCondition(Grid grid, int condition)
+        {
             for (int x = 0; x < Grid.COLS; x++)
             {
                 for (int y = 0; y < Grid.ROWS; y++)
@@ -21,27 +26,36 @@ namespace RPower.Lib.Manager
                     Pawn? pawn = grid.Get(x, y);
                     if (pawn == null) continue;
 
-                    if (x + 3 < Grid.COLS &&
-                        grid.Get(x + 1, y)?.Color == pawn.Color && grid.Get(x + 2, y)?.Color == pawn.Color && grid.Get(x + 3, y)?.Color == pawn.Color)
-                        return true;
-
-                    if (y + 3 < Grid.ROWS &&
-                        grid.Get(x, y + 1)?.Color == pawn.Color && grid.Get(x, y + 2)?.Color == pawn.Color && grid.Get(x, y + 3)?.Color == pawn.Color)
-                        return true;
-
-                    if (x + 3 < Grid.COLS && y + 3 < Grid.ROWS &&
-                        grid.Get(x + 1, y + 1)?.Color == pawn.Color && grid.Get(x + 2, y + 2)?.Color == pawn.Color && grid.Get(x + 3, y + 3)?.Color == pawn.Color)
-                        return true;
-
-                    if (x - 3 >= 0 && y + 3 < Grid.ROWS &&
-                        grid.Get(x - 1, y + 1)?.Color == pawn.Color && grid.Get(x - 2, y + 2)?.Color == pawn.Color && grid.Get(x - 3, y + 3)?.Color == pawn.Color)
-                        return true;
+                    if (CheckDirection(grid, x, y, 1, 0, condition, pawn.Color)) return true;
+                    if (CheckDirection(grid, x, y, 0, 1, condition, pawn.Color)) return true;
+                    if (CheckDirection(grid, x, y, 1, 1, condition, pawn.Color)) return true;
+                    if (CheckDirection(grid, x, y, -1, 1, condition, pawn.Color)) return true;
                 }
             }
             return false;
         }
 
+        private bool CheckDirection(Grid grid, int x, int y, int dx, int dy, int required, Color color)
+        {
+            int count = 0;
+            int cx = x, cy = y;
+            while (cx >= 0 && cx < Grid.COLS && cy >= 0 && cy < Grid.ROWS)
+            {
+                Pawn? p = grid.Get(cx, cy);
+                if (p != null && p.Color == color) count++;
+                else break;
+                cx += dx;
+                cy += dy;
+            }
+            return count >= required;
+        }
+
         public Player? GetWinner(Game game)
+        {
+            return GetWinnerWithCondition(game, game.WinningCondition);
+        }
+
+        public Player? GetWinnerWithCondition(Game game, int condition)
         {
             Grid grid = game.Grid;
             foreach (Player player in game.Players)
@@ -53,20 +67,10 @@ namespace RPower.Lib.Manager
                         Pawn? pawn = grid.Get(x, y);
                         if (pawn == null || pawn.Color != player.Color) continue;
 
-                        if (x + 3 < Grid.COLS &&
-                            grid.Get(x + 1, y)?.Color == pawn.Color && grid.Get(x + 2, y)?.Color == pawn.Color && grid.Get(x + 3, y)?.Color == pawn.Color)
-                            return player;
-
-                        if (y + 3 < Grid.ROWS &&
-                            grid.Get(x, y + 1)?.Color == pawn.Color && grid.Get(x, y + 2)?.Color == pawn.Color && grid.Get(x, y + 3)?.Color == pawn.Color)
-                            return player;
-
-                        if (x + 3 < Grid.COLS && y + 3 < Grid.ROWS &&
-                            grid.Get(x + 1, y + 1)?.Color == pawn.Color && grid.Get(x + 2, y + 2)?.Color == pawn.Color && grid.Get(x + 3, y + 3)?.Color == pawn.Color)
-                            return player;
-
-                        if (x - 3 >= 0 && y + 3 < Grid.ROWS && grid.Get(x - 1, y + 1)?.Color == pawn.Color && grid.Get(x - 2, y + 2)?.Color == pawn.Color && grid.Get(x - 3, y + 3)?.Color == pawn.Color)
-                            return player;
+                        if (CheckDirection(grid, x, y, 1, 0, condition, pawn.Color)) return player;
+                        if (CheckDirection(grid, x, y, 0, 1, condition, pawn.Color)) return player;
+                        if (CheckDirection(grid, x, y, 1, 1, condition, pawn.Color)) return player;
+                        if (CheckDirection(grid, x, y, -1, 1, condition, pawn.Color)) return player;
                     }
                 }
             }
