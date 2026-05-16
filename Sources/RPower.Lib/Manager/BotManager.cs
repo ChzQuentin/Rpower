@@ -58,21 +58,27 @@ namespace RPower.Lib.Manager
                 {
                     for (int d = 0; d < 4; d++)
                     {
-                        int count = 0;
-                        int cx = x, cy = y;
-                        while (cx >= 0 && cx < Grid.COLS && cy >= 0 && cy < Grid.ROWS)
-                        {
-                            Pawn? p = grid.Get(cx, cy);
-                            if (p != null && p.Color == color) count++;
-                            else break;
-                            cx += dx[d];
-                            cy += dy[d];
-                        }
+                        int count = CountInDirection(grid, color, x, y, dx[d], dy[d]);
                         if (count > max) max = count;
                     }
                 }
             }
             return max;
+        }
+
+        private static int CountInDirection(Grid grid, Color color, int startX, int startY, int dx, int dy)
+        {
+            int count = 0;
+            int cx = startX, cy = startY;
+            while (cx >= 0 && cx < Grid.COLS && cy >= 0 && cy < Grid.ROWS)
+            {
+                Pawn? p = grid.Get(cx, cy);
+                if (p != null && p.Color == color) count++;
+                else break;
+                cx += dx;
+                cy += dy;
+            }
+            return count;
         }
 
         private static int FindFirstEmptyRow(Grid grid, int col)

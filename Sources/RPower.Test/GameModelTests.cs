@@ -90,14 +90,18 @@ namespace RPower.Test
         {
             var game = new Game(1, "J1", "J2", "Red", "Yellow", false, false);
             game.CurrentPlayerName = "J2";
-            Assert.Equal("J2", game.GetCurrentPlayerObject().Name);
+            Player? p = game.GetCurrentPlayerObject();
+            Assert.NotNull(p);
+            Assert.Equal("J2", p.Name);
         }
 
         [Fact]
         public void Game_GetCurrentPlayerObject_J1ParDéfaut()
         {
             var game = new Game(1, "J1", "J2", "Red", "Yellow", false, false);
-            Assert.Equal("J1", game.GetCurrentPlayerObject().Name);
+            Player? p = game.GetCurrentPlayerObject();
+            Assert.NotNull(p);
+            Assert.Equal("J1", p.Name);
         }
 
         [Fact]

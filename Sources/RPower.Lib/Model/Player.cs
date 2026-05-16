@@ -8,21 +8,14 @@
     {
         public string Name { get; set; }
 
-        public Color Color
-        {
-            get;
-            set
-            {
-                if (value != Color.YELLOW && value != Color.RED)
-                    throw new ArgumentException("Color not valid");
-                field = value;
-            }
-        }
+        public Color Color { get; private set; }
 
         public bool IsBot { get; set; }
 
         public Player(string name, Color color, bool isBot = false)
         {
+            if (color != Color.YELLOW && color != Color.RED)
+                throw new ArgumentException("Color not valid");
             Name = name;
             Color = color;
             IsBot = isBot;
