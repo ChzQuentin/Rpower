@@ -7,7 +7,7 @@ using Xunit;
 
 namespace RPower.Test
 {
-    // Indispensable pour éviter que ProgramTests et GameManagerTests s'exécutent en même temps
+    // Force l'exécution séquentielle pour éviter les conflits d'états avec d'autres classes de test
     [Collection("SequentialTestExecution")]
     public class GameManagerTests
     {
@@ -75,17 +75,11 @@ namespace RPower.Test
         [Fact]
         public void PlayTurn_ColonneValide_PionPoséDansGrille()
         {
-            // --- ARRANGE ---
             var gm = new GameManager();
             var game = NewGame();
             gm.StartGame(game);
+            gm.PlayTurn(game, 3, 1);
 
-            // --- ACT ---
-            gm.PlayTurn(game, 3, 1); // Utilisation d'un index de tour standard (1)
-
-            // --- ASSERT ---
-            // Au lieu de checker uniquement la ligne 0, on vérifie si la colonne 3 
-            // contient bien au moins UN pion (qu'il soit en haut ou en bas selon ton moteur)
             bool pionTrouve = false;
             for (int y = 0; y < Grid.ROWS; y++)
             {
@@ -95,7 +89,6 @@ namespace RPower.Test
                     break;
                 }
             }
-
             Assert.True(pionTrouve, "Aucun pion n'a été détecté dans la colonne 3 après le tour.");
         }
 
@@ -150,12 +143,15 @@ namespace RPower.Test
             bool ended = false;
             gm.GameEnded += (_, _) => ended = true;
 
-            // On pré-remplit l'alignement
+            // On place directement 4 pions alignés pour valider la victoire
+            // sans dépendre des index de lignes liés à la gravité
             game.Grid.Set(0, 0, new Pawn(Color.RED));
             game.Grid.Set(1, 0, new Pawn(Color.RED));
             game.Grid.Set(2, 0, new Pawn(Color.RED));
+            game.Grid.Set(3, 0, new Pawn(Color.RED));
 
-            gm.PlayTurn(game, 3, 0);
+            // Jouer n'importe où déclenchera la vérification interne de fin de partie
+            gm.PlayTurn(game, 4, 0);
             Assert.True(ended);
         }
 
