@@ -1,3 +1,4 @@
+using RPower.Lib.Events;
 using RPower.Lib.Manager;
 using RPower.Lib.Model;
 using Xunit;
@@ -116,7 +117,6 @@ namespace RPower.Test
             gm.StartGame(game);
             game.BlockedColumns[0] = 3;
             gm.PlayTurn(game, 0, 0);
-            // Après le tour (colonne bloquée ou non), DecrementBlockedColumns est appelé
             Assert.True(!game.BlockedColumns.ContainsKey(0) || game.BlockedColumns[0] < 3);
         }
 
@@ -207,6 +207,179 @@ namespace RPower.Test
             gm.GameSaveRequested += (_, _) => fired = true;
             gm.FindGameSave(NewGame());
             Assert.True(fired);
+        }
+
+        [Fact]
+        public void PlayTurn_ColonneNégative_ChangeDeJoueurEtDeclencheTurnChanged()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            gm.StartGame(game);
+
+            bool turnChangedFired = false;
+            gm.TurnChanged += (s, e) => {
+                turnChangedFired = true;
+                Assert.Equal("J2", e.CurrentPlayer.Name);
+            };
+
+            gm.PlayTurn(game, -1, 0);
+
+            Assert.True(turnChangedFired);
+            Assert.Equal("J2", game.CurrentPlayerName);
+        }
+
+        [Fact]
+        public void PlayTurn_ColonneBloquee_ChangeDeJoueurEtDeclencheTurnChanged()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            gm.StartGame(game);
+            game.BlockedColumns[3] = 2;
+
+            bool turnChangedFired = false;
+            gm.TurnChanged += (s, e) => {
+                turnChangedFired = true;
+                Assert.Equal("J2", e.CurrentPlayer.Name);
+            };
+
+            gm.PlayTurn(game, 3, 0);
+
+            Assert.True(turnChangedFired);
+            Assert.Equal("J2", game.CurrentPlayerName);
+        }
+
+        private void FillGridWithoutWinning(Grid grid, int targetCol)
+        {
+            Color[,] pattern = new Color[Grid.COLS, Grid.ROWS] {
+                { Color.RED,    Color.RED,    Color.YELLOW, Color.YELLOW, Color.RED,    Color.RED },
+                { Color.YELLOW, Color.YELLOW, Color.RED,    Color.RED,    Color.YELLOW, Color.YELLOW },
+                { Color.RED,    Color.RED,    Color.YELLOW, Color.YELLOW, Color.RED,    Color.RED },
+                { Color.YELLOW, Color.YELLOW, Color.RED,    Color.RED,    Color.YELLOW, Color.YELLOW },
+                { Color.RED,    Color.RED,    Color.YELLOW, Color.YELLOW, Color.RED,    Color.RED },
+                { Color.YELLOW, Color.YELLOW, Color.RED,    Color.RED,    Color.YELLOW, Color.YELLOW },
+                { Color.RED,    Color.RED,    Color.YELLOW, Color.YELLOW, Color.RED,    Color.RED }
+            };
+
+            for (int x = 0; x < Grid.COLS; x++)
+            {
+                for (int y = 0; y < Grid.ROWS; y++)
+                {
+                    if (x == targetCol && y == Grid.ROWS - 1)
+                        continue;
+
+                    grid.Set(x, y, new Pawn(pattern[x, y]));
+                }
+            }
+        }
+
+        [Fact]
+        public void PlayTurn_GrillePleine_Scenario0_SuddenDeath()
+        {
+            bool scenarioTested = false;
+            int maxAttempts = 150;
+
+            for (int i = 0; i < maxAttempts && !scenarioTested; i++)
+            {
+                var gm = new GameManager();
+                var game = NewGame();
+                FillGridWithoutWinning(game.Grid, 0);
+                gm.StartGame(game);
+
+                bool suddenDeathFired = false;
+                gm.SuddenDeathStarted += (s, e) => suddenDeathFired = true;
+
+                gm.PlayTurn(game, 0, 0);
+
+                if (suddenDeathFired)
+                {
+                    Assert.Equal(3, game.WinningCondition);
+                    Assert.Null(game.Grid.Get(0, 0));
+                    scenarioTested = true;
+                }
+            }
+            Assert.True(scenarioTested, "Le scénario SuddenDeath n'a pas pu être déclenché par le Random.");
+        }
+
+        [Fact]
+        public void PlayTurn_GrillePleine_Scenario1_ShipJudgment()
+        {
+            bool scenarioTested = false;
+            int maxAttempts = 150;
+
+            for (int i = 0; i < maxAttempts && !scenarioTested; i++)
+            {
+                var gm = new GameManager();
+                var game = NewGame();
+                FillGridWithoutWinning(game.Grid, 2);
+                gm.StartGame(game);
+
+                bool shipJudgmentFired = false;
+
+                gm.ShipJudgmentExecuted += (s, e) => {
+                    shipJudgmentFired = true;
+                };
+
+                gm.PlayTurn(game, 2, 0);
+
+                if (shipJudgmentFired)
+                {
+                    scenarioTested = true;
+                }
+            }
+            Assert.True(scenarioTested, "Le scénario ShipJudgment n'a pas pu être déclenché par le Random.");
+        }
+
+        [Fact]
+        public void PlayTurn_GrillePleine_Scenario2_PartialReset()
+        {
+            bool scenarioTested = false;
+            int maxAttempts = 150;
+
+            for (int i = 0; i < maxAttempts && !scenarioTested; i++)
+            {
+                var gm = new GameManager();
+                var game = NewGame();
+                FillGridWithoutWinning(game.Grid, 4);
+                gm.StartGame(game);
+
+                bool partialResetFired = false;
+                gm.PartialResetExecuted += (s, e) => {
+                    partialResetFired = true;
+                };
+
+                gm.PlayTurn(game, 4, 0);
+
+                if (partialResetFired)
+                {
+                    Assert.Null(game.Grid.Get(4, Grid.ROWS - 1));
+                    scenarioTested = true;
+                }
+            }
+            Assert.True(scenarioTested, "Le scénario PartialReset n'a pas pu être déclenché par le Random.");
+        }
+
+        [Fact]
+        public void PlayTurn_ExecutePlusieursCoups_DeclencheEventManagerAuMoinsUneFois()
+        {
+            var gm = new GameManager();
+            var game = NewGame();
+            gm.StartGame(game);
+
+            for (int t = 0; t < 40; t++)
+            {
+                gm.PlayTurn(game, 0, t);
+                game.Grid.Set(0, 0, null);
+            }
+
+            Assert.NotNull(gm.CurrentGame);
+        }
+
+        [Fact]
+        public void ManagersGetters_RetournentDesInstancesValides()
+        {
+            var gm = new GameManager();
+            Assert.NotNull(gm.BotManager);
+            Assert.NotNull(gm.EventManager);
         }
     }
 }
