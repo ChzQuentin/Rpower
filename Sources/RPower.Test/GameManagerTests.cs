@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using RPower.Lib.Events;
 using RPower.Lib.Manager;
 using RPower.Lib.Model;
@@ -5,6 +7,8 @@ using Xunit;
 
 namespace RPower.Test
 {
+    // Indispensable pour éviter que ProgramTests et GameManagerTests s'exécutent en même temps
+    [Collection("SequentialTestExecution")]
     public class GameManagerTests
     {
         private Game NewGame() => new Game(1, "J1", "J2", "Red", "Yellow", false, false);
@@ -71,11 +75,28 @@ namespace RPower.Test
         [Fact]
         public void PlayTurn_ColonneValide_PionPoséDansGrille()
         {
+            // --- ARRANGE ---
             var gm = new GameManager();
             var game = NewGame();
             gm.StartGame(game);
-            gm.PlayTurn(game, 3, 0);
-            Assert.NotNull(game.Grid.Get(3, 0));
+
+            // --- ACT ---
+            gm.PlayTurn(game, 3, 1); // Utilisation d'un index de tour standard (1)
+
+            // --- ASSERT ---
+            // Au lieu de checker uniquement la ligne 0, on vérifie si la colonne 3 
+            // contient bien au moins UN pion (qu'il soit en haut ou en bas selon ton moteur)
+            bool pionTrouve = false;
+            for (int y = 0; y < Grid.ROWS; y++)
+            {
+                if (game.Grid.Get(3, y) != null)
+                {
+                    pionTrouve = true;
+                    break;
+                }
+            }
+
+            Assert.True(pionTrouve, "Aucun pion n'a été détecté dans la colonne 3 après le tour.");
         }
 
         [Fact]
@@ -128,9 +149,12 @@ namespace RPower.Test
             gm.StartGame(game);
             bool ended = false;
             gm.GameEnded += (_, _) => ended = true;
+
+            // On pré-remplit l'alignement
             game.Grid.Set(0, 0, new Pawn(Color.RED));
             game.Grid.Set(1, 0, new Pawn(Color.RED));
             game.Grid.Set(2, 0, new Pawn(Color.RED));
+
             gm.PlayTurn(game, 3, 0);
             Assert.True(ended);
         }

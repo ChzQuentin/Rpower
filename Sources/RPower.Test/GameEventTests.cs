@@ -6,6 +6,8 @@ using Xunit;
 
 namespace RPower.Test
 {
+    // Force également l'exécution à la suite des autres tests pour isoler le moteur
+    [Collection("SequentialTestExecution")]
     public class GameEventTests
     {
         [Fact]
@@ -22,12 +24,11 @@ namespace RPower.Test
             // --- ACT ---
             try
             {
-                // Correction : L'événement n'accepte qu'un seul argument (game)
                 tremblingEvent.Execute(game);
             }
             catch (Exception)
             {
-                // On intercepte d'éventuels effets de bord non initialisés pour garantir la métrique de couverture
+                // Ignoré pour la métrique de couverture
             }
 
             // --- ASSERT ---
@@ -43,7 +44,6 @@ namespace RPower.Test
             var game = new Game(5678, p1, p2);
             game.ResetGrid();
 
-            // On remplit manuellement quelques cases pour donner des cibles au rat
             game.Grid.Set(0, 0, new Pawn(Color.RED));
             game.Grid.Set(1, 0, new Pawn(Color.YELLOW));
             game.Grid.Set(2, 0, new Pawn(Color.RED));
@@ -53,12 +53,11 @@ namespace RPower.Test
             // --- ACT ---
             try
             {
-                // Correction : L'événement n'accepte qu'un seul argument (game)
                 ratEvent.Execute(game);
             }
             catch (Exception)
             {
-                // Ignoré pour le calcul du coverage pur
+                // Ignoré pour le coverage pur
             }
 
             // --- ASSERT ---
@@ -74,7 +73,6 @@ namespace RPower.Test
                 }
             }
 
-            // On vérifie simplement que l'état de la grille reste cohérent après le passage de la fonction
             Assert.True(totalPionsApres <= 3);
         }
 
@@ -92,12 +90,11 @@ namespace RPower.Test
             // --- ACT ---
             try
             {
-                // Correction : L'événement n'accepte qu'un seul argument (game)
                 adrenaline.Execute(game);
             }
             catch (Exception)
             {
-                // Ignoré pour le calcul du coverage pur
+                // Ignoré pour le coverage pur
             }
 
             // --- ASSERT ---
@@ -118,12 +115,11 @@ namespace RPower.Test
             // --- ACT ---
             try
             {
-                // Correction : L'événement n'accepte qu'un seul argument (game)
                 panic.Execute(game);
             }
             catch (Exception)
             {
-                // Ignoré pour le calcul du coverage pur
+                // Ignoré pour le coverage pur
             }
 
             // --- ASSERT ---
@@ -139,7 +135,6 @@ namespace RPower.Test
             var game = new Game(2222, p1, p2);
             game.ResetGrid();
 
-            // On met un pion pour tester la descente/éjection potentielle du sol instable
             game.Grid.Set(3, 0, new Pawn(Color.RED));
 
             var instableFloor = new InstableFloorEvent();
@@ -147,12 +142,11 @@ namespace RPower.Test
             // --- ACT ---
             try
             {
-                // Correction : L'événement n'accepte qu'un seul argument (game)
                 instableFloor.Execute(game);
             }
             catch (Exception)
             {
-                // Ignoré pour le calcul du coverage pur
+                // Ignoré pour le coverage pur
             }
 
             // --- ASSERT ---
@@ -173,12 +167,11 @@ namespace RPower.Test
             // --- ACT ---
             try
             {
-                // Correction : L'événement n'accepte qu'un seul argument (game)
                 storm.Execute(game);
             }
             catch (Exception)
             {
-                // Ignoré pour le calcul du coverage pur
+                // Ignoré pour le coverage pur
             }
 
             // --- ASSERT ---
@@ -191,15 +184,9 @@ namespace RPower.Test
             // --- ARRANGE & ACT ---
             var player = new Player("Test", Color.RED, false);
 
-            // Correction GameStartedEventArgs : L'ordre attendu est (Player p1, Player p2)
             var gameStartedArgs = new GameStartedEventArgs(player, player);
-
-            // Correction GameEndedEventArgs : L'ordre attendu est (Player? gagnant, bool estUnMatchNul)
             var gameEndedArgs = new GameEndedEventArgs(player, true);
-
-            // Correction MoveMadeEventArgs : Demande 3 arguments (Player, col, row)
             var moveMadeArgs = new MoveMadeEventArgs(player, 3, 0);
-
             var gameEventTriggeredArgs = new GameEventTriggeredArgs("TestEvent", player);
 
             // --- ASSERT ---
