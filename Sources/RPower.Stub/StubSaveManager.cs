@@ -19,6 +19,7 @@ namespace RPower.Stub
         public override bool UseStub()
         {
             return false; //Mettre à true pour utiliser le stub, false pour utiliser la vraie implémentation
+
         }
     }
 }
