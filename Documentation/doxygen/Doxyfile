@@ -19,7 +19,7 @@ SORT_MEMBER_DOCS       = NO
 SHOW_NAMESPACES        = YES
 
 # Input
-INPUT                  = /Sources
+INPUT                  = ../../Sources
 EXCLUDE_PATTERNS       = */RPower.Test/*
 EXCLUDE_PATTERNS       += */bin/*
 EXCLUDE_PATTERNS       += */obj/*
