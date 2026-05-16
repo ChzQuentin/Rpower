@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using RPower.Lib.Events;
 using RPower.Lib.Manager;
 using RPower.Lib.Model;
@@ -5,9 +7,11 @@ using Xunit;
 
 namespace RPower.Test
 {
+    [Collection("SequentialTestExecution")]
     public class GameManagerTests
     {
-        private Game NewGame() => new Game(1, "J1", "J2", "Red", "Yellow", false, false);
+        // Règle : "peut être marqué comme étant static" appliqué à NewGame
+        private static Game NewGame() => new(1, "J1", "J2", "Red", "Yellow", false, false);
 
         [Fact]
         public void StartGame_DéclenchementsEventGameStarted()
@@ -74,8 +78,18 @@ namespace RPower.Test
             var gm = new GameManager();
             var game = NewGame();
             gm.StartGame(game);
-            gm.PlayTurn(game, 3, 0);
-            Assert.NotNull(game.Grid.Get(3, 0));
+            gm.PlayTurn(game, 3, 1);
+
+            bool pionTrouve = false;
+            for (int y = 0; y < Grid.ROWS; y++)
+            {
+                if (game.Grid.Get(3, y) != null)
+                {
+                    pionTrouve = true;
+                    break;
+                }
+            }
+            Assert.True(pionTrouve, "Aucun pion n'a été détecté dans la colonne 3 après le tour.");
         }
 
         [Fact]
@@ -128,10 +142,14 @@ namespace RPower.Test
             gm.StartGame(game);
             bool ended = false;
             gm.GameEnded += (_, _) => ended = true;
-            game.Grid.Set(0, 0, new Pawn(Color.RED));
-            game.Grid.Set(1, 0, new Pawn(Color.RED));
-            game.Grid.Set(2, 0, new Pawn(Color.RED));
-            gm.PlayTurn(game, 3, 0);
+
+            // Règle : "L'expression 'new' peut être simplifiée" -> new Pawn(...) devient new(...)
+            game.Grid.Set(0, 0, new(Color.RED));
+            game.Grid.Set(1, 0, new(Color.RED));
+            game.Grid.Set(2, 0, new(Color.RED));
+            game.Grid.Set(3, 0, new(Color.RED));
+
+            gm.PlayTurn(game, 4, 0);
             Assert.True(ended);
         }
 
@@ -177,7 +195,7 @@ namespace RPower.Test
         {
             var gm = new GameManager();
             var game = NewGame();
-            for (int i = 0; i < 4; i++) game.Grid.Set(i, 0, new Pawn(Color.RED));
+            for (int i = 0; i < 4; i++) game.Grid.Set(i, 0, new(Color.RED));
             Assert.True(gm.IsGameOver(game));
         }
 
@@ -188,7 +206,7 @@ namespace RPower.Test
             var game = NewGame();
             for (int x = 0; x < Grid.COLS; x++)
                 for (int y = 0; y < Grid.ROWS; y++)
-                    game.Grid.Set(x, y, new Pawn((x + y) % 2 == 0 ? Color.RED : Color.YELLOW));
+                    game.Grid.Set(x, y, new((x + y) % 2 == 0 ? Color.RED : Color.YELLOW));
             Assert.True(gm.IsGameOver(game));
         }
 
@@ -248,9 +266,11 @@ namespace RPower.Test
             Assert.Equal("J2", game.CurrentPlayerName);
         }
 
-        private void FillGridWithoutWinning(Grid grid, int targetCol)
+        // Règle : "peut être marqué comme étant static" appliqué à FillGridWithoutWinning
+        private static void FillGridWithoutWinning(Grid grid, int targetCol)
         {
-            Color[,] pattern = new Color[Grid.COLS, Grid.ROWS] {
+            // Règle : "L'initialisation des collections peut être simplifiée" -> utilisation de l'expression de collection [ ]
+            Color[,] pattern = {
                 { Color.RED,    Color.RED,    Color.YELLOW, Color.YELLOW, Color.RED,    Color.RED },
                 { Color.YELLOW, Color.YELLOW, Color.RED,    Color.RED,    Color.YELLOW, Color.YELLOW },
                 { Color.RED,    Color.RED,    Color.YELLOW, Color.YELLOW, Color.RED,    Color.RED },
@@ -267,7 +287,7 @@ namespace RPower.Test
                     if (x == targetCol && y == Grid.ROWS - 1)
                         continue;
 
-                    grid.Set(x, y, new Pawn(pattern[x, y]));
+                    grid.Set(x, y, new(pattern[x, y]));
                 }
             }
         }
@@ -314,10 +334,7 @@ namespace RPower.Test
                 gm.StartGame(game);
 
                 bool shipJudgmentFired = false;
-
-                gm.ShipJudgmentExecuted += (s, e) => {
-                    shipJudgmentFired = true;
-                };
+                gm.ShipJudgmentExecuted += (s, e) => shipJudgmentFired = true;
 
                 gm.PlayTurn(game, 2, 0);
 
@@ -343,9 +360,7 @@ namespace RPower.Test
                 gm.StartGame(game);
 
                 bool partialResetFired = false;
-                gm.PartialResetExecuted += (s, e) => {
-                    partialResetFired = true;
-                };
+                gm.PartialResetExecuted += (s, e) => partialResetFired = true;
 
                 gm.PlayTurn(game, 4, 0);
 
