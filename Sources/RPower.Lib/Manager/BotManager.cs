@@ -13,7 +13,6 @@ namespace RPower.Lib.Manager
 
         public bool HasThreeInRow(Grid grid, Color botColor)
             => CountMax(grid, botColor) >= 3;
-       
 
         public bool OpponentHasThreeInRow(Grid grid, Color botColor)
         {
@@ -33,7 +32,7 @@ namespace RPower.Lib.Manager
             return RandomColumn(grid);
         }
 
-        private int? FindWinningMove(Grid grid, Color color)
+        private static int? FindWinningMove(Grid grid, Color color)
         {
             for (int col = 0; col < Grid.COLS; col++)
             {
@@ -47,7 +46,7 @@ namespace RPower.Lib.Manager
             return null;
         }
 
-        private int CountMax(Grid grid, Color color)
+        private static int CountMax(Grid grid, Color color)
         {
             int max = 0;
             int[] dx = { 1, 0, 1, 1 };
@@ -76,14 +75,14 @@ namespace RPower.Lib.Manager
             return max;
         }
 
-        private int FindFirstEmptyRow(Grid grid, int col)
+        private static int FindFirstEmptyRow(Grid grid, int col)
         {
             for (int y = 0; y < Grid.ROWS; y++)
                 if (grid.Get(col, y) == null) return y;
             return Grid.ROWS - 1;
         }
 
-        private int RandomColumn(Grid grid)
+        private static int RandomColumn(Grid grid)
         {
             int col;
             do { col = random.Next(0, Grid.COLS); }

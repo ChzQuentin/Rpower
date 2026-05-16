@@ -14,11 +14,11 @@ namespace RPower.Lib.Manager
         public string GetPlayerRanking(GameHistory[] gameHistory)
         {
             var wins = new Dictionary<string, int>();
-            foreach (var h in gameHistory)
+            foreach (var winner in gameHistory.Select(h => h.Winner))
             {
-                if (h.Winner == null) continue;
-                if (!wins.ContainsKey(h.Winner)) wins[h.Winner] = 0;
-                wins[h.Winner]++;
+                if (winner == null) continue;
+                if (!wins.ContainsKey(winner)) wins[winner] = 0;
+                wins[winner]++;
             }
             var sorted = wins.OrderByDescending(kv => kv.Value);
             return string.Join("\n", sorted.Select((kv, i) => $"{i + 1}. {kv.Key} — {kv.Value} win(s)"));

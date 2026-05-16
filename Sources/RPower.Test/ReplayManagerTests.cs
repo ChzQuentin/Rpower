@@ -73,7 +73,7 @@ namespace RPower.Test
         {
             var rm = new ReplayManager();
             var game = new Game(1, "J1", "J2", "Red", "Yellow", false, false);
-            var ex = Record.Exception(() => rm.ReplayGame(game, new Move[0]));
+            var ex = Record.Exception(() => rm.ReplayGame(game, Array.Empty<Move>()));
             Assert.Null(ex);
         }
 
@@ -81,9 +81,9 @@ namespace RPower.Test
         public void RecordMove_TurnNumberBienEnregistré()
         {
             var rm = new ReplayManager();
-            var move = new Move("J1", 3); // On enlève le 5
+            var move = new Move("J1", 3);
             rm.RecordMove(move);
-            Assert.Equal(3, rm.GetMoves()[0].PlayerChoiceColumn); // On vérifie la colonne à la place
+            Assert.Equal(3, rm.GetMoves()[0].PlayerChoiceColumn);
         }
 
         [Fact]

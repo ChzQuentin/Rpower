@@ -15,7 +15,6 @@ namespace RPower.Lib.Manager
     {
         private static readonly Random random = new Random();
 
-        // On utilise directement le nom de la classe de base GameEvent
         private readonly List<GameEvent> _environmentalEvents = new List<GameEvent>
         {
             new StormEvent(),
@@ -32,7 +31,7 @@ namespace RPower.Lib.Manager
             new FatigueEvent()
         };
 
-        public event EventHandler<GameEventTriggeredArgs>? GameEventTriggered;
+        public event EventHandler<GameEventTriggeredEventArgs>? GameEventTriggered;
 
         public void TryEvent(Game game, int playerChoiceColumn, int t)
         {
@@ -43,46 +42,36 @@ namespace RPower.Lib.Manager
             {
                 int idx = random.Next(0, _environmentalEvents.Count);
                 GameEvent ev = _environmentalEvents[idx];
-
-                // On passe l'objet 'game' entier et non plus juste la grille
                 ApplyEnvironmentalEvent(ev, game);
-
-                GameEventTriggered?.Invoke(this, new GameEventTriggeredArgs(ev.GetType().Name, null));
+                GameEventTriggered?.Invoke(this, new GameEventTriggeredEventArgs(ev.GetType().Name, null));
             }
             else
             {
                 int idx = random.Next(0, _playerEvents.Count);
                 GameEvent ev = _playerEvents[idx];
-
-                // On récupère le joueur actuel (t % 2)
                 Player currentPlayer = game.Players[t % 2];
-
                 ApplyPlayerEvent(ev, game);
-
-                GameEventTriggered?.Invoke(this, new GameEventTriggeredArgs(ev.GetType().Name, currentPlayer));
+                GameEventTriggered?.Invoke(this, new GameEventTriggeredEventArgs(ev.GetType().Name, currentPlayer));
             }
         }
 
         private static void ApplyEnvironmentalEvent(GameEvent ev, Game game)
         {
-            // Toutes nos méthodes Execute prennent désormais l'objet Game en paramètre
             ev.Execute(game);
         }
 
         private static void ApplyPlayerEvent(GameEvent ev, Game game)
         {
-            // Toutes nos méthodes Execute prennent désormais l'objet Game en paramètre
-            // La colonne est déjà dans game.LastMoveColumn
             ev.Execute(game);
         }
     }
 
-    public class GameEventTriggeredArgs : EventArgs
+    public class GameEventTriggeredEventArgs : EventArgs
     {
         public string EventName { get; }
         public Player? Player { get; }
 
-        public GameEventTriggeredArgs(string eventName, Player? player)
+        public GameEventTriggeredEventArgs(string eventName, Player? player)
         {
             EventName = eventName;
             Player = player;

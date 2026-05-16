@@ -11,7 +11,7 @@ namespace RPower.Test
         [Fact]
         public void GetPlayerRanking_HistoriqueVide_RetourneStringVide()
         {
-            var history = new GameHistory[0];
+            var history = Array.Empty<GameHistory>();
             Assert.Equal(string.Empty, _sm.GetPlayerRanking(history));
         }
 
