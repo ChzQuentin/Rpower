@@ -25,17 +25,21 @@ namespace RPower.Lib.Manager
                 {
                     Pawn? pawn = grid.Get(x, y);
                     if (pawn == null) continue;
-
-                    if (CheckDirection(grid, x, y, 1, 0, condition, pawn.Color)) return true;
-                    if (CheckDirection(grid, x, y, 0, 1, condition, pawn.Color)) return true;
-                    if (CheckDirection(grid, x, y, 1, 1, condition, pawn.Color)) return true;
-                    if (CheckDirection(grid, x, y, -1, 1, condition, pawn.Color)) return true;
+                    if (HasAlignmentAt(grid, x, y, condition, pawn.Color)) return true;
                 }
             }
             return false;
         }
 
-        private bool CheckDirection(Grid grid, int x, int y, int dx, int dy, int required, Color color)
+        private static bool HasAlignmentAt(Grid grid, int x, int y, int condition, Color color)
+        {
+            return CheckDirection(grid, x, y, 1, 0, condition, color)
+                || CheckDirection(grid, x, y, 0, 1, condition, color)
+                || CheckDirection(grid, x, y, 1, 1, condition, color)
+                || CheckDirection(grid, x, y, -1, 1, condition, color);
+        }
+
+        private static bool CheckDirection(Grid grid, int x, int y, int dx, int dy, int required, Color color)
         {
             int count = 0;
             int cx = x, cy = y;
@@ -60,21 +64,24 @@ namespace RPower.Lib.Manager
             Grid grid = game.Grid;
             foreach (Player player in game.Players)
             {
-                for (int x = 0; x < Grid.COLS; x++)
-                {
-                    for (int y = 0; y < Grid.ROWS; y++)
-                    {
-                        Pawn? pawn = grid.Get(x, y);
-                        if (pawn == null || pawn.Color != player.Color) continue;
-
-                        if (CheckDirection(grid, x, y, 1, 0, condition, pawn.Color)) return player;
-                        if (CheckDirection(grid, x, y, 0, 1, condition, pawn.Color)) return player;
-                        if (CheckDirection(grid, x, y, 1, 1, condition, pawn.Color)) return player;
-                        if (CheckDirection(grid, x, y, -1, 1, condition, pawn.Color)) return player;
-                    }
-                }
+                if (PlayerHasWon(grid, player, condition))
+                    return player;
             }
             return null;
+        }
+
+        private static bool PlayerHasWon(Grid grid, Player player, int condition)
+        {
+            for (int x = 0; x < Grid.COLS; x++)
+            {
+                for (int y = 0; y < Grid.ROWS; y++)
+                {
+                    Pawn? pawn = grid.Get(x, y);
+                    if (pawn == null || pawn.Color != player.Color) continue;
+                    if (HasAlignmentAt(grid, x, y, condition, pawn.Color)) return true;
+                }
+            }
+            return false;
         }
     }
 }

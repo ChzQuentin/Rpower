@@ -1,8 +1,9 @@
 ﻿using System;
+using System.Diagnostics.CodeAnalysis;
 using RPower.Lib.Events;
 using RPower.Lib.Manager;
 using RPower.Lib.Model;
-using RPower.Stub; 
+using RPower.Stub;
 
 namespace RPower.Console
 {
@@ -13,6 +14,7 @@ namespace RPower.Console
     /// <remarks>S'abonne aux événements du GameManager, maintient l'état de la partie (_tourIndex,
     /// _partieTerminee) et fournit des utilitaires pour l'affichage de la grille, la saisie utilisateur et la gestion
     /// du replay. Conçu pour une application console monopolisant le thread principal ; non thread-safe.</remarks>
+    [ExcludeFromCodeCoverage]
     internal class Program
     {
         private const string PION_ROUGE = " R "; // Représentation textuelle d'un pion rouge dans la console
@@ -163,9 +165,9 @@ namespace RPower.Console
         /// <remarks>Modifie la couleur de la console puis la réinitialise; bloque le thread courant avec
         /// Thread.Sleep(9000). Éviter d'appeler depuis l'interface utilisateur ou un thread critique.</remarks>
         /// <param name="sender">Source de l'événement.</param>
-        /// <param name="e">Arguments de l'événement (GameEventTriggeredArgs) contenant notamment le nom de l'événement et le joueur
+        /// <param name="e">Arguments de l'événement (GameEventTriggeredEventArgs) contenant notamment le nom de l'événement et le joueur
         /// affecté.</param>
-        private static void OnGameEventTriggered(object? sender, GameEventTriggeredArgs e)
+        private static void OnGameEventTriggered(object? sender, GameEventTriggeredEventArgs e)
         {
             (string nom, string effet) = GetEventInfo(e.EventName);// Récupère le nom lisible et la description de l'effet associés au nom de l'événement
 

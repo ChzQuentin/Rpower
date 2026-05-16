@@ -10,19 +10,19 @@ namespace RPower.Lib.Manager
     /// </summary>
     public class GridManager : IGridManager
     {
-        public bool AddPawn(Grid grid, int column, bool isBot)
+        public bool AddPawn(Grid grid, int yAxis, bool isBot)
         {
-            if (column < 0 || column >= Grid.COLS) return false;
-            if (grid.IsColumnFull(column)) return false;
+            if (yAxis < 0 || yAxis >= Grid.COLS) return false;
+            if (grid.IsColumnFull(yAxis)) return false;
             return true;
         }
 
-        public bool DropPawn(Grid grid, int column, int fromRow, int toRow)
+        public bool DropPawn(Grid grid, int xAxis, int yAxis, int yAxis2)
         {
-            if (fromRow < 0 || fromRow >= Grid.ROWS || toRow < 0 || toRow >= Grid.ROWS) return false;
-            Pawn? p = grid.Get(column, fromRow);
-            grid.Set(column, fromRow, null);
-            grid.Set(column, toRow, p);
+            if (yAxis < 0 || yAxis >= Grid.ROWS || yAxis2 < 0 || yAxis2 >= Grid.ROWS) return false;
+            Pawn? p = grid.Get(xAxis, yAxis);
+            grid.Set(xAxis, yAxis, null);
+            grid.Set(xAxis, yAxis2, p);
             return true;
         }
 
@@ -31,9 +31,9 @@ namespace RPower.Lib.Manager
             return grid.IsGridFull();
         }
 
-        public bool IsColumnFull(Grid grid, int row, int column)
+        public bool IsColumnFull(Grid grid, int yAxis, int xAxis)
         {
-            return grid.IsColumnFull(column);
+            return grid.IsColumnFull(xAxis);
         }
 
         public int FindFirstEmptyRow(Grid grid, int column)

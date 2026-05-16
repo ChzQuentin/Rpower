@@ -5,14 +5,12 @@
     /// </summary>
     public class Game
     {
-        private static readonly Random random = new Random();
-
         public readonly int Id;
         public string CurrentPlayerName { get; set; }
         public Grid Grid { get; private set; }
         public Player[] Players { get; private set; }
         public Move LastMove { get; set; } = new Move(string.Empty, -1);
-        public List<GameEvent> GameEvents { get; private set; }
+        public List<GameEvent>? GameEvents { get; }
         public int LastMoveColumn { get; set; }
         public Dictionary<int, int> BlockedColumns { get; private set; } = new Dictionary<int, int>();
         public int WinningCondition { get; set; } = 4;
@@ -53,7 +51,7 @@
 
         public bool IsColumnBlocked(int col) => BlockedColumns.ContainsKey(col);
 
-        public Player GetCurrentPlayerObject()
+        public Player? GetCurrentPlayerObject()
         {
             for (int i = 0; i < Players.Length; i++)
             {

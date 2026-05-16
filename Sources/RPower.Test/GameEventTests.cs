@@ -187,7 +187,7 @@ namespace RPower.Test
             var gameStartedArgs = new GameStartedEventArgs(player, player);
             var gameEndedArgs = new GameEndedEventArgs(player, true);
             var moveMadeArgs = new MoveMadeEventArgs(player, 3, 0);
-            var gameEventTriggeredArgs = new GameEventTriggeredArgs("TestEvent", player);
+            var gameEventTriggeredArgs = new GameEventTriggeredEventArgs("TestEvent", player);
 
             // --- ASSERT ---
             Assert.NotNull(gameStartedArgs);
