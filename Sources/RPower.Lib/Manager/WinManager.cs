@@ -62,7 +62,7 @@ namespace RPower.Lib.Manager
         public Player? GetWinnerWithCondition(Game game, int condition)
         {
             Grid grid = game.Grid;
-            return game.Players.Where(p => PlayerHasWon(grid, p, condition)).FirstOrDefault();
+            return game.Players.FirstOrDefault(p => PlayerHasWon(grid, p, condition));
         }
 
         private static bool PlayerHasWon(Grid grid, Player player, int condition)
