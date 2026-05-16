@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Security.Cryptography;
 using Xunit;
 
 namespace RPower.Test
@@ -62,3 +63,8 @@ namespace RPower.Test
         }
     }
 }
+//Une partie des cours utilisée pour ce test :
+//https://learn.microsoft.com/fr-fr/dotnet/api/system.console?view=netframework-4.8.1
+//https://learn.microsoft.com/fr-fr/dotnet/standard/io/how-to-write-characters-to-a-string
+//https://learn.microsoft.com/fr-fr/dotnet/core/testing/unit-testing-with-dotnet-test
+//https://xunit.net/?tabs=cs
