@@ -9,12 +9,13 @@
         <Grid HorizontalOptions="Fill" VerticalOptions="Fill">
             <AbsoluteLayout HorizontalOptions="Fill" VerticalOptions="Fill">
 
-                <Button
+                <Button Text="PLAY"
                 AbsoluteLayout.LayoutBounds="0.18, 10, 165, 90"
                 AbsoluteLayout.LayoutFlags="PositionProportional"
                 BackgroundColor="#1A1A1A"
                 BorderColor="#A9A9A9"
-                BorderWidth="1"/>
+                BorderWidth="1"
+                Clicked="OnPlayClicked"/>
 
                 <Button Text="CREDIT"
                 AbsoluteLayout.LayoutBounds="0.45, 10, 165, 90"
