@@ -94,7 +94,6 @@ dotnet run
 
 - Application fonctionnelle en logique console
 - Architecture et conception terminées
-
 - UI en cours d’intégration
 - Persistance en cours d’intégration
 
