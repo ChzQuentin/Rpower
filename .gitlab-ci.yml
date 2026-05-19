@@ -26,9 +26,9 @@ build-maui:
   image: codefirst.iut.uca.fr/macheval/codefirstimages/maui10:amd64
   script:
     - cd Sources/
-    - dotnet restore RPower.slnx -p:TargetFramework=net10.0
-    - dotnet build RPower.slnx -c Release -f net10.0 --no-restore
-    - dotnet publish RPower.Console.slnx -c Release -f net10.0 --no-restore -o $CI_PROJECT_DIR/build/release
+    - dotnet restore RPower.slnx -p:TargetFramework=net10.0-windows10.0.19041.0
+    - dotnet build RPower.slnx -c Release -f net10.0-windows10.0.19041.0 --no-restore
+    - dotnet publish RPower.Console.slnx -c Release -f net10.0-windows10.0.19041.0 --no-restore -o $CI_PROJECT_DIR/build/release
   rules:
     - when: manual
 
