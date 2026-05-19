@@ -92,12 +92,11 @@ dotnet run
 
 ### Avancement global
 
-Nous venons de terminer le **Jalon 2** et avons commencé le **Jalon 3**.
+- Application fonctionnelle en logique console
+- Architecture et conception terminées
 
-- Application fonctionnelle en logique console ✔
-- Architecture et conception terminées ✔
-- UI en cours d’intégration / évolution
-- Persistance : **non implémentée (Jalon 3 en cours)**
+- UI en cours d’intégration
+- Persistance en cours d’intégration
 
 ### Limitation
 
