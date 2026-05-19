@@ -1,7 +1,4 @@
 <Solution>
   <Project Path="RPower.Lib/RPower.Lib.csproj" />
-  <Project Path="RPower/RPower.csproj">
-    <Deploy Solution="Debug|*" />
-  </Project>
-  <Project Path="TestManagers/TestManagers.csproj" Id="c5362134-5c81-4e45-83da-e0fee51b2330" />
+  <Project Path="RPower/RPower.csproj" />
 </Solution>
