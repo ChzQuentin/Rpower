@@ -1,6 +1,6 @@
 # RPower
 
-RPower est un projet de jeu développé en **.NET, C#, XAML et MAUI**, réalisé par trois développeurs :  
+RPower est un projet de jeu développé en .NET par trois développeurs :  
 Quentin Cheze, Axel de Gouyon et Rayane Briki.
 
 Ce projet a pour objectif de nous permettre de monter en compétence en développement logiciel (architecture, UI, logique métier, travail en équipe) tout en créant un jeu jouable et évolutif.
