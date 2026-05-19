@@ -28,7 +28,7 @@ build-maui:
     - cd Sources/
     - dotnet restore RPower.slnx -p:TargetFramework=net10.0-android
     - dotnet build RPower.slnx -c Release -f net10.0-android --no-restore
-    - dotnet publish RPower.Console.slnx -c Release -f net10.0-android --no-restore -o $CI_PROJECT_DIR/build/release
+    - dotnet publish RPower.slnx -c Release -f net10.0-android --no-restore -o $CI_PROJECT_DIR/build/release
   rules:
     - when: manual
 
