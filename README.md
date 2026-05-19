@@ -35,28 +35,30 @@ L’application a été pensée comme un projet évolutif :
 ## Contexte de développement
 
 ### Technologies utilisées
+
 - **Langage :** C#
 - **Framework :** .NET
 - **UI :** XAML / MAUI
 
 ### Outils tiers
+
 - **PlantUML** : création des diagrammes (classes, séquences, paquetage…)
 - **ChatGPT / Gemini / Claude** : debugging, création rapide des tests, aide à la compréhension
 - **Git / GitLab** : gestion de version + CI
 - **Discord** : communication et organisation de l’équipe
 
 ### CI / CD
-La CI/CD est gérée via GitLab (pipelines automatiques de build et tests).
 
-- Wiki projet :  
-https://codefirst.iut.uca.fr/gitlab/IUT_INF63/2026_1A_G12_MAUI/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/-/wikis/home
+La CI/CD est gérée via GitLab.
 
-- Documentation :  
-https://codefirst.iut.uca.fr/kubernetes/axdegouyon/doc-2026-1a-g2-de-gouyon-cheze-briki/
+- [Wiki projet](https://codefirst.iut.uca.fr/gitlab/IUT_INF63/2026_1A_G12_MAUI/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/-/wikis/home)
+
+- [Documentation](https://codefirst.iut.uca.fr/kubernetes/axdegouyon/doc-2026-1a-g2-de-gouyon-cheze-briki/)
 
 ## Launch
 
 ### Prérequis
+
 - .NET SDK
 - MAUI workload
 - Git
@@ -65,7 +67,7 @@ https://codefirst.iut.uca.fr/kubernetes/axdegouyon/doc-2026-1a-g2-de-gouyon-chez
 
 Cloner le projet :
 ```bash
-git clone <url>
+git clone git@codefirst.iut.uca.fr:IUT_INF63/2026_1A_G12_MAUI/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI.git
 ````
 
 Restaurer les dépendances :
