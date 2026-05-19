@@ -17,9 +17,9 @@ build:
   image: mcr.microsoft.com/dotnet/sdk:10.0
   script:
     - cd Sources/
-    - dotnet restore RPower.Console.slnx
-    - dotnet build RPower.Console.slnx -c Release --no-restore
-    - dotnet publish RPower.Console.slnx -c Release --no-restore -o $CI_PROJECT_DIR/build/release
+    - dotnet restore RPower.Console.slnx -p:TargetFramework=net10.0
+    - dotnet build RPower.Console.slnx -c Release -f net10.0 --no-restore
+    - dotnet publish RPower.Console.slnx -c Release -f net10.0 --no-restore -o $CI_PROJECT_DIR/build/release
 
 build-maui:
   stage: build
