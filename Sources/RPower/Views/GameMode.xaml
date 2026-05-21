@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RPower.Views.GameModePage"
+             Title="RPower"
+             BackgroundImageSource="homepage.png">
+
+    <Grid HorizontalOptions="Center" VerticalOptions="Center">
+        <VerticalStackLayout Spacing="16" HorizontalOptions="Center" VerticalOptions="Center">
+
+            <Label Text="SELECT MODE"
+                   TextColor="White"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+            <Button Text="HUMAN VS HUMAN"
+                    BackgroundColor="#1A1A1A"
+                    BorderColor="#A9A9A9"
+                    BorderWidth="1"
+                    TextColor="White"
+                    FontSize="16"
+                    WidthRequest="220"
+                    HeightRequest="55"
+                    CornerRadius="8"
+                    Clicked="OnHumanVsHumanClicked"/>
+
+            <Button Text="BOT VS HUMAN"
+                    BackgroundColor="#1A1A1A"
+                    BorderColor="#A9A9A9"
+                    BorderWidth="1"
+                    TextColor="White"
+                    FontSize="16"
+                    WidthRequest="220"
+                    HeightRequest="55"
+                    CornerRadius="8"
+                    Clicked="OnBotVsHumanClicked"/>
+
+            <Button Text="SAVED GAME"
+                    BackgroundColor="#1A1A1A"
+                    BorderColor="#A9A9A9"
+                    BorderWidth="1"
+                    TextColor="White"
+                    FontSize="16"
+                    WidthRequest="220"
+                    HeightRequest="55"
+                    CornerRadius="8"
+                    Clicked="OnSavedGameClicked"/>
+
+            <Button Text="BACK"
+                    BackgroundColor="Transparent"
+                    BorderColor="Transparent"
+                    TextColor="#A9A9A9"
+                    FontSize="14"
+                    WidthRequest="220"
+                    HeightRequest="40"
+                    Clicked="OnBackClicked"/>
+
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>
