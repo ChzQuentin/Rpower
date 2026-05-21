@@ -5,9 +5,11 @@
              Title="RPower"
              BackgroundImageSource="fondjeu.png">
 
-    <Grid HorizontalOptions="Center" VerticalOptions="Center">
+    <Grid RowDefinitions="*,Auto">
 
-        <Frame BackgroundColor="#CC0D2B6E"
+        <!-- Plateau centré -->
+        <Frame Grid.Row="0"
+               BackgroundColor="#CC0D2B6E"
                BorderColor="#1E5FCC"
                CornerRadius="12"
                Padding="10"
@@ -69,6 +71,129 @@
 
             </Grid>
         </Frame>
+
+        <!-- Boîtiers joueurs en bas -->
+        <Grid Grid.Row="1"
+              ColumnDefinitions="Auto,*,Auto"
+              Padding="0,6,0,0">
+
+            <!-- Boîtier J1 (bouton rouge) -->
+            <Border Grid.Column="0"
+                    BackgroundColor="#6B5A3E"
+                    Stroke="#4A3C2A"
+                    StrokeThickness="3"
+                    Padding="8">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10,10,4,4"/>
+                </Border.StrokeShape>
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="6">
+                    <Border Grid.Row="0"
+                            BackgroundColor="#CC0000"
+                            Stroke="#8B0000"
+                            StrokeThickness="2"
+                            WidthRequest="18"
+                            HeightRequest="14"
+                            HorizontalOptions="Center">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="3"/>
+                        </Border.StrokeShape>
+                    </Border>
+                    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                        <Border Grid.Column="0"
+                                BackgroundColor="#0A0A0A"
+                                Stroke="#2A2A2A"
+                                StrokeThickness="2"
+                                WidthRequest="160"
+                                HeightRequest="70">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="4"/>
+                            </Border.StrokeShape>
+                            <Label Text="{Binding CurrentTurnLabel}"
+                                   TextColor="White"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+                        <Border Grid.Column="1"
+                                BackgroundColor="#0A0A0A"
+                                Stroke="#2A2A2A"
+                                StrokeThickness="2"
+                                WidthRequest="60"
+                                HeightRequest="70">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="4"/>
+                            </Border.StrokeShape>
+                            <Label Text="{Binding Player1Score}"
+                                   TextColor="White"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!-- Boîtier J2 (bouton jaune) -->
+            <Border Grid.Column="2"
+                    BackgroundColor="#6B5A3E"
+                    Stroke="#4A3C2A"
+                    StrokeThickness="3"
+                    Padding="8">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="10,10,4,4"/>
+                </Border.StrokeShape>
+                <Grid RowDefinitions="Auto,Auto" RowSpacing="6">
+                    <Border Grid.Row="0"
+                            BackgroundColor="#DDAA00"
+                            Stroke="#AA7700"
+                            StrokeThickness="2"
+                            WidthRequest="18"
+                            HeightRequest="14"
+                            HorizontalOptions="Center">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="3"/>
+                        </Border.StrokeShape>
+                    </Border>
+                    <Grid Grid.Row="1" ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                        <Border Grid.Column="0"
+                                BackgroundColor="#0A0A0A"
+                                Stroke="#2A2A2A"
+                                StrokeThickness="2"
+                                WidthRequest="60"
+                                HeightRequest="70">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="4"/>
+                            </Border.StrokeShape>
+                            <Label Text="{Binding Player2Score}"
+                                   TextColor="White"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+                        <Border Grid.Column="1"
+                                BackgroundColor="#0A0A0A"
+                                Stroke="#2A2A2A"
+                                StrokeThickness="2"
+                                WidthRequest="160"
+                                HeightRequest="70">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="4"/>
+                            </Border.StrokeShape>
+                            <Label Text="JOUEUR 2"
+                                   TextColor="White"
+                                   FontSize="14"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+
+        </Grid>
     </Grid>
 
 </ContentPage>
