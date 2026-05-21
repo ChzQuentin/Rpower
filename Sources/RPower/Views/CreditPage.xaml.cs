@@ -6,4 +6,9 @@ public partial class CreditPage : ContentPage
 	{
 		InitializeComponent();
 	}
+
+    private async void OnExitClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("//MainPage");
+    }
 }

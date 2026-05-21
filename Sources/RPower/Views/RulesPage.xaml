@@ -5,55 +5,59 @@
              Title="Rules"
              BackgroundImageSource="homepage.png">
 
-    <Grid RowDefinitions="Auto, *">
+    <Grid>
 
-        <HorizontalStackLayout Grid.Row="0" HorizontalOptions="End" Padding="10">
-            <Border BackgroundColor="#1A1A1A"
-                    Stroke="#A9A9A9"
-                    StrokeThickness="1"
-                    Padding="10,6">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="4"/>
-                </Border.StrokeShape>
-                <Label Text="Settings" TextColor="#A9A9A9" FontSize="14"/>
-            </Border>
+        <HorizontalStackLayout HorizontalOptions="End"
+                               VerticalOptions="Start"
+                               Padding="10">
+            <Button Text="SETTINGS"
+                    BackgroundColor="#1A1A1A"
+                    BorderColor="#A9A9A9"
+                    BorderWidth="1"
+                    TextColor="White"
+                    FontSize="16"
+                    WidthRequest="120"
+                    HeightRequest="45"
+                    Clicked="OnExitClicked"/>
         </HorizontalStackLayout>
 
         <VerticalStackLayout Grid.Row="1"
-                             HorizontalOptions="Center"
-                             VerticalOptions="Center"
-                             Spacing="12"
-                             Padding="20">
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"
+                                Spacing="12"
+                                Padding="20">
 
             <Label Text="DEATH RULES"
-                   TextColor="White"
-                   FontSize="32"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center"/>
+                    TextColor="White"
+                    FontSize="32"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"/>
 
             <Label Text="Read the rules or you die"
-                   TextColor="#A9A9A9"
-                   FontSize="14"
-                   HorizontalOptions="Center"/>
+                    TextColor="#A9A9A9"
+                    FontSize="14"
+                    HorizontalOptions="Center"/>
 
-            <!-- Bloc 1 -->
-            <Border BackgroundColor="#1A1A1A" Stroke="#A9A9A9" StrokeThickness="1" Padding="14,10">
+            <Border BackgroundColor="#1A1A1A"
+                    Stroke="#A9A9A9"
+                    StrokeThickness="1"
+                    Padding="14,10">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="6"/>
                 </Border.StrokeShape>
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Grid.Column="0"
-                           Text="1. General Rules"
-                           TextColor="White"
-                           FontSize="16"
-                           FontAttributes="Bold"
-                           VerticalOptions="Center"/>
+                            Text="1. General Rules"
+                            TextColor="White"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center"/>
                     <Label Grid.Column="1"
-                           x:Name="Arrow1"
-                           Text="▶"
-                           TextColor="#A9A9A9"
-                           FontSize="16"
-                           VerticalOptions="Center">
+                            x:Name="Arrow1"
+                            Text="▶"
+                            TextColor="#A9A9A9"
+                            FontSize="16"
+                            VerticalOptions="Center">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnRule1Tapped"/>
                         </Label.GestureRecognizers>
@@ -73,38 +77,52 @@
                 <Label TextColor="#A9A9A9" FontSize="14">
                     <Label.FormattedText>
                         <FormattedString>
-                            <Span Text="Goal: " TextColor="White" FontAttributes="Bold"/>
-                            <Span Text="Align 4 tokens before your opponent.&#10;" TextColor="#A9A9A9"/>
-                            <Span Text="Grid: " TextColor="White" FontAttributes="Bold"/>
-                            <Span Text="6 rows x 7 columns.&#10;" TextColor="#A9A9A9"/>
-                            <Span Text="Players: " TextColor="White" FontAttributes="Bold"/>
-                            <Span Text="2&#10;" TextColor="#A9A9A9"/>
-                            <Span Text="Tokens: " TextColor="White" FontAttributes="Bold"/>
-                            <Span Text="21 per player (iron vs copper).&#10;" TextColor="#A9A9A9"/>
-                            <Span Text="&#10;• Players take turns.&#10;• Choose a column, token falls to lowest slot.&#10;• Alignments: horizontal, vertical or diagonal." TextColor="#A9A9A9"/>
+                            <Span Text="Goal: "
+                                    TextColor="White"
+                                    FontAttributes="Bold"/>
+                            <Span Text="Align 4 tokens before your opponent.&#10;"
+                                    TextColor="#A9A9A9"/>
+                            <Span Text="Grid: "
+                                    TextColor="White"
+                                    FontAttributes="Bold"/>
+                            <Span Text="6 rows x 7 columns.&#10;"
+                                    TextColor="#A9A9A9"/>
+                            <Span Text="Players: " TextColor="White"
+                                    FontAttributes="Bold"/>
+                            <Span Text="2&#10;"
+                                    TextColor="#A9A9A9"/>
+                            <Span Text="Tokens: "
+                                    TextColor="White"
+                                    FontAttributes="Bold"/>
+                            <Span Text="21 per player (iron vs copper).&#10;"
+                                    TextColor="#A9A9A9"/>
+                            <Span Text="&#10;• Players take turns.&#10;• Choose a column, token falls to lowest slot.&#10;• Alignments: horizontal, vertical or diagonal."
+                                    TextColor="#A9A9A9"/>
                         </FormattedString>
                     </Label.FormattedText>
                 </Label>
             </Border>
 
-            <!-- Bloc 2 -->
-            <Border BackgroundColor="#1A1A1A" Stroke="#A9A9A9" StrokeThickness="1" Padding="14,10">
+            <Border BackgroundColor="#1A1A1A"
+                    Stroke="#A9A9A9"
+                    StrokeThickness="1"
+                    Padding="14,10">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="6"/>
                 </Border.StrokeShape>
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Grid.Column="0"
-                           Text="2. Random Events"
-                           TextColor="White"
-                           FontSize="16"
-                           FontAttributes="Bold"
-                           VerticalOptions="Center"/>
+                            Text="2. Random Events"
+                            TextColor="White"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center"/>
                     <Label Grid.Column="1"
-                           x:Name="Arrow2"
-                           Text="▶"
-                           TextColor="#A9A9A9"
-                           FontSize="16"
-                           VerticalOptions="Center">
+                            x:Name="Arrow2"
+                            Text="▶"
+                            TextColor="#A9A9A9"
+                            FontSize="16"
+                            VerticalOptions="Center">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnRule2Tapped"/>
                         </Label.GestureRecognizers>
@@ -121,28 +139,31 @@
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="6"/>
                 </Border.StrokeShape>
-                <Label TextColor="#A9A9A9" FontSize="14"
-                       Text="30% chance each turn.&#10;&#10;Environmental:&#10;• Rat passage: 1–3 tokens ejected.&#10;• Engine vibration: tokens shift down.&#10;• Internal wave: tokens shift right.&#10;• Steam leak: 3x3 zone blocked 2 turns.&#10;• Storm: entire column emptied.&#10;&#10;Player:&#10;• Shaky hand: token may fall adjacent (3 turns).&#10;• Adrenaline: play twice.&#10;• Panic: no central columns (3 turns).&#10;• Perfect aim: choose exact landing slot.&#10;• Fatigue: move delayed 1 turn.&#10;&#10;Draw:&#10;• Sudden death: reset, 3-token alignment wins.&#10;• Partial reset: top half cleared."/>
+                <Label TextColor="#A9A9A9"
+                        FontSize="14"
+                        Text="30% chance each turn.&#10;&#10;Environmental:&#10;• Rat passage: 1–3 tokens ejected.&#10;• Engine vibration: tokens shift down.&#10;• Internal wave: tokens shift right.&#10;• Steam leak: 3x3 zone blocked 2 turns.&#10;• Storm: entire column emptied.&#10;&#10;Player:&#10;• Shaky hand: token may fall adjacent (3 turns).&#10;• Adrenaline: play twice.&#10;• Panic: no central columns (3 turns).&#10;• Perfect aim: choose exact landing slot.&#10;• Fatigue: move delayed 1 turn.&#10;&#10;Draw:&#10;• Sudden death: reset, 3-token alignment wins.&#10;• Partial reset: top half cleared."/>
             </Border>
 
-            <!-- Bloc 3 -->
-            <Border BackgroundColor="#1A1A1A" Stroke="#A9A9A9" StrokeThickness="1" Padding="14,10">
+            <Border BackgroundColor="#1A1A1A"
+                    Stroke="#A9A9A9"
+                    StrokeThickness="1"
+                    Padding="14,10">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="6"/>
                 </Border.StrokeShape>
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Grid.Column="0"
-                           Text="3. Token &amp; Event Rules"
-                           TextColor="White"
-                           FontSize="16"
-                           FontAttributes="Bold"
-                           VerticalOptions="Center"/>
+                            Text="3. Token &amp; Event Rules"
+                            TextColor="White"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center"/>
                     <Label Grid.Column="1"
-                           x:Name="Arrow3"
-                           Text="▶"
-                           TextColor="#A9A9A9"
-                           FontSize="16"
-                           VerticalOptions="Center">
+                            x:Name="Arrow3"
+                            Text="▶"
+                            TextColor="#A9A9A9"
+                            FontSize="16"
+                            VerticalOptions="Center">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnRule3Tapped"/>
                         </Label.GestureRecognizers>
@@ -159,28 +180,31 @@
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="6"/>
                 </Border.StrokeShape>
-                <Label TextColor="#A9A9A9" FontSize="14"
-                       Text="• Events can move or destroy tokens.&#10;• Empty slot = event has no impact.&#10;• Alignments checked after the full turn."/>
+                <Label TextColor="#A9A9A9"
+                        FontSize="14"
+                        Text="• Events can move or destroy tokens.&#10;• Empty slot = event has no impact.&#10;• Alignments checked after the full turn."/>
             </Border>
 
-            <!-- Bloc 4 -->
-            <Border BackgroundColor="#1A1A1A" Stroke="#A9A9A9" StrokeThickness="1" Padding="14,10">
+            <Border BackgroundColor="#1A1A1A"
+                    Stroke="#A9A9A9"
+                    StrokeThickness="1"
+                    Padding="14,10">
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="6"/>
                 </Border.StrokeShape>
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Grid.Column="0"
-                           Text="4. End of Game"
-                           TextColor="White"
-                           FontSize="16"
-                           FontAttributes="Bold"
-                           VerticalOptions="Center"/>
+                            Text="4. End of Game"
+                            TextColor="White"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            VerticalOptions="Center"/>
                     <Label Grid.Column="1"
-                           x:Name="Arrow4"
-                           Text="▶"
-                           TextColor="#A9A9A9"
-                           FontSize="16"
-                           VerticalOptions="Center">
+                            x:Name="Arrow4"
+                            Text="▶"
+                            TextColor="#A9A9A9"
+                            FontSize="16"
+                            VerticalOptions="Center">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnRule4Tapped"/>
                         </Label.GestureRecognizers>
@@ -197,10 +221,16 @@
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="6"/>
                 </Border.StrokeShape>
-                <Label TextColor="#A9A9A9" FontSize="14"
-                       Text="• Align 4 tokens to win and earn a score point.&#10;• Full grid = draw event until a winner emerges.&#10;• Loser's character neutralized in a closing animation."/>
+                <Label TextColor="#A9A9A9"
+                        FontSize="14"
+                        Text="• Align 4 tokens to win and earn a score point.&#10;• Full grid = draw event until a winner emerges.&#10;• Loser's character neutralized in a closing animation."/>
             </Border>
 
+        </VerticalStackLayout>
+
+        <HorizontalStackLayout HorizontalOptions="End"
+                                VerticalOptions="End"
+                                Padding="10">
             <Button Text="EXIT"
                     BackgroundColor="#1A1A1A"
                     BorderColor="#A9A9A9"
@@ -209,10 +239,9 @@
                     FontSize="16"
                     WidthRequest="120"
                     HeightRequest="45"
-                    HorizontalOptions="Center"
                     Clicked="OnExitClicked"/>
+        </HorizontalStackLayout>
 
-        </VerticalStackLayout>
     </Grid>
 
 </ContentPage>

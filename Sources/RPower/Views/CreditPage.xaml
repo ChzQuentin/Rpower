@@ -5,11 +5,36 @@
              Title="Credit"
             BackgroundImageSource="homepage.png">
 
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+    <Grid>
+
+        <HorizontalStackLayout HorizontalOptions="End"
+                               VerticalOptions="Start"
+                               Padding="10">
+            <Button Text="SETTINGS"
+                    BackgroundColor="#1A1A1A"
+                    BorderColor="#A9A9A9"
+                    BorderWidth="1"
+                    TextColor="White"
+                    FontSize="16"
+                    WidthRequest="120"
+                    HeightRequest="45"
+                    Clicked="OnExitClicked"/>
+        </HorizontalStackLayout>
+
+        <HorizontalStackLayout HorizontalOptions="End"
+                               VerticalOptions="End"
+                               Padding="10">
+            <Button Text="EXIT"
+                    BackgroundColor="#1A1A1A"
+                    BorderColor="#A9A9A9"
+                    BorderWidth="1"
+                    TextColor="White"
+                    FontSize="16"
+                    WidthRequest="120"
+                    HeightRequest="45"
+                    Clicked="OnExitClicked"/>
+        </HorizontalStackLayout>
+
+    </Grid>
 
 </ContentPage>

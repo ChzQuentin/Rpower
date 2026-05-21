@@ -10,60 +10,33 @@
           Padding="20,16"
           RowSpacing="12">
 
-        <Grid Grid.Row="0"
-              ColumnDefinitions="*,Auto">
-
-            <Border Grid.Column="0"
-                    BackgroundColor="#1A1A1A"
-                    Stroke="#A9A9A9"
-                    StrokeThickness="1"
-                    Padding="12,6"
-                    HorizontalOptions="Start"
-                    VerticalOptions="Center">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="4"/>
-                </Border.StrokeShape>
-                <Label Text="THE KILLERS"
-                       TextColor="White"
-                       FontSize="20"
-                       FontAttributes="Bold"/>
-            </Border>
-
-            <Border Grid.Column="1"
-                    BackgroundColor="#1A1A1A"
-                    Stroke="#A9A9A9"
-                    StrokeThickness="1"
-                    Padding="10,6"
-                    VerticalOptions="Center">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="4"/>
-                </Border.StrokeShape>
-                <Label Text="Settings"
-                       TextColor="#A9A9A9"
-                       FontSize="14"/>
-            </Border>
-        </Grid>
-
-        <Border Grid.Row="1"
+        <Border Grid.Column="0"
                 BackgroundColor="#1A1A1A"
                 Stroke="#A9A9A9"
                 StrokeThickness="1"
-                Padding="10,6"
-                HorizontalOptions="Center">
+                Padding="12,6"
+                HorizontalOptions="Start"
+                VerticalOptions="Center">
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="4"/>
             </Border.StrokeShape>
-            <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
-                <Label Text="MUSIC"
-                       TextColor="White"
-                       FontSize="12"
-                       HorizontalOptions="Center"/>
-                <Label Text="THEME"
-                       TextColor="White"
-                       FontSize="12"
-                       HorizontalOptions="Center"/>
-            </VerticalStackLayout>
+            <Label Text="THE KILLERS"
+                    TextColor="White"
+                    FontSize="20"
+                    FontAttributes="Bold"/>
         </Border>
+
+        <HorizontalStackLayout HorizontalOptions="End">
+            <Button Text="SETTINGS"
+                    BackgroundColor="#1A1A1A"
+                    BorderColor="#A9A9A9"
+                    BorderWidth="1"
+                    TextColor="White"
+                    FontSize="16"
+                    WidthRequest="120"
+                    HeightRequest="45"
+                    Clicked="OnExitClicked"/>
+        </HorizontalStackLayout>
 
         <ScrollView Grid.Row="2">
             <VerticalStackLayout Spacing="10" Padding="0,4">
@@ -255,17 +228,20 @@
             </VerticalStackLayout>
         </ScrollView>
 
-        <Button Grid.Row="3"
-                Text="EXIT"
-                BackgroundColor="#1A1A1A"
-                BorderColor="#A9A9A9"
-                BorderWidth="1"
-                TextColor="White"
-                FontSize="16"
-                HorizontalOptions="End"
-                WidthRequest="100"
-                HeightRequest="45"
-                Command="{Binding ExitCommand}"/>
+        <HorizontalStackLayout HorizontalOptions="End"
+                               VerticalOptions="End"
+                               Padding="10"
+                               Grid.Row="3">
+            <Button Text="EXIT"
+                    BackgroundColor="#1A1A1A"
+                    BorderColor="#A9A9A9"
+                    BorderWidth="1"
+                    TextColor="White"
+                    FontSize="16"
+                    WidthRequest="120"
+                    HeightRequest="45"
+                    Clicked="OnExitClicked"/>
+        </HorizontalStackLayout>
 
     </Grid>
 
