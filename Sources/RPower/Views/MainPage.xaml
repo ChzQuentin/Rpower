@@ -6,40 +6,42 @@
              BackgroundImageSource="homepage.png">
 
     <VerticalStackLayout>
-        <Grid HorizontalOptions="Fill" VerticalOptions="Fill">
-            <AbsoluteLayout HorizontalOptions="Fill" VerticalOptions="Fill">
+        <Grid HorizontalOptions="Fill"
+              VerticalOptions="Fill">
+            <AbsoluteLayout HorizontalOptions="Fill"
+                            VerticalOptions="Fill">
 
                 <Button Text="PLAY"
-                AbsoluteLayout.LayoutBounds="0.18, 10, 165, 90"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                BackgroundColor="#1A1A1A"
-                BorderColor="#A9A9A9"
-                BorderWidth="1"
-                Clicked="OnPlayClicked"/>
+                        AbsoluteLayout.LayoutBounds="0.18, 10, 165, 90"
+                        AbsoluteLayout.LayoutFlags="PositionProportional"
+                        BackgroundColor="#1A1A1A"
+                        BorderColor="#A9A9A9"
+                        BorderWidth="1"
+                        Clicked="OnPlayClicked"/>
 
                 <Button Text="CREDIT"
-                AbsoluteLayout.LayoutBounds="0.45, 10, 165, 90"
-                AbsoluteLayout.LayoutFlags="PositionProportional" 
-                BackgroundColor="#1A1A1A"
-                BorderColor="#A9A9A9"
-                BorderWidth="1"
-                Clicked="OnCreditClicked"/>
+                        AbsoluteLayout.LayoutBounds="0.45, 10, 165, 90"
+                        AbsoluteLayout.LayoutFlags="PositionProportional" 
+                        BackgroundColor="#1A1A1A"
+                        BorderColor="#A9A9A9"
+                        BorderWidth="1"
+                        Clicked="OnCreditClicked"/>
 
                 <Button Text="RULES"
-                AbsoluteLayout.LayoutBounds="0.18, 16, 165, 90"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                BackgroundColor="#1A1A1A"
-                BorderColor="#A9A9A9"
-                BorderWidth="1"
-                Clicked="OnRulesClicked"/>
+                        AbsoluteLayout.LayoutBounds="0.18, 16, 165, 90"
+                        AbsoluteLayout.LayoutFlags="PositionProportional"
+                        BackgroundColor="#1A1A1A"
+                        BorderColor="#A9A9A9"
+                        BorderWidth="1"
+                        Clicked="OnRulesClicked"/>
 
                 <Button Text="SCORE"                
-                AbsoluteLayout.LayoutBounds="0.45, 16, 165, 90"
-                AbsoluteLayout.LayoutFlags="PositionProportional" 
-                BackgroundColor="#1A1A1A"
-                BorderColor="#A9A9A9"
-                BorderWidth="1"
-                Clicked="OnScoreClicked"/>
+                        AbsoluteLayout.LayoutBounds="0.45, 16, 165, 90"
+                        AbsoluteLayout.LayoutFlags="PositionProportional" 
+                        BackgroundColor="#1A1A1A"
+                        BorderColor="#A9A9A9"
+                        BorderWidth="1"
+                        Clicked="OnScoreClicked"/>
 
             </AbsoluteLayout>
         </Grid>
