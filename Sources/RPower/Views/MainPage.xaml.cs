@@ -20,7 +20,7 @@
         }
         private async void OnPlayClicked(object sender, EventArgs e)
         {
-            await Shell.Current.GoToAsync(nameof(Views.GamePage));
+            await Shell.Current.GoToAsync(nameof(GameModePage));
         }
     }
 }
