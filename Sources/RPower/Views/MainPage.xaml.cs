@@ -18,5 +18,9 @@
         {
             await Shell.Current.GoToAsync(nameof(RulesPage));
         }
+        private async void OnPlayClicked(object sender, EventArgs e)
+        {
+            await Shell.Current.GoToAsync(nameof(Views.GamePage));
+        }
     }
 }

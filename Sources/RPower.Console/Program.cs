@@ -196,7 +196,7 @@ namespace RPower.Console
             nameof(InstableFloorEvent) => ("Unstable Floor", "A random column shakes: all its pawns move down one space (the bottom one is ejected)."),
             nameof(StormEvent) => ("Storm", "An entire column is cleared."),
             nameof(TremblingHandEvent) => ("Trembling Hand", "The active player might drop their pawn in a column adjacent to the intended one."),
-            nameof(AdrenalineEvent) => ("Adrenaline", "The player can play twice in a row."),
+            nameof(AdrenalineEvent) => ("Adrenaline", "The player had two pawn"),
             nameof(PanicEvent) => ("Panic", "The player cannot play in the central columns."),
             nameof(FatigueEvent) => ("Fatigue", "The player skips their turn."),
             _ => (eventName, "Unknown effect.")
