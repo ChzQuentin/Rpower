@@ -10,6 +10,9 @@
             <AbsoluteLayout HorizontalOptions="Fill" VerticalOptions="Fill">
 
                 <Button Text="PLAY"
+                TextColor="White"
+                FontFamily="Mosart"
+                FontSize="30"
                 AbsoluteLayout.LayoutBounds="0.18, 10, 165, 90"
                 AbsoluteLayout.LayoutFlags="PositionProportional"
                 BackgroundColor="#1A1A1A"
@@ -18,6 +21,9 @@
                 Clicked="OnPlayClicked"/>
 
                 <Button Text="CREDIT"
+                TextColor="White"
+                FontFamily="Mosart"
+                FontSize="30"
                 AbsoluteLayout.LayoutBounds="0.45, 10, 165, 90"
                 AbsoluteLayout.LayoutFlags="PositionProportional" 
                 BackgroundColor="#1A1A1A"
@@ -26,6 +32,9 @@
                 Clicked="OnCreditClicked"/>
 
                 <Button Text="RULES"
+                TextColor="White"
+                FontFamily="Mosart"
+                FontSize="30"
                 AbsoluteLayout.LayoutBounds="0.18, 16, 165, 90"
                 AbsoluteLayout.LayoutFlags="PositionProportional"
                 BackgroundColor="#1A1A1A"
@@ -33,7 +42,10 @@
                 BorderWidth="1"
                 Clicked="OnRulesClicked"/>
 
-                <Button Text="SCORE"                
+                <Button Text="SCORE"   
+                TextColor="White"
+                FontFamily="Mosart"
+                FontSize="30"
                 AbsoluteLayout.LayoutBounds="0.45, 16, 165, 90"
                 AbsoluteLayout.LayoutFlags="PositionProportional" 
                 BackgroundColor="#1A1A1A"

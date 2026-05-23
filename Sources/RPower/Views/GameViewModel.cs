@@ -5,6 +5,9 @@ using Microsoft.Maui.Controls;
 
 namespace RPower.ViewModels;
 
+/// Il manque les conditions de victoire/défaite l
+/// les écrans de fin de partie, mais le reste est fonctionnel et permet de jouer une partie complète avec tous les événements
+/// Manque aussi les binibles pour les scores, mais c'est pas a moi de le faire
 public class GameViewModel : BindableObject
 {
     //   BindableProperties  

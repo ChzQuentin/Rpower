@@ -27,13 +27,15 @@
 
             <Label Text="DEATH RULES"
                    TextColor="White"
-                   FontSize="32"
+                   FontFamily="Mosart"
+                   FontSize="36"
                    FontAttributes="Bold"
                    HorizontalOptions="Center"/>
 
             <Label Text="Read the rules or you die"
                    TextColor="#A9A9A9"
-                   FontSize="14"
+                   FontFamily="Mosart"
+                   FontSize="18"
                    HorizontalOptions="Center"/>
 
             <!-- Bloc 1 -->
@@ -45,14 +47,16 @@
                     <Label Grid.Column="0"
                            Text="1. General Rules"
                            TextColor="White"
-                           FontSize="16"
+                           FontFamily="Mosart"
+                           FontSize="20"
                            FontAttributes="Bold"
                            VerticalOptions="Center"/>
                     <Label Grid.Column="1"
                            x:Name="Arrow1"
                            Text="▶"
                            TextColor="#A9A9A9"
-                           FontSize="16"
+                           FontFamily="Mosart"
+                           FontSize="20"
                            VerticalOptions="Center">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnRule1Tapped"/>
@@ -96,14 +100,16 @@
                     <Label Grid.Column="0"
                            Text="2. Random Events"
                            TextColor="White"
-                           FontSize="16"
+                           FontFamily="Mosart"
+                           FontSize="20"
                            FontAttributes="Bold"
                            VerticalOptions="Center"/>
                     <Label Grid.Column="1"
                            x:Name="Arrow2"
                            Text="▶"
                            TextColor="#A9A9A9"
-                           FontSize="16"
+                           FontFamily="Mosart"
+                           FontSize="20"
                            VerticalOptions="Center">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnRule2Tapped"/>
@@ -134,14 +140,16 @@
                     <Label Grid.Column="0"
                            Text="3. Token &amp; Event Rules"
                            TextColor="White"
-                           FontSize="16"
+                            FontFamily="Mosart"
+                           FontSize="20"
                            FontAttributes="Bold"
                            VerticalOptions="Center"/>
                     <Label Grid.Column="1"
                            x:Name="Arrow3"
                            Text="▶"
                            TextColor="#A9A9A9"
-                           FontSize="16"
+                            FontFamily="Mosart"
+                           FontSize="20"
                            VerticalOptions="Center">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnRule3Tapped"/>
@@ -172,14 +180,16 @@
                     <Label Grid.Column="0"
                            Text="4. End of Game"
                            TextColor="White"
-                           FontSize="16"
+                            FontFamily="Mosart"
+                           FontSize="20"
                            FontAttributes="Bold"
                            VerticalOptions="Center"/>
                     <Label Grid.Column="1"
                            x:Name="Arrow4"
                            Text="▶"
                            TextColor="#A9A9A9"
-                           FontSize="16"
+                            FontFamily="Mosart"
+                           FontSize="20"
                            VerticalOptions="Center">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnRule4Tapped"/>
@@ -206,7 +216,8 @@
                     BorderColor="#A9A9A9"
                     BorderWidth="1"
                     TextColor="White"
-                    FontSize="16"
+                    FontFamily="Mosart"
+                    FontSize="20"
                     WidthRequest="120"
                     HeightRequest="45"
                     HorizontalOptions="Center"
