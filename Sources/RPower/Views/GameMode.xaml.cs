@@ -9,12 +9,12 @@ public partial class GameModePage : ContentPage
 
     private async void OnHumanVsHumanClicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(GamePage));
+        await Shell.Current.GoToAsync($"{nameof(GamePage)}?mode=HvH");
     }
 
     private async void OnBotVsHumanClicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(GamePage));
+        await Shell.Current.GoToAsync($"{nameof(GamePage)}?mode=BvH");
     }
 
     private async void OnSavedGameClicked(object sender, EventArgs e)

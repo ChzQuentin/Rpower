@@ -17,6 +17,7 @@
                   RowSpacing="6"
                   ColumnSpacing="6">
 
+
                 <Button Grid.Row="0" Grid.Column="0" CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell00}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="0"/>
                 <Button Grid.Row="0" Grid.Column="1" CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell01}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="1"/>
                 <Button Grid.Row="0" Grid.Column="2" CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell02}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="2"/>
@@ -102,7 +103,7 @@
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="4"/>
                             </Border.StrokeShape>
-                            <Label Text="{Binding CurrentTurnLabel}"
+                            <Label Text="{Binding Player1Name}"
                                    TextColor="White"
                                    FontSize="14"
                                    FontAttributes="Bold"
@@ -176,7 +177,7 @@
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="4"/>
                             </Border.StrokeShape>
-                            <Label Text="JOUEUR 2"
+                            <Label Text="{Binding Player2Name}"
                                    TextColor="White"
                                    FontSize="14"
                                    FontAttributes="Bold"
@@ -188,6 +189,62 @@
             </Border>
 
         </Grid>
+
+        <!-- Overlay de saisie des noms -->
+        <Grid x:Name="NameInputOverlay"
+              Grid.RowSpan="2"
+              BackgroundColor="#CC000000"
+              IsVisible="True">
+            <Border BackgroundColor="#1A1A1A"
+                    Stroke="#A9A9A9"
+                    StrokeThickness="1"
+                    Padding="24"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    MinimumWidthRequest="280">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12"/>
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="ENTER PLAYER NAMES"
+                           TextColor="White"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+
+                    <Label Text="Player 1 (RED)"
+                           TextColor="#CC0000"
+                           FontSize="13"
+                           FontAttributes="Bold"/>
+                    <Entry x:Name="Player1NameEntry"
+                           Placeholder="Player 1"
+                           PlaceholderColor="#888"
+                           TextColor="White"
+                           BackgroundColor="#2A2A2A"
+                           Text="Player 1"/>
+
+                    <Label x:Name="Player2Label"
+                           Text="Player 2 (YELLOW)"
+                           TextColor="#DDAA00"
+                           FontSize="13"
+                           FontAttributes="Bold"/>
+                    <Entry x:Name="Player2NameEntry"
+                           Placeholder="Player 2"
+                           PlaceholderColor="#888"
+                           TextColor="White"
+                           BackgroundColor="#2A2A2A"
+                           Text="Player 2"/>
+
+                    <Button Text="START"
+                            BackgroundColor="#1E5FCC"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="8"
+                            Clicked="OnStartGameClicked"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
     </Grid>
 
 </ContentPage>
