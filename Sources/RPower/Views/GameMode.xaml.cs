@@ -19,11 +19,12 @@ public partial class GameModePage : ContentPage
 
     private async void OnSavedGameClicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(GamePage));
+        await Navigation.PushAsync(new SavedGamePage());
     }
 
     private async void OnBackClicked(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("//MainPage");
     }
+
 }

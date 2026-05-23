@@ -37,4 +37,5 @@ public partial class GamePage : ContentPage
     {
         await Shell.Current.GoToAsync("//MainPage");
     }
+
 }
