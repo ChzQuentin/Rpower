@@ -261,6 +261,14 @@ public class Program : BindableObject
     private bool _partieTerminee = false;
 
     /// <summary>
+    /// Joueur courant tel que déterminé par le dernier TurnChanged du GameManager.
+    /// Source de vérité pour savoir qui doit jouer — remplace _tourIndex % 2
+    /// afin de gérer correctement les événements qui modifient le flux de tours
+    /// (Fatigue saute un tour, Adrenaline rejoue, TremblingHand dévie la colonne).
+    /// </summary>
+    private Player? _currentPlayer;
+
+    /// <summary>
     /// Initialise les commandes et s'abonne à tous les événements du GameManager.
     /// Équivalent des abonnements dans Main() de la console.
     /// </summary>
@@ -278,6 +286,7 @@ public class Program : BindableObject
 
         _gameMgr.TurnChanged += (s, e) =>
         {
+            _currentPlayer = e.CurrentPlayer;
             CurrentTurnLabel = e.CurrentPlayer.Name.ToUpper();
             SyncBlockedColumns();
             TriggerBotTurnIfNeeded();
@@ -324,6 +333,7 @@ public class Program : BindableObject
     {
         _tourIndex = 0;
         _partieTerminee = false;
+        _currentPlayer = null;
         IsGameOverVisible = false;
 
         ResetGrid();
@@ -347,10 +357,7 @@ public class Program : BindableObject
         if (_currentGame == null || _partieTerminee) return;
         if (IsEventOverlayVisible) return;
         if (!int.TryParse(colStr, out int col)) return;
-
-        Player joueurActuel = _currentGame.Players[_tourIndex % 2];
-        if (joueurActuel.IsBot) return;
-
+        if (_currentPlayer == null || _currentPlayer.IsBot) return;
         if (_currentGame.IsColumnBlocked(col)) return;
         if (_currentGame.Grid.IsColumnFull(col)) return;
 
@@ -374,19 +381,17 @@ public class Program : BindableObject
     }
 
     /// <summary>
-    /// Déclenche automatiquement le coup du bot si le joueur courant est un bot et que
-    /// le jeu n'est pas bloqué par un overlay. Équivalent de ChoisirColonnePourBot dans la console.
-    /// Sélectionne la première colonne non bloquée et non pleine si le choix du BotManager est invalide.
+    /// Déclenche automatiquement le coup du bot si le joueur courant (selon _currentPlayer,
+    /// source de vérité issue de TurnChanged) est un bot et que le jeu n'est pas bloqué.
+    /// Équivalent de ChoisirColonnePourBot dans la console.
     /// </summary>
     private void TriggerBotTurnIfNeeded()
     {
         if (_currentGame == null || _partieTerminee) return;
         if (IsEventOverlayVisible) return;
+        if (_currentPlayer == null || !_currentPlayer.IsBot) return;
 
-        Player joueurActuel = _currentGame.Players[_tourIndex % 2];
-        if (!joueurActuel.IsBot) return;
-
-        int col = _gameMgr.BotManager.ChooseColumn(_currentGame.Grid, joueurActuel.Color);
+        int col = _gameMgr.BotManager.ChooseColumn(_currentGame.Grid, _currentPlayer.Color);
 
         if (_currentGame.IsColumnBlocked(col))
         {
@@ -405,7 +410,8 @@ public class Program : BindableObject
 
     /// <summary>
     /// Appelle PlayTurn sur le GameManager et incrémente le compteur de tours.
-    /// Les exceptions sont silencieusement ignorées pour ne pas bloquer l'UI.
+    /// _tourIndex sert uniquement d'identifiant de tour pour l'historique/replay —
+    /// il ne détermine plus qui joue (rôle délégué à _currentPlayer).
     /// </summary>
     /// <param name="col">Index de colonne en base 0 où jouer le pion.</param>
     private void ExecutePlay(int col)
