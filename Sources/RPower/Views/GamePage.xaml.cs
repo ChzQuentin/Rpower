@@ -7,7 +7,7 @@ public partial class GamePage : ContentPage
 {
     public string Mode { get; set; } = "HvH";
 
-    private readonly GameViewModel _vm = new GameViewModel();
+    private readonly Program _vm = new Program();
 
     public GamePage()
     {
