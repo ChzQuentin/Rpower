@@ -115,7 +115,7 @@
                                 <Label Text="{Binding Player1Name}"
                                    TextColor="White"
                                    FontFamily="Mosart"
-                                   FontSize="18"
+                                   FontSize="14"
                                    FontAttributes="Bold"
                                    HorizontalOptions="Center"
                                    VerticalOptions="Center"/>
@@ -158,7 +158,7 @@
                                 <Label Text="{Binding Player2Name}"
                                    TextColor="White"
                                    FontFamily="Mosart"
-                                   FontSize="18"
+                                   FontSize="14"
                                    FontAttributes="Bold"
                                    HorizontalOptions="Center"
                                    VerticalOptions="Center"/>
@@ -188,14 +188,14 @@
                         <Label Text="ENTER PLAYER NAMES"
                            TextColor="White"
                            FontFamily="Mosart"
-                           FontSize="12"
+                           FontSize="18"
                            FontAttributes="Bold"
                            HorizontalOptions="Center"/>
 
                         <Label Text="Player 1 (RED)"
                            TextColor="#CC0000"
                            FontFamily="Mosart"
-                           FontSize="17"
+                           FontSize="13"
                            FontAttributes="Bold"/>
                         <Entry x:Name="Player1NameEntry"
                            Placeholder="Player 1"
@@ -209,7 +209,7 @@
                            Text="Player 2 (YELLOW)"
                            TextColor="#DDAA00"
                            FontFamily="Mosart"
-                           FontSize="17"
+                           FontSize="13"
                            FontAttributes="Bold"/>
                         <Entry x:Name="Player2NameEntry"
                            Placeholder="Player 2"
@@ -244,14 +244,14 @@
                 <Label Text="{Binding EventName}"
                    TextColor="White"
                    FontFamily="Mosart"
-                   FontSize="52"
+                   FontSize="48"
                    FontAttributes="Bold"
                    HorizontalOptions="Center"
                    HorizontalTextAlignment="Center"/>
                 <Label Text="{Binding EventDescription}"
                    TextColor="#CCCCCC"
                    FontFamily="Mosart"
-                   FontSize="26"
+                   FontSize="24"
                    HorizontalOptions="Center"
                    HorizontalTextAlignment="Center"/>
                 <Button Text="OK"
@@ -259,11 +259,41 @@
                     TextColor="White"
                     FontFamily="Mosart"
                     FontAttributes="Bold"
-                    FontSize="22"
+                    FontSize="18"
                     CornerRadius="8"
                     WidthRequest="200"
                     HorizontalOptions="Center"
                     Command="{Binding DismissEventCommand}"/>
+            </VerticalStackLayout>
+        </Grid>
+
+
+        <!-- Overlay Game Over -->
+        <Grid AbsoluteLayout.LayoutBounds="0,0,1,1"
+              AbsoluteLayout.LayoutFlags="All"
+              BackgroundColor="#CC000000"
+              IsVisible="{Binding IsGameOverVisible}">
+            <VerticalStackLayout Spacing="24"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 Padding="40,0">
+                <Label Text="{Binding GameOverMessage}"
+                       TextColor="White"
+                       FontFamily="Mosart"
+                       FontSize="52"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"/>
+                <Button Text="OK"
+                        BackgroundColor="#1E5FCC"
+                        TextColor="White"
+                        FontFamily="Mosart"
+                        FontAttributes="Bold"
+                        FontSize="22"
+                        CornerRadius="8"
+                        WidthRequest="200"
+                        HorizontalOptions="Center"
+                        Command="{Binding DismissGameOverCommand}"/>
             </VerticalStackLayout>
         </Grid>
 
