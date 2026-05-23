@@ -49,17 +49,7 @@ public class GameViewModel : BindableObject
         set => SetValue(CurrentTurnLabelProperty, value);
     }
 
-    // IsGameStarted : contrôle l'activation des boutons de la grille
-    public static readonly BindableProperty IsGameStartedProperty =
-        BindableProperty.Create(nameof(IsGameStarted), typeof(bool), typeof(GameViewModel), false);
-    public bool IsGameStarted
-    {
-        get => (bool)GetValue(IsGameStartedProperty);
-        set => SetValue(IsGameStartedProperty, value);
-    }
-
     // ── Grille 6×7 ─────────────────────────────────────────────────────────
-    // Une BindableProperty par cellule (convention : CellRCProperty / CellRC)
 
     private static BindableProperty MakeCellProperty(string name) =>
         BindableProperty.Create(name, typeof(string), typeof(GameViewModel), "#0D2B6E");
@@ -160,8 +150,7 @@ public class GameViewModel : BindableObject
     public string Cell55 { get => (string)GetValue(Cell55Property); set => SetValue(Cell55Property, value); }
     public string Cell56 { get => (string)GetValue(Cell56Property); set => SetValue(Cell56Property, value); }
 
-    // ── Lookup helper ──────────────────────────────────────────────────────
-
+    // Lookup pour accéder à une cellule par (row, col)
     private static readonly BindableProperty[,] _cellProperties = new BindableProperty[6, 7]
     {
         { Cell00Property, Cell01Property, Cell02Property, Cell03Property, Cell04Property, Cell05Property, Cell06Property },
@@ -172,16 +161,27 @@ public class GameViewModel : BindableObject
         { Cell50Property, Cell51Property, Cell52Property, Cell53Property, Cell54Property, Cell55Property, Cell56Property },
     };
 
-    // ── Logic ──────────────────────────────────────────────────────────────
+    // ── DropCommand : déclenché par le clic sur une colonne ────────────────
+
+    public static readonly BindableProperty DropCommandProperty =
+        BindableProperty.Create(nameof(DropCommand), typeof(ICommand), typeof(GameViewModel), null);
+    public ICommand DropCommand
+    {
+        get => (ICommand)GetValue(DropCommandProperty);
+        private set => SetValue(DropCommandProperty, value);
+    }
+
+    // ── Logique ────────────────────────────────────────────────────────────
 
     private readonly GameManager _gameManager = new GameManager();
     private Game? _currentGame;
     private int _tourIndex = 0;
 
-    public ICommand DropCommand { get; }
-
     public GameViewModel()
     {
+        // Même pattern que la console : on s'abonne aux événements du GameManager
+        // et on met à jour la vue via les BindableProperties
+
         DropCommand = new Command<string>(OnDrop);
 
         _gameManager.TurnChanged += (s, e) =>
@@ -189,21 +189,15 @@ public class GameViewModel : BindableObject
             CurrentTurnLabel = e.CurrentPlayer.Name.ToUpper();
         };
 
+        // MoveMade : le GameManager nous donne la row et la column exactes
+        // (identique à ce que fait OnMoveMade dans Program.cs pour afficher la grille)
         _gameManager.MoveMade += (s, e) =>
         {
             string color = e.Player.Color == RPower.Lib.Model.Color.RED ? "#CC0000" : "#DDAA00";
-            SetValue(_cellProperties[e.Row, e.Column], color);
+            SetValue(_cellProperties[5 - e.Row, e.Column], color);
         };
 
-        _gameManager.GameEnded += (s, e) =>
-        {
-            if (!e.IsDraw)
-            {
-                if (e.Winner!.Name == Player1Name) Player1Score++;
-                else Player2Score++;
-            }
-            CurrentTurnLabel = e.IsDraw ? "DRAW!" : $"{e.Winner!.Name} WINS!";
-        };
+
     }
 
     public void InitGame(string p1Name, string p2Name, bool p2IsBot = false)
@@ -216,15 +210,18 @@ public class GameViewModel : BindableObject
         var p1 = new Player(p1Name, RPower.Lib.Model.Color.RED, false);
         var p2 = new Player(p2Name, RPower.Lib.Model.Color.YELLOW, p2IsBot);
         _currentGame = new Game(new Random().Next(1000, 9999), p1, p2);
-        _gameManager.StartGame(_currentGame);
 
-        IsGameStarted = true;
+        // Identique à Program.cs : ResetGrid() puis StartGame()
+        _currentGame.ResetGrid();
+        _gameManager.StartGame(_currentGame);
     }
 
+    // Appelé au clic sur un bouton de colonne — même logique que ChoisirColonne + PlayTurn dans Program.cs
     private void OnDrop(string colStr)
     {
         if (_currentGame == null) return;
         if (!int.TryParse(colStr, out int col)) return;
+        if (_currentGame.Grid.IsColumnFull(col)) return;
 
         try
         {
