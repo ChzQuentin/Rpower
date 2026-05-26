@@ -340,13 +340,13 @@ public class Program : BindableObject
     // Méthode pour déclencher le tour du bot si les conditions sont remplies (partie en cours, pas d'overlay visible, joueur actuel est un bot, etc.)
     private void TriggerBotTurnIfNeeded()
     {
-        if (_currentGame == null || _partieTerminee) return;
+        if (_currentGame == null || _partieTerminee) return; // On vérifie d'abord si la partie est terminée pour éviter que le bot joue après la fin de la partie
         if (IsEventOverlayVisible) return;
         if (_currentPlayer == null || !_currentPlayer.IsBot) return;
         if (_botPlaying) return;
 
         _botPlaying = true;
-        try
+        try //  On utilise un try pour s'assurer que _botPlaying est remis à false même en cas d'exception, pour éviter de bloquer le bot indéfiniment
         {
             int col = _gameMgr.BotManager.ChooseColumn(_currentGame.Grid, _currentPlayer.Color);
 
