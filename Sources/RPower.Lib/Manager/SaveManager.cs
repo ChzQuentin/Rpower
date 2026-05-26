@@ -1,4 +1,5 @@
 using RPower.Lib.Model;
+using RPower.Lib.Persistance;
 
 namespace RPower.Lib.Manager
 {
@@ -14,14 +15,14 @@ namespace RPower.Lib.Manager
     {
         private readonly Dictionary<int, Game> _slots = new Dictionary<int, Game>();
 
-        public void SaveGame(int slot, Game game)
+        public void SaveGame(int id , Game game)
         {
-            _slots[slot] = game;
+            _slots[id] = game;
         }
 
-        public Game? LoadGame(int slot)
+        public Game? LoadGame(int id)
         {
-            _slots.TryGetValue(slot, out Game? game);
+            _slots.TryGetValue(id, out Game? game);
             return game;
         }
 

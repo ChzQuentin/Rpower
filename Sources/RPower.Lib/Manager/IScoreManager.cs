@@ -14,6 +14,6 @@ namespace RPower.Lib.Manager
     public interface IScoreManager
     {
         string GetPlayerRanking(GameHistory[] gameHistory);
-        void AddGameToHistory(GameHistory[] gameHistory, string winner, string loser);
+        void AddGameToHistory( string winner, string loser);
     }
 }
