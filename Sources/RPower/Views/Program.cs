@@ -361,7 +361,6 @@ public class Program : BindableObject
                     }
                 }
             }
-
             ExecutePlay(col);
         }
         finally
