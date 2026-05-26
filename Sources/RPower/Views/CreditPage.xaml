@@ -2,39 +2,35 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RPower.Views.CreditPage"
-             Title="Credit"
-            BackgroundImageSource="homepage.png">
+             Title="Credits"
+             BackgroundImageSource="homepage.png">
 
-    <Grid>
+    <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
 
-        <HorizontalStackLayout HorizontalOptions="End"
-                               VerticalOptions="Start"
-                               Padding="10">
-            <Button Text="SETTINGS"
-                    BackgroundColor="#1A1A1A"
-                    BorderColor="#A9A9A9"
-                    BorderWidth="1"
-                    TextColor="White"
-                    FontSize="16"
-                    WidthRequest="120"
-                    HeightRequest="45"
-                    Clicked="OnExitClicked"/>
-        </HorizontalStackLayout>
+        <Label Text="R-POWER" 
+               FontSize="40" 
+               FontAttributes="Bold"
+               HorizontalOptions="Center" 
+               TextColor="White"/>
 
-        <HorizontalStackLayout HorizontalOptions="End"
-                               VerticalOptions="End"
-                               Padding="10">
-            <Button Text="EXIT"
-                    BackgroundColor="#1A1A1A"
-                    BorderColor="#A9A9A9"
-                    BorderWidth="1"
-                    TextColor="White"
-                    FontSize="16"
-                    WidthRequest="120"
-                    HeightRequest="45"
-                    Clicked="OnExitClicked"/>
-        </HorizontalStackLayout>
+        <Label Text="The Game of Survival" 
+               FontSize="20" 
+               HorizontalOptions="Center" 
+               TextColor="LightGray"/>
 
-    </Grid>
+        <BoxView HeightRequest="2" Color="Gray" HorizontalOptions="Fill" />
 
+        <Label Text="Developed by:" 
+               FontSize="18" 
+               FontAttributes="Italic"
+               HorizontalOptions="Center" 
+               TextColor="White"/>
+
+        <VerticalStackLayout Spacing="10" Margin="0,10,0,0">
+            <Label Text="Quentin - Core Logic &amp; Management" HorizontalOptions="Center" TextColor="White"/>
+            <Label Text="Rayane - Models &amp; Game Events" HorizontalOptions="Center" TextColor="White"/>
+            <Label Text="Axel - Architecture &amp; CI/CD" HorizontalOptions="Center" TextColor="White"/>
+        </VerticalStackLayout>
+
+    </VerticalStackLayout>
 </ContentPage>

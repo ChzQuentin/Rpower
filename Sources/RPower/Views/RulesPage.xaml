@@ -28,15 +28,17 @@
                                 Padding="20">
 
             <Label Text="DEATH RULES"
-                    TextColor="White"
-                    FontSize="32"
-                    FontAttributes="Bold"
-                    HorizontalOptions="Center"/>
+                   TextColor="White"
+                   FontFamily="Mosart"
+                   FontSize="36"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
 
             <Label Text="Read the rules or you die"
-                    TextColor="#A9A9A9"
-                    FontSize="14"
-                    HorizontalOptions="Center"/>
+                   TextColor="#A9A9A9"
+                   FontFamily="Mosart"
+                   FontSize="18"
+                   HorizontalOptions="Center"/>
 
             <Border BackgroundColor="#1A1A1A"
                     Stroke="#A9A9A9"
@@ -47,17 +49,19 @@
                 </Border.StrokeShape>
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Grid.Column="0"
-                            Text="1. General Rules"
-                            TextColor="White"
-                            FontSize="16"
-                            FontAttributes="Bold"
-                            VerticalOptions="Center"/>
+                           Text="1. General Rules"
+                           TextColor="White"
+                           FontFamily="Mosart"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center"/>
                     <Label Grid.Column="1"
-                            x:Name="Arrow1"
-                            Text="▶"
-                            TextColor="#A9A9A9"
-                            FontSize="16"
-                            VerticalOptions="Center">
+                           x:Name="Arrow1"
+                           Text="▶"
+                           TextColor="#A9A9A9"
+                           FontFamily="Mosart"
+                           FontSize="20"
+                           VerticalOptions="Center">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnRule1Tapped"/>
                         </Label.GestureRecognizers>
@@ -112,17 +116,19 @@
                 </Border.StrokeShape>
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Grid.Column="0"
-                            Text="2. Random Events"
-                            TextColor="White"
-                            FontSize="16"
-                            FontAttributes="Bold"
-                            VerticalOptions="Center"/>
+                           Text="2. Random Events"
+                           TextColor="White"
+                           FontFamily="Mosart"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center"/>
                     <Label Grid.Column="1"
-                            x:Name="Arrow2"
-                            Text="▶"
-                            TextColor="#A9A9A9"
-                            FontSize="16"
-                            VerticalOptions="Center">
+                           x:Name="Arrow2"
+                           Text="▶"
+                           TextColor="#A9A9A9"
+                           FontFamily="Mosart"
+                           FontSize="20"
+                           VerticalOptions="Center">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnRule2Tapped"/>
                         </Label.GestureRecognizers>
@@ -153,17 +159,19 @@
                 </Border.StrokeShape>
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Grid.Column="0"
-                            Text="3. Token &amp; Event Rules"
-                            TextColor="White"
-                            FontSize="16"
-                            FontAttributes="Bold"
-                            VerticalOptions="Center"/>
+                           Text="3. Token &amp; Event Rules"
+                           TextColor="White"
+                            FontFamily="Mosart"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center"/>
                     <Label Grid.Column="1"
-                            x:Name="Arrow3"
-                            Text="▶"
-                            TextColor="#A9A9A9"
-                            FontSize="16"
-                            VerticalOptions="Center">
+                           x:Name="Arrow3"
+                           Text="▶"
+                           TextColor="#A9A9A9"
+                            FontFamily="Mosart"
+                           FontSize="20"
+                           VerticalOptions="Center">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnRule3Tapped"/>
                         </Label.GestureRecognizers>
@@ -194,17 +202,19 @@
                 </Border.StrokeShape>
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Grid.Column="0"
-                            Text="4. End of Game"
-                            TextColor="White"
-                            FontSize="16"
-                            FontAttributes="Bold"
-                            VerticalOptions="Center"/>
+                           Text="4. End of Game"
+                           TextColor="White"
+                            FontFamily="Mosart"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           VerticalOptions="Center"/>
                     <Label Grid.Column="1"
-                            x:Name="Arrow4"
-                            Text="▶"
-                            TextColor="#A9A9A9"
-                            FontSize="16"
-                            VerticalOptions="Center">
+                           x:Name="Arrow4"
+                           Text="▶"
+                           TextColor="#A9A9A9"
+                            FontFamily="Mosart"
+                           FontSize="20"
+                           VerticalOptions="Center">
                         <Label.GestureRecognizers>
                             <TapGestureRecognizer Tapped="OnRule4Tapped"/>
                         </Label.GestureRecognizers>
@@ -236,7 +246,8 @@
                     BorderColor="#A9A9A9"
                     BorderWidth="1"
                     TextColor="White"
-                    FontSize="16"
+                    FontFamily="Mosart"
+                    FontSize="20"
                     WidthRequest="120"
                     HeightRequest="45"
                     Clicked="OnExitClicked"/>

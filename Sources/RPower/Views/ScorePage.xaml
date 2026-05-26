@@ -10,7 +10,43 @@
           Padding="20,16"
           RowSpacing="12">
 
-        <Border Grid.Column="0"
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto">
+
+            <Border Grid.Column="0"
+                    BackgroundColor="#1A1A1A"
+                    Stroke="#A9A9A9"
+                    StrokeThickness="1"
+                    Padding="12,6"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="4"/>
+                </Border.StrokeShape>
+                <Label Text="THE KILLERS"
+                       FontFamily="Mosart"
+                       TextColor="White"
+                       FontSize="24"
+                       FontAttributes="Bold"/>
+            </Border>
+
+            <Border Grid.Column="1"
+                    BackgroundColor="#1A1A1A"
+                    Stroke="#A9A9A9"
+                    StrokeThickness="1"
+                    Padding="10,6"
+                    VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="4"/>
+                </Border.StrokeShape>
+                <Label Text="Settings"
+                       FontFamily="Mosart"
+                       TextColor="#A9A9A9"
+                       FontSize="18"/>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="1"
                 BackgroundColor="#1A1A1A"
                 Stroke="#A9A9A9"
                 StrokeThickness="1"
@@ -20,10 +56,18 @@
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="4"/>
             </Border.StrokeShape>
-            <Label Text="THE KILLERS"
-                    TextColor="White"
-                    FontSize="20"
-                    FontAttributes="Bold"/>
+            <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                <Label Text="MUSIC"
+                       FontFamily="Mosart"
+                       TextColor="White"
+                       FontSize="16"
+                       HorizontalOptions="Center"/>
+                <Label Text="THEME"
+                       FontFamily="Mosart"
+                       TextColor="White"
+                       FontSize="16"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
         </Border>
 
         <HorizontalStackLayout HorizontalOptions="End">
@@ -50,16 +94,19 @@
                     </Border.StrokeShape>
                     <Grid ColumnDefinitions="40,*,Auto">
                         <Label Grid.Column="0" Text="#1"
+                               FontFamily="Mosart"
                                TextColor="#FFD700"
-                               FontSize="16" FontAttributes="Bold"
+                               FontSize="20" FontAttributes="Bold"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="1" Text="UserName"
+                               FontFamily="Mosart"
                                TextColor="White"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="2" Text="100 pts"
+                               FontFamily="Mosart"
                                TextColor="#A9A9A9"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                     </Grid>
                 </Border>
@@ -73,16 +120,19 @@
                     </Border.StrokeShape>
                     <Grid ColumnDefinitions="40,*,Auto">
                         <Label Grid.Column="0" Text="#2"
+                               FontFamily="Mosart"
                                TextColor="White"
-                               FontSize="16" FontAttributes="Bold"
+                               FontSize="20" FontAttributes="Bold"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="1" Text="UserName"
+                               FontFamily="Mosart"
                                TextColor="White"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="2" Text="92 pts"
+                               FontFamily="Mosart"
                                TextColor="#A9A9A9"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                     </Grid>
                 </Border>
@@ -96,16 +146,19 @@
                     </Border.StrokeShape>
                     <Grid ColumnDefinitions="40,*,Auto">
                         <Label Grid.Column="0" Text="#3"
+                               FontFamily="Mosart"
                                TextColor="White"
-                               FontSize="16" FontAttributes="Bold"
+                               FontSize="20" FontAttributes="Bold"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="1" Text="UserName"
+                               FontFamily="Mosart"
                                TextColor="White"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="2" Text="88 pts"
+                               FontFamily="Mosart"
                                TextColor="#A9A9A9"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                     </Grid>
                 </Border>
@@ -119,16 +172,19 @@
                     </Border.StrokeShape>
                     <Grid ColumnDefinitions="40,*,Auto">
                         <Label Grid.Column="0" Text="#4"
+                               FontFamily="Mosart"
                                TextColor="White"
-                               FontSize="16" FontAttributes="Bold"
+                               FontSize="20" FontAttributes="Bold"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="1" Text="UserName"
+                               FontFamily="Mosart"
                                TextColor="White"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="2" Text="73 pts"
+                               FontFamily="Mosart"
                                TextColor="#A9A9A9"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                     </Grid>
                 </Border>
@@ -142,16 +198,19 @@
                     </Border.StrokeShape>
                     <Grid ColumnDefinitions="40,*,Auto">
                         <Label Grid.Column="0" Text="#5"
+                               FontFamily="Mosart"
                                TextColor="White"
-                               FontSize="16" FontAttributes="Bold"
+                               FontSize="20" FontAttributes="Bold"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="1" Text="UserName"
+                               FontFamily="Mosart"
                                TextColor="White"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="2" Text="67 pts"
+                               FontFamily="Mosart"
                                TextColor="#A9A9A9"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                     </Grid>
                 </Border>
@@ -165,16 +224,19 @@
                     </Border.StrokeShape>
                     <Grid ColumnDefinitions="40,*,Auto">
                         <Label Grid.Column="0" Text="#6"
+                               FontFamily="Mosart"
                                TextColor="White"
-                               FontSize="16" FontAttributes="Bold"
+                               FontSize="20" FontAttributes="Bold"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="1" Text="UserName"
+                               FontFamily="Mosart"
                                TextColor="White"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="2" Text="60 pts"
+                               FontFamily="Mosart"
                                TextColor="#A9A9A9"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                     </Grid>
                 </Border>
@@ -188,16 +250,19 @@
                     </Border.StrokeShape>
                     <Grid ColumnDefinitions="40,*,Auto">
                         <Label Grid.Column="0" Text="#7"
+                               FontFamily="Mosart"
                                TextColor="White"
-                               FontSize="16" FontAttributes="Bold"
+                               FontSize="20" FontAttributes="Bold"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="1" Text="UserName"
+                               FontFamily="Mosart"
                                TextColor="White"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="2" Text="54 pts"
+                               FontFamily="Mosart"
                                TextColor="#A9A9A9"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                     </Grid>
                 </Border>
@@ -211,16 +276,19 @@
                     </Border.StrokeShape>
                     <Grid ColumnDefinitions="40,*,Auto">
                         <Label Grid.Column="0" Text="#8"
+                               FontFamily="Mosart"
                                TextColor="White"
-                               FontSize="16" FontAttributes="Bold"
+                               FontSize="20" FontAttributes="Bold"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="1" Text="UserName"
+                               FontFamily="Mosart"
                                TextColor="White"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                         <Label Grid.Column="2" Text="47 pts"
+                               FontFamily="Mosart"
                                TextColor="#A9A9A9"
-                               FontSize="16"
+                               FontSize="20"
                                VerticalOptions="Center"/>
                     </Grid>
                 </Border>
@@ -228,20 +296,18 @@
             </VerticalStackLayout>
         </ScrollView>
 
-        <HorizontalStackLayout HorizontalOptions="End"
-                               VerticalOptions="End"
-                               Padding="10"
-                               Grid.Row="3">
-            <Button Text="EXIT"
-                    BackgroundColor="#1A1A1A"
-                    BorderColor="#A9A9A9"
-                    BorderWidth="1"
-                    TextColor="White"
-                    FontSize="16"
-                    WidthRequest="120"
-                    HeightRequest="45"
-                    Clicked="OnExitClicked"/>
-        </HorizontalStackLayout>
+        <Button Grid.Row="3"
+                Text="EXIT"
+                FontFamily="Mosart"
+                BackgroundColor="#1A1A1A"
+                BorderColor="#A9A9A9"
+                BorderWidth="1"
+                TextColor="White"
+                FontSize="20"
+                HorizontalOptions="End"
+                WidthRequest="100"
+                HeightRequest="45"
+                Command="{Binding ExitCommand}"/>
 
     </Grid>
 

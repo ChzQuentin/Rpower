@@ -1,19 +1,28 @@
+using RPower.Lib.Manager;
+
 namespace RPower.Lib.Model
 {
     /// <summary>
-    /// Modelise un événement de fatigue dans le jeu, qui se produit lorsque les joueurs n'ont plus de mouvements possibles (par exemple, lorsque la grille est pleine).
+    /// Événement Fatigue : retire le pion que le joueur vient de poser,
+    /// comme s'il avait raté son tour.
     /// </summary>
     public class FatigueEvent : GameEvent
     {
+        private static readonly GridManager _gridManager = new GridManager();
 
-
-        public FatigueEvent() : base(14) { }
+        public FatigueEvent() : base(10) { }
 
         public override void Execute(Game game)
         {
-            
-            game.LastMoveColumn = -1; // on dis just qu'il a choisi
-                                      // une colonne qui n'éxiste pas donc comme si il avait pas joué 
+            int col = game.LastMoveColumn;
+            if (col < 0 || col >= Grid.COLS) return;
+
+            // Retire le pion posé ce tour (dernière ligne occupée = FindFirstEmptyRow - 1)
+            int row = _gridManager.FindFirstEmptyRow(game.Grid, col) - 1;
+            if (row < 0) return;
+
+            game.Grid.Set(col, row, null);
+            game.LastMoveColumn = -1;
         }
     }
 }
