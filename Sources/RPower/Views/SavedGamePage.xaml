@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RPower.Views.SavedGamePage"
+             Title="Saved Games"
+             BackgroundImageSource="homepage.png">
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          Padding="30,20"
+          RowSpacing="16">
+
+        <Label Grid.Row="0"
+               Text="SAVED GAMES"
+               FontFamily="Mosart"
+               FontSize="36"
+               FontAttributes="Bold"
+               TextColor="White"
+               HorizontalOptions="Center"/>
+
+        <VerticalStackLayout Grid.Row="1"
+                             Spacing="12"
+                             VerticalOptions="Center">
+
+            <Border BackgroundColor="#1A1A1A" Stroke="#A9A9A9" StrokeThickness="1" Padding="20,14">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="Slot 1 : Empty" FontFamily="Mosart" FontSize="20" TextColor="#A9A9A9" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="LOAD" FontFamily="Mosart" FontSize="16" BackgroundColor="#1E5FCC" TextColor="White" CornerRadius="6" WidthRequest="90" IsEnabled="False"/>
+                </Grid>
+            </Border>
+
+            <Border BackgroundColor="#1A1A1A" Stroke="#A9A9A9" StrokeThickness="1" Padding="20,14">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="Slot 2 : Empty" FontFamily="Mosart" FontSize="20" TextColor="#A9A9A9" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="LOAD" FontFamily="Mosart" FontSize="16" BackgroundColor="#1E5FCC" TextColor="White" CornerRadius="6" WidthRequest="90" IsEnabled="False"/>
+                </Grid>
+            </Border>
+
+            <Border BackgroundColor="#1A1A1A" Stroke="#A9A9A9" StrokeThickness="1" Padding="20,14">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="Slot 3 : Empty" FontFamily="Mosart" FontSize="20" TextColor="#A9A9A9" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="LOAD" FontFamily="Mosart" FontSize="16" BackgroundColor="#1E5FCC" TextColor="White" CornerRadius="6" WidthRequest="90" IsEnabled="False"/>
+                </Grid>
+            </Border>
+
+            <Border BackgroundColor="#1A1A1A" Stroke="#A9A9A9" StrokeThickness="1" Padding="20,14">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="Slot 4 : Empty" FontFamily="Mosart" FontSize="20" TextColor="#A9A9A9" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="LOAD" FontFamily="Mosart" FontSize="16" BackgroundColor="#1E5FCC" TextColor="White" CornerRadius="6" WidthRequest="90" IsEnabled="False"/>
+                </Grid>
+            </Border>
+
+            <Border BackgroundColor="#1A1A1A" Stroke="#A9A9A9" StrokeThickness="1" Padding="20,14">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="Slot 5 : Empty" FontFamily="Mosart" FontSize="20" TextColor="#A9A9A9" VerticalOptions="Center"/>
+                    <Button Grid.Column="1" Text="LOAD" FontFamily="Mosart" FontSize="16" BackgroundColor="#1E5FCC" TextColor="White" CornerRadius="6" WidthRequest="90" IsEnabled="False"/>
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+
+        <Button Grid.Row="2"
+                Text="BACK"
+                FontFamily="Mosart"
+                FontSize="18"
+                BackgroundColor="Transparent"
+                BorderColor="#A9A9A9"
+                BorderWidth="1"
+                TextColor="#A9A9A9"
+                WidthRequest="120"
+                HeightRequest="45"
+                HorizontalOptions="Center"
+                Clicked="OnBackClicked"/>
+
+    </Grid>
+</ContentPage>
