@@ -6,8 +6,10 @@
              BackgroundImageSource="homepage.png">
 
     <VerticalStackLayout>
-        <Grid HorizontalOptions="Fill" VerticalOptions="Fill">
-            <AbsoluteLayout HorizontalOptions="Fill" VerticalOptions="Fill">
+        <Grid HorizontalOptions="Fill"
+              VerticalOptions="Fill">
+            <AbsoluteLayout HorizontalOptions="Fill"
+                            VerticalOptions="Fill">
 
                 <Button Text="PLAY"
                 TextColor="White"

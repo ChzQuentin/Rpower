@@ -50,8 +50,9 @@
                 BackgroundColor="#1A1A1A"
                 Stroke="#A9A9A9"
                 StrokeThickness="1"
-                Padding="10,6"
-                HorizontalOptions="Center">
+                Padding="12,6"
+                HorizontalOptions="Start"
+                VerticalOptions="Center">
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="4"/>
             </Border.StrokeShape>
@@ -68,6 +69,18 @@
                        HorizontalOptions="Center"/>
             </VerticalStackLayout>
         </Border>
+
+        <HorizontalStackLayout HorizontalOptions="End">
+            <Button Text="SETTINGS"
+                    BackgroundColor="#1A1A1A"
+                    BorderColor="#A9A9A9"
+                    BorderWidth="1"
+                    TextColor="White"
+                    FontSize="16"
+                    WidthRequest="120"
+                    HeightRequest="45"
+                    Clicked="OnExitClicked"/>
+        </HorizontalStackLayout>
 
         <ScrollView Grid.Row="2">
             <VerticalStackLayout Spacing="10" Padding="0,4">

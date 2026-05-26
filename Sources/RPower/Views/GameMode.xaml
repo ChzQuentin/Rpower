@@ -5,8 +5,11 @@
              Title="RPower"
              BackgroundImageSource="homepage.png">
 
-    <Grid HorizontalOptions="Center" VerticalOptions="Center">
-        <VerticalStackLayout Spacing="16" HorizontalOptions="Center" VerticalOptions="Center">
+    <Grid HorizontalOptions="Center"
+          VerticalOptions="Center">
+        <VerticalStackLayout Spacing="16"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center">
 
             <Label Text="SELECT MODE"
                    TextColor="White"
@@ -39,7 +42,7 @@
                     CornerRadius="8"
                     Clicked="OnBotVsHumanClicked"/>
 
-            <Button Text="SAVED GAME"
+            <Button Text="LOAD GAME"
                     BackgroundColor="#1A1A1A"
                     BorderColor="#A9A9A9"
                     BorderWidth="1"
