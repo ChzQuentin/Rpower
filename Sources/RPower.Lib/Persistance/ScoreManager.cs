@@ -1,6 +1,7 @@
+using RPower.Lib.Manager;
 using RPower.Lib.Model;
 
-namespace RPower.Lib.Manager
+namespace RPower.Lib.Persistance
 {
     /// <summary>
     /// Manager pour gérer la logique de gestion des scores et du classement des joueurs,
@@ -9,6 +10,8 @@ namespace RPower.Lib.Manager
     /// de calculer le classement actuel des joueurs en fonction de cet historique, et de fournir une représentation du classement qui peut être affichée aux joueurs.
     /// Il peut également inclure des fonctionnalités pour réinitialiser l'historique des jeux ou pour gérer plusieurs classements (par exemple, un classement global et un classement local).
     /// </summary>
+    
+    
     public class ScoreManager : IScoreManager
     {
         public string GetPlayerRanking(GameHistory[] gameHistory)

@@ -5,19 +5,21 @@
     /// </summary>
     public class Game
     {
-        public readonly int Id;
+        public int tour { get; set; }
+        public  int Slot { get; set;}
         public string CurrentPlayerName { get; set; }
         public Grid Grid { get; private set; }
+        public string WinnerName { get; set; }
         public Player[] Players { get; private set; }
         public Move LastMove { get; set; } = new Move(string.Empty, -1);
         public List<GameEvent>? GameEvents { get; }
         public int LastMoveColumn { get; set; }
         public Dictionary<int, int> BlockedColumns { get; private set; } = new Dictionary<int, int>();
-        public int WinningCondition { get; set; } = 4;
+        public readonly int WinningCondition  = 4;
 
-        public Game(int gameId, string player1Name, string player2Name, string player1Color, string player2Color, bool p1IsBot = false, bool p2IsBot = false)
+        public Game( string player1Name, string player2Name, string player1Color, string player2Color, bool p1IsBot = false, bool p2IsBot = false)
         {
-            Id = gameId;
+
             Grid = new Grid();
             Players = new Player[2];
             Players[0] = new Player(player1Name, Enum.Parse<Color>(player1Color, true), p1IsBot);
@@ -27,7 +29,7 @@
 
         public Game(int gameId, Player p1, Player p2)
         {
-            Id = gameId;
+            Slot = gameId;
             Grid = new Grid();
             Players = new Player[2] { p1, p2 };
             CurrentPlayerName = p1.Name;

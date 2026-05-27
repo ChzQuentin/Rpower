@@ -28,9 +28,7 @@ namespace RPower.Lib.Manager
         public event EventHandler<MoveMadeEventArgs>? MoveMade;
         public event EventHandler<GameEndedEventArgs>? GameEnded;
         public event EventHandler<GameSaveRequestedEventArgs>? GameSaveRequested;
-        public event EventHandler<SuddenDeathStartedEventArgs>? SuddenDeathStarted;
-        public event EventHandler<ShipJudgmentExecutedEventArgs>? ShipJudgmentExecuted;
-        public event EventHandler<PartialResetEventArgs>? PartialResetExecuted;
+     
 
         public Game? CurrentGame { get; private set; }
 
@@ -42,12 +40,18 @@ namespace RPower.Lib.Manager
             TurnChanged?.Invoke(this, new TurnChangedEventArgs(game.Players[0]));
         }
 
-        public void PlayTurn(Game game, int playerChoiceColumn, int t)
+
+        public void StartGame(string [] PlayerNames)
+        {
+
+        } 
+
+        public void PlayTurn(Game game, int playerChoiceColumn)
         {
             if (CurrentGame == null)
                 throw new InvalidOperationException("No game in progress.");
 
-            Player currentPlayer = game.Players[t % 2];
+            Player currentPlayer = game.Players[tour % 2];
             game.LastMoveColumn = playerChoiceColumn;
 
             int column = game.LastMoveColumn;
@@ -55,7 +59,7 @@ namespace RPower.Lib.Manager
             if (column < 0 || column >= Grid.COLS)
             {
                 game.DecrementBlockedColumns();
-                Player nextPlayer = game.Players[(t + 1) % 2];
+                Player nextPlayer = game.Players[(tour + 1) % 2];
                 game.CurrentPlayerName = nextPlayer.Name;
                 TurnChanged?.Invoke(this, new TurnChangedEventArgs(nextPlayer));
                 return;
@@ -64,7 +68,7 @@ namespace RPower.Lib.Manager
             if (game.IsColumnBlocked(column))
             {
                 game.DecrementBlockedColumns();
-                Player nextPlayer = game.Players[(t + 1) % 2];
+                Player nextPlayer = game.Players[(tour + 1) % 2];
                 game.CurrentPlayerName = nextPlayer.Name;
                 TurnChanged?.Invoke(this, new TurnChangedEventArgs(nextPlayer));
                 return;
@@ -74,13 +78,13 @@ namespace RPower.Lib.Manager
             Pawn pawn = new Pawn(currentPlayer.Color);
             game.Grid.Set(column, row, pawn);
 
-            Move move = new Move(currentPlayer.Name, column, t);
+            Move move = new Move(currentPlayer.Name, column, tour);
             game.LastMove = move;
             _replayManager.RecordMove(move);
             MoveMade?.Invoke(this, new MoveMadeEventArgs(currentPlayer, column, row));
 
             if (random.NextDouble() < EVENT_PROBABILITY)
-                _eventManager.TryEvent(game, playerChoiceColumn, t);
+                _eventManager.TryEvent(game, playerChoiceColumn, tour);
 
             Player? winner = _winManager.GetWinner(game);
             if (winner != null)

@@ -11,11 +11,10 @@ namespace RPower.Lib.Manager
     /// </summary>
     public interface IGridManager
     {
-        bool AddPawn(Grid grid, int yAxis, bool isBot);
-        bool DropPawn(Grid grid, int xAxis, int yAxis, int yAxis2);
+        bool AddPawn(Grid grid, int yAxis);
+        bool DropPawn(Grid grid, int xAxis, int yAxis);
         bool IsGridFull(Grid grid);
-        bool IsColumnFull(Grid grid, int yAxis, int xAxis);
-        int FindFirstEmptyRow(Grid grid, int column);
-        void CompactColumn(Grid grid, int col);
+        bool IsColumnFull(Grid grid, int yAxis);
+      
     }
 }

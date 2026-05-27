@@ -56,16 +56,13 @@ namespace RPower.Lib.Manager
 
         public Player? GetWinner(Game game)
         {
-            return GetWinnerWithCondition(game, game.WinningCondition);
-        }
-
-        public Player? GetWinnerWithCondition(Game game, int condition)
-        {
             Grid grid = game.Grid;
-            return game.Players.FirstOrDefault(p => PlayerHasWon(grid, p, condition));
+            return game.Players.FirstOrDefault(p => PlayerHasWon(grid, p)) ;
         }
 
-        private static bool PlayerHasWon(Grid grid, Player player, int condition)
+        
+
+        private static bool PlayerHasWon(Grid grid, Player player )
         {
             for (int x = 0; x < Grid.COLS; x++)
             {
@@ -73,7 +70,7 @@ namespace RPower.Lib.Manager
                 {
                     Pawn? pawn = grid.Get(x, y);
                     if (pawn == null || pawn.Color != player.Color) continue;
-                    if (HasAlignmentAt(grid, x, y, condition, pawn.Color)) return true;
+                    if (HasAlignmentAt(grid, x, y, 4, pawn.Color)) return true;
                 }
             }
             return false;

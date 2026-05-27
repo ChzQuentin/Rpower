@@ -7,7 +7,7 @@
     {
         public const int HISTORY_SIZE = 50;
 
-        public string? Winner { get; set; }
-        public string? Loser { get; set; }
+        public required string? [] Winner { get; set; }
+        public required string?  [] Loser { get; set; }
     }
 }

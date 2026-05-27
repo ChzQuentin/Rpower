@@ -33,7 +33,7 @@ namespace RPower.Lib.Manager
 
         public event EventHandler<GameEventTriggeredEventArgs>? GameEventTriggered;
 
-        public void TryEvent(Game game, int playerChoiceColumn, int t)
+        public void TryEvent(Game game, int playerChoiceColumn, int tour)
         {
             game.LastMoveColumn = playerChoiceColumn;
 
@@ -49,7 +49,7 @@ namespace RPower.Lib.Manager
             {
                 int idx = random.Next(0, _playerEvents.Count);
                 GameEvent ev = _playerEvents[idx];
-                Player currentPlayer = game.Players[t % 2];
+                Player currentPlayer = game.Players[tour % 2];
                 ApplyPlayerEvent(ev, game);
                 GameEventTriggered?.Invoke(this, new GameEventTriggeredEventArgs(ev.GetType().Name, currentPlayer));
             }
