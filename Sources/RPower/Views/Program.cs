@@ -5,6 +5,18 @@ using RPower.Lib.Manager;
 using RPower.Lib.Model;
 using Microsoft.Maui.Controls;
 
+
+
+
+// J'ai coder le data biding dans ce  fichier pour éviter de devoir faire du code-behind dans la page XAML
+// et pour centraliser toute la logique de synchronisation entre le modèle de jeu et la vue dans un seul endroit
+// Ici le data binding sert a synchroniser l'état de la partie (grille, colonnes bloquées, tour actuel, événements déclenchés, etc.)
+// avec les éléments visuels de la page de jeu, en utilisant des propriétés bindables et des commandes pour réagir aux interactions de l'utilisateur
+// Il fonctionne en écoutant les événements du GameManager
+// pour mettre à jour les propriétés bindables en conséquence
+// ce qui déclenche automatiquement la mise à jour de la vue grâce au data binding
+
+
 namespace RPower.ViewModels;
 
 /// <summary>
