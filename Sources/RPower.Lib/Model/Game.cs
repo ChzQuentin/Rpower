@@ -11,7 +11,7 @@
         public string WinnerName { get; set; }
         public Grid Grid { get; private set; }
         public Player[] Players { get; private set; }
-        public Dictionary<int , Move> Move {  get; private set; }
+        public Dictionary<int , Move> LastMoveColumn {  get; private set; }
        // public Move LastMove { get; set; } = new Move(string.Empty, -1);
         //public List<GameEvent>? GameEvents { get; }
         //public int LastMoveColumn { get; set; }

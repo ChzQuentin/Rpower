@@ -5,7 +5,7 @@ namespace RPower.Lib.Model
     /// </summary>
     public class StormEvent : GameEvent
     {
-        public StormEvent() : base(12) { }
+        public StormEvent() : base(12,4) { }
         private static readonly Random Random = new Random();
         public override void Execute(Game game)
         {

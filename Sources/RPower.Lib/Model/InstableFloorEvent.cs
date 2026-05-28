@@ -7,7 +7,7 @@ namespace RPower.Lib.Model
     {
         private static readonly Random random = new Random();
 
-        public InstableFloorEvent() : base(14) { }
+        public InstableFloorEvent() : base(14,6) { }
 
         public override void Execute(Game game)
         {

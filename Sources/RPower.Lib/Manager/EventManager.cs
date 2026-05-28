@@ -55,26 +55,26 @@ namespace RPower.Lib.Manager
             }
         }
 
-        private static void ApplyEnvironmentalEvent(GameEvent ev, Game game)
-        {
-            ev.Execute(game);
-        }
+    //    private static void ApplyEnvironmentalEvent(GameEvent ev, Game game)
+    //    {
+    //        ev.Execute(game);
+    //    }
 
-        private static void ApplyPlayerEvent(GameEvent ev, Game game)
-        {
-            ev.Execute(game);
-        }
-    }
+    //    private static void ApplyPlayerEvent(GameEvent ev, Game game)
+    //    {
+    //        ev.Execute(game);
+    //    }
+    //}
 
-    public class GameEventTriggeredEventArgs : EventArgs
-    {
-        public string EventName { get; }
-        public Player? Player { get; }
+    //public class GameEventTriggeredEventArgs : EventArgs
+    //{
+    //    public string EventName { get; }
+    //    public Player? Player { get; }
 
-        public GameEventTriggeredEventArgs(string eventName, Player? player)
-        {
-            EventName = eventName;
-            Player = player;
-        }
+    //    public GameEventTriggeredEventArgs(string eventName, Player? player)
+    //    {
+    //        EventName = eventName;
+    //        Player = player;
+    //    }
     }
 }

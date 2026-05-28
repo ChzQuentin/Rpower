@@ -13,8 +13,8 @@ namespace RPower.Lib.Manager
     public interface IWinManager
     {
         bool IsWinner(Grid grid);
-        bool IsWinnerWithCondition(Grid grid, int condition);
+     
         Player? GetWinner(Game game);
-        Player? GetWinnerWithCondition(Game game, int condition);
+     
     }
 }

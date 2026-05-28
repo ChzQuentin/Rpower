@@ -13,7 +13,7 @@ namespace RPower.Lib.Model
     {
 
 
-        public AdrenalineEvent() : base(10) { }
+        public AdrenalineEvent() : base(10,2) { }
 
         public override void Execute(Game game)
         {

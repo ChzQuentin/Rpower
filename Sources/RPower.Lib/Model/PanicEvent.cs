@@ -10,7 +10,7 @@ namespace RPower.Lib.Model
     {
         private static readonly GridManager _gridManager = new GridManager();
 
-        public PanicEvent() : base(10) { }
+        public PanicEvent() : base(10,1) { }
 
         public override void Execute(Game game)
         {

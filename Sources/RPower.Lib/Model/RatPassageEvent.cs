@@ -7,7 +7,7 @@ namespace RPower.Lib.Model
     {
         private static readonly Random random = new Random();
 
-        public RatPassageEvent() : base(14) { }
+        public RatPassageEvent() : base(14,7) { }
 
         public override void Execute(Game game)
         {

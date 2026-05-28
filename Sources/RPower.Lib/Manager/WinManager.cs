@@ -14,11 +14,7 @@ namespace RPower.Lib.Manager
     {
         public bool IsWinner(Grid grid)
         {
-            return IsWinnerWithCondition(grid, 4);
-        }
-
-        public bool IsWinnerWithCondition(Grid grid, int condition)
-        {
+            int condition = 4;
             for (int x = 0; x < Grid.COLS; x++)
             {
                 for (int y = 0; y < Grid.ROWS; y++)
@@ -28,52 +24,53 @@ namespace RPower.Lib.Manager
                     if (HasAlignmentAt(grid, x, y, condition, pawn.Color)) return true;
                 }
             }
-            return false;
+            return false; ;
         }
 
-        private static bool HasAlignmentAt(Grid grid, int x, int y, int condition, Color color)
-        {
-            return CheckDirection(grid, x, y, 1, 0, condition, color)
-                || CheckDirection(grid, x, y, 0, 1, condition, color)
-                || CheckDirection(grid, x, y, 1, 1, condition, color)
-                || CheckDirection(grid, x, y, -1, 1, condition, color);
-        }
+        //private static bool HasAlignmentAt(Grid grid, int x, int y, int condition, Color color)
+        //{
+        //    return CheckDirection(grid, x, y, 1, 0, condition, color)
+        //        || CheckDirection(grid, x, y, 0, 1, condition, color)
+        //        || CheckDirection(grid, x, y, 1, 1, condition, color)
+        //        || CheckDirection(grid, x, y, -1, 1, condition, color);
+        //}
 
-        private static bool CheckDirection(Grid grid, int x, int y, int dx, int dy, int required, Color color)
-        {
-            int count = 0;
-            int cx = x, cy = y;
-            while (cx >= 0 && cx < Grid.COLS && cy >= 0 && cy < Grid.ROWS)
-            {
-                Pawn? p = grid.Get(cx, cy);
-                if (p != null && p.Color == color) count++;
-                else break;
-                cx += dx;
-                cy += dy;
-            }
-            return count >= required;
-        }
+        //private static bool CheckDirection(Grid grid, int x, int y, int dx, int dy, int required, Color color)
+        //{
+        //    int count = 0;
+        //    int cx = x, cy = y;
+        //    while (cx >= 0 && cx < Grid.COLS && cy >= 0 && cy < Grid.ROWS)
+        //    {
+        //        Pawn? p = grid.Get(cx, cy);
+        //        if (p != null && p.Color == color) count++;
+        //        else break;
+        //        cx += dx;
+        //        cy += dy;
+        //    }
+        //    return count >= required;
+        //}
 
         public Player? GetWinner(Game game)
         {
             Grid grid = game.Grid;
             return game.Players.FirstOrDefault(p => PlayerHasWon(grid, p)) ;
+        /// code a revoir 
         }
 
         
 
-        private static bool PlayerHasWon(Grid grid, Player player )
-        {
-            for (int x = 0; x < Grid.COLS; x++)
-            {
-                for (int y = 0; y < Grid.ROWS; y++)
-                {
-                    Pawn? pawn = grid.Get(x, y);
-                    if (pawn == null || pawn.Color != player.Color) continue;
-                    if (HasAlignmentAt(grid, x, y, 4, pawn.Color)) return true;
-                }
-            }
-            return false;
-        }
+        //private static bool PlayerHasWon(Grid grid, Player player )
+        //{
+        //    for (int x = 0; x < Grid.COLS; x++)
+        //    {
+        //        for (int y = 0; y < Grid.ROWS; y++)
+        //        {
+        //            Pawn? pawn = grid.Get(x, y);
+        //            if (pawn == null || pawn.Color != player.Color) continue;
+        //            if (HasAlignmentAt(grid, x, y, 4, pawn.Color)) return true;
+        //        }
+        //    }
+        //    return false;
+        //}
     }
 }

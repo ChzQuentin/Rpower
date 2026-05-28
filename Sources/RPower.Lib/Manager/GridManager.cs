@@ -1,4 +1,5 @@
 using RPower.Lib.Model;
+using System.Data.Common;
 
 namespace RPower.Lib.Manager
 {
@@ -13,27 +14,42 @@ namespace RPower.Lib.Manager
         public bool AddPawn(Grid grid, int yAxis)
         {
             if (yAxis < 0 || yAxis >= Grid.COLS) return false;
-            if (GridManager.IsColumnFull(yAxis)) return false;
+            if (IsColumnFull(grid , yAxis)) return false;
             return true;
         }
 
         public bool DropPawn(Grid grid, int xAxis, int yAxis)
         {
-            if (yAxis < 0 || yAxis >= Grid.ROWS || yAxis2 < 0 || yAxis2 >= Grid.ROWS) return false;
-            Pawn? p = grid.Get(xAxis, yAxis);
-            grid.Set(xAxis, yAxis, null);
-            grid.Set(xAxis, yAxis2, p);
+            //if (yAxis < 0 || yAxis >= Grid.ROWS || yAxis2 < 0 || yAxis2 >= Grid.ROWS) return false;
+            //Pawn? p = grid.Get(xAxis, yAxis);
+            //grid.Set(xAxis, yAxis, null);
+            //grid.Set(xAxis, yAxis2, p);
             return true;
         }
 
         public bool IsGridFull(Grid grid)
         {
-            return grid.IsGridFull();
+            for (int x = 0; x < Grid.COLS; x++)
+            {
+                if (!IsColumnFull(grid , x))
+                {
+                    return false;
+                }
+            }
+            return true;
         }
 
         public bool IsColumnFull(Grid grid, int yAxis)
         {
-            return grid.IsColumnFull(xAxis);
+            if (yAxis < 0 || yAxis >= Grid.COLS)
+            {
+                throw new ArgumentOutOfRangeException(nameof(yAxis), "Not valid column");
+            }
+            if (grid[yAxis, ROWS - 1] == null)
+            {
+                return false;
+            }
+            return true;
         }
 
         

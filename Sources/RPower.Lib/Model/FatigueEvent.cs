@@ -10,7 +10,7 @@ namespace RPower.Lib.Model
     {
         private static readonly GridManager _gridManager = new GridManager();
 
-        public FatigueEvent() : base(10) { }
+        public FatigueEvent() : base(10,8) { }
 
         public override void Execute(Game game)
         {

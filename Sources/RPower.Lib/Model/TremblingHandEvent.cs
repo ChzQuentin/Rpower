@@ -12,7 +12,7 @@ namespace RPower.Lib.Model
         private static readonly Random random = new Random();
         private static readonly GridManager _gridManager = new GridManager();
 
-        public TremblingHandEvent() : base(15) { }
+        public TremblingHandEvent() : base(15,3) { }
 
         public override void Execute(Game game)
         {

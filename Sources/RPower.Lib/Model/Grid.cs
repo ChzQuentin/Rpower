@@ -33,13 +33,39 @@
 
 
 
-       
+
 
         //private bool IsValidPosition(int x, int y)
         //    => x >= 0 && x < COLS && y >= 0 && y < ROWS;
 
-        
 
-        
+        public bool IsGridFull()
+        {
+            for (int x = 0; x < COLS; x++)
+            {
+                if (!IsColumnFull(x))
+                {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+
+
+
+        public bool IsColumnFull(int column)
+        {
+            if (column < 0 || column >= COLS)
+            {
+                throw new ArgumentOutOfRangeException(nameof(column), "Not valid column");
+            }
+            if (grid[column, ROWS - 1] == null)
+            {
+                return false;
+            }
+            return true;
+        }
+
     }
 }

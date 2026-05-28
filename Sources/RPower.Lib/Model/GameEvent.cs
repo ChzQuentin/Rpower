@@ -10,9 +10,12 @@ namespace RPower.Lib.Model
     public abstract class GameEvent 
     {
         public  int Weight { get; set; }
-        protected GameEvent(int Weight)
+        public int id { get; set; }    
+        protected GameEvent(int Weight, int id)
         {
             this.Weight = Weight;
+            this.id = id;
+
         }
         public abstract void Execute(Game game);
     }
