@@ -8,7 +8,7 @@
     {
         public const int COLS = 7;
         public const int ROWS = 6;
-        private readonly Pawn?[,] grid;
+        private  Pawn?[,] grid { get; set; }
 
 
         public Grid()
@@ -17,26 +17,26 @@
 
         }
 
-        public Pawn? Get(int x, int y)
-        {
-            if (!IsValidPosition(x, y))
-                throw new ArgumentOutOfRangeException(nameof(x), "Not valid position");
-            return grid[x, y];
-        }
+        //public Pawn? Get(int x, int y)
+        //{
+        //    if (!IsValidPosition(x, y))
+        //        throw new ArgumentOutOfRangeException(nameof(x), "Not valid position");
+        //    return grid[x, y];
+        //}
 
-        public void Set(int x, int y, Pawn? p)
-        {
-            if (!IsValidPosition(x, y))
-                throw new ArgumentOutOfRangeException(nameof(x), "Not valid position");
-            grid[x, y] = p;
-        }
+        //public void Set(int x, int y, Pawn? p)
+        //{
+        //    if (!IsValidPosition(x, y))
+        //        throw new ArgumentOutOfRangeException(nameof(x), "Not valid position");
+        //    grid[x, y] = p;
+        //}
 
 
 
        
 
-        private bool IsValidPosition(int x, int y)
-            => x >= 0 && x < COLS && y >= 0 && y < ROWS;
+        //private bool IsValidPosition(int x, int y)
+        //    => x >= 0 && x < COLS && y >= 0 && y < ROWS;
 
         
 

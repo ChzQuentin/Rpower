@@ -5,15 +5,15 @@
     /// </summary>
     public class Move
     {
-        public readonly string PlayerName;
-        public readonly int TurnNumber;
-        public readonly int PlayerChoiceColumn;
+        public  string PlayerName;
+        
+        public  int Yaxis { get; set; }
 
         public Move(string playerName, int playerChoiceColumn, int turnNumber = 0)
         {
             PlayerName = playerName;
-            TurnNumber = turnNumber;
-            PlayerChoiceColumn = playerChoiceColumn;
+           
+            Yaxis = playerChoiceColumn;
         }
     }
 }

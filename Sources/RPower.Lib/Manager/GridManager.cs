@@ -13,7 +13,7 @@ namespace RPower.Lib.Manager
         public bool AddPawn(Grid grid, int yAxis)
         {
             if (yAxis < 0 || yAxis >= Grid.COLS) return false;
-            if (grid.IsColumnFull(yAxis)) return false;
+            if (GridManager.IsColumnFull(yAxis)) return false;
             return true;
         }
 
