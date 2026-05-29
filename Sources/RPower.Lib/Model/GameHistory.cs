@@ -1,13 +1,20 @@
-﻿namespace RPower.Lib.Model
+namespace RPower.Lib.Model
 {
-    /// <summary>
-    /// Model pour représenter l'historique d'une partie, stockant les informations sur le gagnant et le perdant d'une partie donnée.
-    /// </summary>
     public class GameHistory
     {
-        public const int HISTORY_SIZE = 50;
+        public static readonly int HISTORY_SIZE = 50;
 
-        public required string? [] Winner { get; set; }
-        public required string?  [] Loser { get; set; }
+        public int Id { get; set; }
+        public string?[] WinnerNames { get; set; }
+        public string?[] LoserNames { get; set; }
+
+        public GameHistory(int id, string winner, string loser)
+        {
+            Id = id;
+            WinnerNames = new string?[HISTORY_SIZE];
+            LoserNames = new string?[HISTORY_SIZE];
+            WinnerNames[0] = winner;
+            LoserNames[0] = loser;
+        }
     }
 }

@@ -7,21 +7,15 @@ using Microsoft.Maui.Controls;
 
 namespace RPower.ViewModels;
 
-/// <summary>
-/// Programe principal de l'application, servant de ViewModel pour la page de jeu
-/// Il gère l'état de la partie, les interactions avec le GameManager, et expose des propriétés bindables pour la vue
-/// </summary>
 public class Program : BindableObject
 {
-    public static readonly BindableProperty Player1NameProperty = BindableProperty.Create(nameof(Player1Name), typeof(string), typeof(Program), "PLAYER 1"); // Valeurs par défaut pour éviter les bindings cassés avant le début de la partie
-    // Propriété bindable pour le nom du joueur 1, utilisée dans la vue pour afficher le nom du joueur
+    public static readonly BindableProperty Player1NameProperty = BindableProperty.Create(nameof(Player1Name), typeof(string), typeof(Program), "PLAYER 1");
     public string Player1Name
     {
         get => (string)GetValue(Player1NameProperty);
         set => SetValue(Player1NameProperty, value);
     }
 
-    // Propriété bindable pour le nom du joueur 2, utilisée dans la vue pour afficher le nom du joueur
     public static readonly BindableProperty Player2NameProperty = BindableProperty.Create(nameof(Player2Name), typeof(string), typeof(Program), "PLAYER 2");
     public string Player2Name
     {
@@ -29,7 +23,6 @@ public class Program : BindableObject
         set => SetValue(Player2NameProperty, value);
     }
 
-    // Propriété bindable pour le label indiquant le joueur dont c'est le tour, utilisée dans la vue pour afficher le tour actuel
     public static readonly BindableProperty CurrentTurnLabelProperty = BindableProperty.Create(nameof(CurrentTurnLabel), typeof(string), typeof(Program), "");
     public string CurrentTurnLabel
     {
@@ -37,7 +30,6 @@ public class Program : BindableObject
         set => SetValue(CurrentTurnLabelProperty, value);
     }
 
-    // Propriété bindable pour le nom de l'événement en cours, utilisée dans la vue pour afficher le nom de l'événement déclenché
     public static readonly BindableProperty EventNameProperty =
         BindableProperty.Create(nameof(EventName), typeof(string), typeof(Program), "");
     public string EventName
@@ -46,7 +38,6 @@ public class Program : BindableObject
         set => SetValue(EventNameProperty, value);
     }
 
-    // Propriété bindable pour la description de l'événement en cours, utilisée dans la vue pour afficher les détails de l'événement déclenché
     public static readonly BindableProperty EventDescriptionProperty =
         BindableProperty.Create(nameof(EventDescription), typeof(string), typeof(Program), "");
     public string EventDescription
@@ -55,7 +46,6 @@ public class Program : BindableObject
         set => SetValue(EventDescriptionProperty, value);
     }
 
-    // Propriété bindable pour indiquer si l'overlay d'événement est visible, utilisée dans la vue pour afficher ou masquer l'overlay d'événement
     public static readonly BindableProperty IsEventOverlayVisibleProperty =
         BindableProperty.Create(nameof(IsEventOverlayVisible), typeof(bool), typeof(Program), false);
     public bool IsEventOverlayVisible
@@ -64,7 +54,6 @@ public class Program : BindableObject
         set => SetValue(IsEventOverlayVisibleProperty, value);
     }
 
-    // Propriété bindable pour indiquer si l'overlay de fin de partie est visible, utilisée dans la vue pour afficher ou masquer l'overlay de fin de partie
     public static readonly BindableProperty IsGameOverVisibleProperty =
         BindableProperty.Create(nameof(IsGameOverVisible), typeof(bool), typeof(Program), false);
     public bool IsGameOverVisible
@@ -73,7 +62,6 @@ public class Program : BindableObject
         set => SetValue(IsGameOverVisibleProperty, value);
     }
 
-    // Propriété bindable pour le message de fin de partie, utilisée dans la vue pour afficher le message indiquant le résultat de la partie (gagnant ou match nul)
     public static readonly BindableProperty GameOverMessageProperty =
         BindableProperty.Create(nameof(GameOverMessage), typeof(string), typeof(Program), "");
     public string GameOverMessage
@@ -82,7 +70,6 @@ public class Program : BindableObject
         set => SetValue(GameOverMessageProperty, value);
     }
 
-    // Propriété bindable pour la commande de fermeture de l'overlay de fin de partie, utilisée dans la vue pour lier le bouton de fermeture à cette commande
     public static readonly BindableProperty DismissGameOverCommandProperty = BindableProperty.Create(nameof(DismissGameOverCommand), typeof(ICommand), typeof(Program), null);
     public ICommand DismissGameOverCommand
     {
@@ -90,7 +77,6 @@ public class Program : BindableObject
         private set => SetValue(DismissGameOverCommandProperty, value);
     }
 
-    // Méthode utilitaire pour créer les propriétés bindables des colonnes bloquées, afin d'éviter la répétition de code( ancien beug : les propriétés étaient créées avec le même nom, ce qui causait des problèmes de binding)
     private static BindableProperty MakeBlockedProperty(string name) => BindableProperty.Create(name, typeof(bool), typeof(Program), false);
 
     public static readonly BindableProperty Col0BlockedProperty = MakeBlockedProperty(nameof(Col0Blocked));
@@ -101,7 +87,6 @@ public class Program : BindableObject
     public static readonly BindableProperty Col5BlockedProperty = MakeBlockedProperty(nameof(Col5Blocked));
     public static readonly BindableProperty Col6BlockedProperty = MakeBlockedProperty(nameof(Col6Blocked));
 
-    // Propriétés bindables pour indiquer si chaque colonne est bloquée, utilisées dans la vue pour désactiver les boutons de colonne bloquée
     public bool Col0Blocked { get => (bool)GetValue(Col0BlockedProperty); set => SetValue(Col0BlockedProperty, value); }
     public bool Col1Blocked { get => (bool)GetValue(Col1BlockedProperty); set => SetValue(Col1BlockedProperty, value); }
     public bool Col2Blocked { get => (bool)GetValue(Col2BlockedProperty); set => SetValue(Col2BlockedProperty, value); }
@@ -110,7 +95,6 @@ public class Program : BindableObject
     public bool Col5Blocked { get => (bool)GetValue(Col5BlockedProperty); set => SetValue(Col5BlockedProperty, value); }
     public bool Col6Blocked { get => (bool)GetValue(Col6BlockedProperty); set => SetValue(Col6BlockedProperty, value); }
 
-    // Tableau de propriétés bindables pour les colonnes bloquées, utilisé pour synchroniser l'état des colonnes bloquées depuis le modèle de jeu   
     private static readonly BindableProperty[] _blockedProperties =
     {
         Col0BlockedProperty, Col1BlockedProperty, Col2BlockedProperty,
@@ -161,9 +145,8 @@ public class Program : BindableObject
     public static readonly BindableProperty Cell53Property = MakeCellProperty(nameof(Cell53));
     public static readonly BindableProperty Cell54Property = MakeCellProperty(nameof(Cell54));
     public static readonly BindableProperty Cell55Property = MakeCellProperty(nameof(Cell55));
-    public static readonly BindableProperty Cell56Property = MakeCellProperty(nameof(Cell56));//Toujours le preoblem de nom des cell (jle reglerai plus tard)
+    public static readonly BindableProperty Cell56Property = MakeCellProperty(nameof(Cell56));
 
-    // Propriétés bindables pour la couleur de chaque cellule de la grille, utilisées dans la vue pour afficher les pions et les cases vides
     public string Cell00 { get => (string)GetValue(Cell00Property); set => SetValue(Cell00Property, value); }
     public string Cell01 { get => (string)GetValue(Cell01Property); set => SetValue(Cell01Property, value); }
     public string Cell02 { get => (string)GetValue(Cell02Property); set => SetValue(Cell02Property, value); }
@@ -207,7 +190,6 @@ public class Program : BindableObject
     public string Cell55 { get => (string)GetValue(Cell55Property); set => SetValue(Cell55Property, value); }
     public string Cell56 { get => (string)GetValue(Cell56Property); set => SetValue(Cell56Property, value); }
 
-    // Tableau de propriétés bindables pour les cellules de la grille, utilisé pour synchroniser l'état de la grille depuis le modèle de jeu
     private static readonly BindableProperty[,] _cellProperties = new BindableProperty[6, 7]
     {
         { Cell00Property, Cell01Property, Cell02Property, Cell03Property, Cell04Property, Cell05Property, Cell06Property },
@@ -217,7 +199,7 @@ public class Program : BindableObject
         { Cell40Property, Cell41Property, Cell42Property, Cell43Property, Cell44Property, Cell45Property, Cell46Property },
         { Cell50Property, Cell51Property, Cell52Property, Cell53Property, Cell54Property, Cell55Property, Cell56Property },
     };
-    // Propriétés bindables pour la couleur de chaque cellule de la grille, utilisées dans la vue pour afficher les pions et les cases vides
+
     public static readonly BindableProperty DropCommandProperty = BindableProperty.Create(nameof(DropCommand), typeof(ICommand), typeof(Program), null);
     public ICommand DropCommand
     {
@@ -232,28 +214,27 @@ public class Program : BindableObject
         private set => SetValue(DismissEventCommandProperty, value);
     }
 
-    // Commandes bindables pour les actions de la vue, utilisées pour lier les interactions de l'utilisateur (comme cliquer sur une colonne ou fermer un overlay) à des méthodes du ViewModel
     private static readonly Random _rng = new Random();
     private readonly GameManager _gameMgr = new GameManager();
     private Game? _currentGame;
-    private int _tourIndex = 0;
     private bool _partieTerminee = false;
     private bool _botPlaying = false;
     private Player? _currentPlayer;
 
-    // Constructeur du ViewModel, où sont initialisées les commandes et abonnés aux événements du GameManager pour synchroniser l'état de la partie avec la vue
     public Program()
     {
         DropCommand = new Command<string>(OnDrop);
         DismissEventCommand = new Command(OnDismissEvent);
         DismissGameOverCommand = new Command(OnDismissGameOver);
 
+        // GameStartedEventArgs : PlayerNames string[], IsBot bool
         _gameMgr.GameStarted += (s, e) =>
         {
-            Player1Name = e.Player1.Name.ToUpper();
-            Player2Name = e.Player2.Name.ToUpper();
+            Player1Name = e.PlayerNames[0].ToUpper();
+            Player2Name = e.PlayerNames.Length > 1 ? e.PlayerNames[1].ToUpper() : "PLAYER 2";
         };
 
+        // TurnChangedEventArgs : CurrentPlayer Player
         _gameMgr.TurnChanged += (s, e) =>
         {
             _currentPlayer = e.CurrentPlayer;
@@ -262,19 +243,22 @@ public class Program : BindableObject
             TriggerBotTurnIfNeeded();
         };
 
+        // MoveMadeEventArgs : Move Move
         _gameMgr.MoveMade += (s, e) =>
         {
             SyncGridFromModel();
         };
 
+        // GameEndedEventArgs : Winner string, Loser string
         _gameMgr.GameEnded += (s, e) =>
         {
             _partieTerminee = true;
-            GameOverMessage = e.IsDraw ? "No winner (Draw)!" : $"{e.Winner!.Name} Wins!";
+            GameOverMessage = string.IsNullOrEmpty(e.Winner) ? "No winner (Draw)!" : $"{e.Winner} Wins!";
             SyncGridFromModel();
             IsGameOverVisible = true;
         };
 
+        // GameEventTriggeredEventArgs : EventName string, Player Player?
         _gameMgr.EventManager.GameEventTriggered += (s, e) =>
         {
             (string nom, string effet) = GetEventInfo(e.EventName);
@@ -286,16 +270,10 @@ public class Program : BindableObject
             SyncBlockedColumns();
             IsEventOverlayVisible = true;
         };
-
-        _gameMgr.SuddenDeathStarted += (s, e) => SyncGridFromModel();
-        _gameMgr.PartialResetExecuted += (s, e) => SyncGridFromModel();
-        _gameMgr.ShipJudgmentExecuted += (s, e) => SyncGridFromModel();
     }
 
-    // Méthode pour initialiser une nouvelle partie, réinitialisant l'état du ViewModel et créant une nouvelle instance de Game avec les joueurs spécifiés
     public void InitGame(string p1Name, string p2Name, bool p2IsBot = false)
     {
-        _tourIndex = 0;
         _partieTerminee = false;
         _currentPlayer = null;
         _botPlaying = false;
@@ -304,57 +282,50 @@ public class Program : BindableObject
         ResetGrid();
         ResetBlockedColumns();
 
-        var p1 = new Player(p1Name, RPower.Lib.Model.Color.RED, false);
-        var p2 = new Player(p2Name, RPower.Lib.Model.Color.YELLOW, p2IsBot);
-        _currentGame = new Game(_rng.Next(1000, 9999), p1, p2);
-        _currentGame.ResetGrid();
+        _currentGame = new Game(new[] { p1Name, p2Name }, p2IsBot);
         _gameMgr.StartGame(_currentGame);
     }
 
-    // Méthode pour gérer le drop d'un pion dans une colonne, vérifiant les conditions de jeu avant d'exécuter le coup
     private void OnDrop(string colStr)
     {
         if (_currentGame == null || _partieTerminee) return;
         if (IsEventOverlayVisible) return;
         if (!int.TryParse(colStr, out int col)) return;
         if (_currentPlayer == null || _currentPlayer.IsBot) return;
-        if (_currentGame.IsColumnBlocked(col)) return;
+        if (_currentGame.BlockedColumns.ContainsKey(col)) return;
         if (_currentGame.Grid.IsColumnFull(col)) return;
 
         ExecutePlay(col);
     }
 
-    // Méthode pour gérer la fermeture de l'overlay d'événement, masquant l'overlay et déclenchant le tour du bot si nécessaire
     private void OnDismissEvent()
     {
         IsEventOverlayVisible = false;
         TriggerBotTurnIfNeeded();
     }
 
-    // Méthode pour gérer la fermeture de l'overlay de fin de partie, masquant l'overlay et permettant de recommencer une nouvelle partie
     private void OnDismissGameOver()
     {
         IsGameOverVisible = false;
     }
 
-    // Méthode pour déclencher le tour du bot si les conditions sont remplies (partie en cours, pas d'overlay visible, joueur actuel est un bot, etc.)
     private void TriggerBotTurnIfNeeded()
     {
-        if (_currentGame == null || _partieTerminee) return; // On vérifie d'abord si la partie est terminée pour éviter que le bot joue après la fin de la partie
+        if (_currentGame == null || _partieTerminee) return;
         if (IsEventOverlayVisible) return;
         if (_currentPlayer == null || !_currentPlayer.IsBot) return;
         if (_botPlaying) return;
 
         _botPlaying = true;
-        try //  On utilise un try pour s'assurer que _botPlaying est remis à false même en cas d'exception, pour éviter de bloquer le bot indéfiniment
+        try
         {
             int col = _gameMgr.BotManager.ChooseColumn(_currentGame.Grid, _currentPlayer.Color);
 
-            if (_currentGame.IsColumnBlocked(col))
+            if (_currentGame.BlockedColumns.ContainsKey(col))
             {
-                for (int i = 0; i < GameGrid.COLS; i++)
+                for (int i = 0; i < GameGrid.COLUMNS; i++)
                 {
-                    if (!_currentGame.IsColumnBlocked(i) && !_currentGame.Grid.IsColumnFull(i))
+                    if (!_currentGame.BlockedColumns.ContainsKey(i) && !_currentGame.Grid.IsColumnFull(i))
                     {
                         col = i;
                         break;
@@ -369,14 +340,11 @@ public class Program : BindableObject
         }
     }
 
-    // Méthode pour exécuter un coup dans une colonne donnée, en appelant la méthode PlayTurn du GameManager et en gérant les exceptions potentielles
     private void ExecutePlay(int col)
     {
-        /// Note : on ne vérifie pas les conditions de jeu ici, elles doivent être vérifiées avant d'appeler cette méthode
         try
         {
-            _gameMgr.PlayTurn(_currentGame!, col, _tourIndex);
-            _tourIndex++;
+            _gameMgr.PlayTurn(_currentGame!, col);
         }
         catch (Exception ex)
         {
@@ -384,7 +352,6 @@ public class Program : BindableObject
         }
     }
 
-    // Méthode pour synchroniser l'état de la grille dans le ViewModel avec le modèle de jeu, en mettant à jour les couleurs des cellules en fonction des pions présents et des cases scarifiées
     private void SyncGridFromModel()
     {
         if (_currentGame == null) return;
@@ -403,15 +370,13 @@ public class Program : BindableObject
         }
     }
 
-    // Méthode pour synchroniser l'état des colonnes bloquées dans le ViewModel avec le modèle de jeu, en mettant à jour les propriétés bindables correspondantes
     private void SyncBlockedColumns()
     {
         if (_currentGame == null) return;
-        for (int i = 0; i < GameGrid.COLS; i++)
-            SetValue(_blockedProperties[i], _currentGame.IsColumnBlocked(i));
+        for (int i = 0; i < GameGrid.COLUMNS; i++)
+            SetValue(_blockedProperties[i], _currentGame.BlockedColumns.ContainsKey(i));
     }
 
-    // Méthode pour réinitialiser la grille dans le ViewModel, en remettant toutes les cellules à la couleur de fond par défaut
     private void ResetGrid()
     {
         for (int r = 0; r < 6; r++)
@@ -419,24 +384,22 @@ public class Program : BindableObject
                 SetValue(_cellProperties[r, c], "#0D2B6E");
     }
 
-    // Méthode pour réinitialiser les colonnes bloquées dans le ViewModel, en mettant toutes les propriétés bindables de colonnes bloquées à false
     private void ResetBlockedColumns()
     {
-        for (int i = 0; i < GameGrid.COLS; i++)
+        for (int i = 0; i < GameGrid.COLUMNS; i++)
             SetValue(_blockedProperties[i], false);
     }
 
-    // Méthode utilitaire pour obtenir le nom et la description d'un événement à partir de son nom de classe, utilisée pour afficher les informations de l'événement déclenché dans l'overlay d'événement
     private static (string nom, string effet) GetEventInfo(string eventName) => eventName switch
     {
         nameof(RatPassageEvent) => ("Rat Scurry", "A rat crosses the grid and ejects 1 to 3 random pawns."),
         nameof(SteamLeakEvent) => ("Steam Leak", "3 consecutive columns become inaccessible."),
-        nameof(InstableFloorEvent) => ("Unstable Floor", "A random column shakes: all its pawns move down one space (the bottom one is ejected)."),
+        nameof(UnstableFloorEvent) => ("Unstable Floor", "A random column shakes: all its pawns move down one space (the bottom one is ejected)."),
         nameof(StormEvent) => ("Storm", "An entire column is cleared."),
         nameof(TremblingHandEvent) => ("Trembling Hand", "The active player might drop their pawn in a column adjacent to the intended one."),
         nameof(AdrenalineEvent) => ("Adrenaline", "The player takes two consecutive turns."),
         nameof(PanicEvent) => ("Panic", "The player cannot play in the central columns."),
         nameof(FatigueEvent) => ("Fatigue", "The player skips their turn."),
-        _ => (eventName, "Unknown effect.") // Cas par défaut pour éviter les erreurs si un événement n'est pas reconnu (devrait pas arriver normalement mais bon on sait jamais)
+        _ => (eventName, "Unknown effect.")
     };
 }

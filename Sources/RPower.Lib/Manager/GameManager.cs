@@ -1,177 +1,143 @@
 using RPower.Lib.Events;
 using RPower.Lib.Model;
-using RPower.Lib.Manager;
 
 namespace RPower.Lib.Manager
 {
     /// <summary>
-    /// Manager central du jeu, responsable de la logique principale de déroulement d'une partie,
-    /// de la gestion des tours, de l'interaction avec les autres managers (WinManager, ReplayManager, GridManager, BotManager, EventManager),
-    /// et de la communication avec l'interface utilisateur via des événements. C'est le cœur du moteur de jeu qui orchestre tous les aspects du jeu
-    /// pour assurer une expérience fluide et cohérente.
+    /// Manages the overall game flow, including starting and ending games, processing player turns, checking for win conditions, and coordinating interactions between different managers (win, replay, grid, bot, event).
+    /// Manage le flux global du jeu, y compris le démarrage et la fin des jeux, le traitement des tours des joueurs, la vérification des conditions de victoire et la coordination des interactions entre les différents gestionnaires (victoire, replay, grille, bot, événement).
     /// </summary>
     public class GameManager
     {
+        // Probability of a random event occurring after a move is made (30% chance).
         public const float EVENT_PROBABILITY = 0.30f;
-        public const int SAVE_MAX_SLOTS = 5;
-
+        // Random instance for determining if a random event should occur after a move.
         private static readonly Random random = new Random();
-
-        private readonly WinManager _winManager = new WinManager();
-        private readonly ReplayManager _replayManager = new ReplayManager();
-        private readonly GridManager _gridManager = new GridManager();
-        private readonly BotManager _botManager = new BotManager();
-        private readonly EventManager _eventManager = new EventManager();
-
+        // Managers for handling different aspects of the game.
+        private readonly WinManager winManager = new WinManager();
+        // Manager for recording and replaying game moves and states.
+        private readonly ReplayManager replayManager = new ReplayManager();
+        // Manager for handling the game grid and its state.
+        private readonly GridManager gridManager = new GridManager();
+        // Manager for handling bot decisions and strategies when playing against a bot opponent.
+        private readonly BotManager botManager = new BotManager();
+        // Manager for handling random game events that can affect the players or the game state.
+        private readonly EventManager eventManager = new EventManager();
+        // Events for notifying subscribers about game state changes, such as game start, turn changes, moves made, and game end.
         public event EventHandler<GameStartedEventArgs>? GameStarted;
+        // Event triggered when the turn changes, providing details about the new current player.
         public event EventHandler<TurnChangedEventArgs>? TurnChanged;
+        // Event triggered when a move is made, providing details about the move that was made.
         public event EventHandler<MoveMadeEventArgs>? MoveMade;
+        // Event triggered when the game ends, providing details about the winner and loser (if applicable).
         public event EventHandler<GameEndedEventArgs>? GameEnded;
-        public event EventHandler<GameSaveRequestedEventArgs>? GameSaveRequested;
-     
 
-        public Game? CurrentGame { get; private set; }
-
+        // Public properties to access the different managers for external use if needed.
+        public ReplayManager ReplayManager => replayManager;
+        // Public property to access the GridManager for external use if needed.
+        public BotManager BotManager => botManager;
+        // Public property to access the EventManager for external use if needed.
+        public EventManager EventManager => eventManager;
+        // Public property to access the WinManager for external use if needed.
         public void StartGame(Game game)
         {
-            _replayManager.Reset();
-            CurrentGame = game;
-            GameStarted?.Invoke(this, new GameStartedEventArgs(game.Players[0], game.Players[1]));
+            replayManager.Reset();
+            game.Tour = 0;
+
+            GameStarted?.Invoke(this, new GameStartedEventArgs(
+                new[] { game.Players[0].Name, game.Players[1].Name },
+                game.Players[1].IsBot));
+
             TurnChanged?.Invoke(this, new TurnChangedEventArgs(game.Players[0]));
         }
-
-
-        public void StartGame(string [] PlayerNames)
+        // Overloaded method to start a game by providing player names and whether the second player is a bot. It creates a new Game instance and starts it.
+        public void StartGame(string[] playerNames, bool isBot = false)
         {
-
-        } 
-
+            Game game = new Game(playerNames, isBot);
+            StartGame(game);
+        }
+        // Method to process a player's turn by placing a pawn in the chosen column, checking for win conditions, handling random events, and updating the game state accordingly.
         public void PlayTurn(Game game, int playerChoiceColumn)
         {
-            if (CurrentGame == null)
-                throw new InvalidOperationException("No game in progress.");
+            Player currentPlayer = game.Players[game.Tour % 2];
 
-            Player currentPlayer = game.Players[tour % 2];
-            game.LastMoveColumn = playerChoiceColumn;
-
-            int column = game.LastMoveColumn;
-
-            if (column < 0 || column >= Grid.COLS)
+            // Colonne hors limites ou bloquée : passe le tour
+            if (playerChoiceColumn < 0 || playerChoiceColumn >= Grid.COLUMNS
+                || game.BlockedColumns.ContainsKey(playerChoiceColumn))
             {
-                game.DecrementBlockedColumns();
-                Player nextPlayer = game.Players[(tour + 1) % 2];
+                DecrementBlockedColumns(game);
+                game.Tour++;
+                Player nextPlayer = game.Players[game.Tour % 2];
                 game.CurrentPlayerName = nextPlayer.Name;
                 TurnChanged?.Invoke(this, new TurnChangedEventArgs(nextPlayer));
                 return;
             }
 
-            if (game.IsColumnBlocked(column))
-            {
-                game.DecrementBlockedColumns();
-                Player nextPlayer = game.Players[(tour + 1) % 2];
-                game.CurrentPlayerName = nextPlayer.Name;
-                TurnChanged?.Invoke(this, new TurnChangedEventArgs(nextPlayer));
-                return;
-            }
+            if (game.Grid.IsColumnFull(playerChoiceColumn)) return;
 
-            int row = _gridManager.FindFirstEmptyRow(game.Grid, column);
-            Pawn pawn = new Pawn(currentPlayer.Color);
-            game.Grid.Set(column, row, pawn);
+            // Placement du pion
+            int destinationRow = 0;
+            while (destinationRow < Grid.ROWS && game.Grid.Get(playerChoiceColumn, destinationRow) != null)
+                destinationRow++;
 
-            Move move = new Move(currentPlayer.Name, column, tour);
-            game.LastMove = move;
-            _replayManager.RecordMove(move);
-            MoveMade?.Invoke(this, new MoveMadeEventArgs(currentPlayer, column, row));
+            game.Grid.Set(playerChoiceColumn, destinationRow, new Pawn(currentPlayer.Color));
 
+            Move move = new Move(currentPlayer.Name, playerChoiceColumn);
+            game.LastMoveColumn[game.Tour] = move;
+            replayManager.RecordMove(move);
+
+            MoveMade?.Invoke(this, new MoveMadeEventArgs(move));
+
+            // Événement aléatoire
             if (random.NextDouble() < EVENT_PROBABILITY)
-                _eventManager.TryEvent(game, playerChoiceColumn, tour);
+                eventManager.TryEvent(game);
 
-            Player? winner = _winManager.GetWinner(game);
-            if (winner != null)
+            // Vérification victoire
+            string winnerName = winManager.GetWinnerName(game);
+            if (!string.IsNullOrEmpty(winnerName))
             {
-                GameEnded?.Invoke(this, new GameEndedEventArgs(winner));
+                string loserName = string.Empty;
+                foreach (Player p in game.Players)
+                    if (p.Name != winnerName) { loserName = p.Name; break; }
+
+                game.WinnerName = winnerName;
+                GameEnded?.Invoke(this, new GameEndedEventArgs(winnerName, loserName));
                 return;
             }
 
+            // Grille pleine → match nul
             if (game.Grid.IsGridFull())
             {
-                HandleFullGrid(game, t);
+                GameEnded?.Invoke(this, new GameEndedEventArgs(string.Empty, string.Empty));
                 return;
             }
 
-            game.DecrementBlockedColumns();
-            Player next = game.Players[(t + 1) % 2];
+            DecrementBlockedColumns(game);
+            game.Tour++;
+            Player next = game.Players[game.Tour % 2];
             game.CurrentPlayerName = next.Name;
             TurnChanged?.Invoke(this, new TurnChangedEventArgs(next));
         }
-
-        private void HandleFullGrid(Game game, int t)
-        {
-            int roll = random.Next(0, 3);
-            if (roll == 0)
-            {
-                game.ResetGrid();
-                game.WinningCondition = 3;
-                SuddenDeathStarted?.Invoke(this, new SuddenDeathStartedEventArgs());
-            }
-            else if (roll == 1)
-            {
-                HandleShipJudgment(game);
-                return;
-            }
-            else
-            {
-                HandlePartialReset(game);
-            }
-
-            game.DecrementBlockedColumns();
-            Player next = game.Players[(t + 1) % 2];
-            game.CurrentPlayerName = next.Name;
-            TurnChanged?.Invoke(this, new TurnChangedEventArgs(next));
-        }
-
-        private void HandleShipJudgment(Game game)
-        {
-            var removed = new List<(int, int)>();
-            int maxTries = Grid.COLS * Grid.ROWS * 2;
-            int tries = 0;
-            while (_winManager.GetWinner(game) == null && tries < maxTries)
-            {
-                int col = random.Next(0, Grid.COLS);
-                int r = random.Next(0, Grid.ROWS);
-                if (game.Grid.Get(col, r) != null)
-                {
-                    game.Grid.Set(col, r, null);
-                    removed.Add((col, r));
-                }
-                tries++;
-            }
-            Player? shipWinner = _winManager.GetWinner(game);
-            ShipJudgmentExecuted?.Invoke(this, new ShipJudgmentExecutedEventArgs(removed));
-            GameEnded?.Invoke(this, new GameEndedEventArgs(shipWinner));
-        }
-
-        private void HandlePartialReset(Game game)
-        {
-            for (int x = 0; x < Grid.COLS; x++)
-                for (int y = Grid.ROWS / 2; y < Grid.ROWS; y++)
-                    game.Grid.Set(x, y, null);
-            for (int x = 0; x < Grid.COLS; x++)
-                _gridManager.CompactColumn(game.Grid, x);
-            PartialResetExecuted?.Invoke(this, new PartialResetEventArgs(Grid.ROWS / 2));
-        }
-
+        // Method to check if the game is over by determining if there is a winner or if the grid is full (resulting in a draw).
         public bool IsGameOver(Game game)
-            => _winManager.GetWinner(game) != null || game.Grid.IsGridFull();
-
-        public bool FindGameSave(Game game)
         {
-            GameSaveRequested?.Invoke(this, new GameSaveRequestedEventArgs(game));
-            return true;
+            return !string.IsNullOrEmpty(winManager.GetWinnerName(game)) || game.Grid.IsGridFull();
         }
-
-        public ReplayManager ReplayManager => _replayManager;
-        public BotManager BotManager => _botManager;
-        public EventManager EventManager => _eventManager;
+        // Method to end the game, which can include saving the game state if desired. Currently, it simply returns whether the game should be saved.
+        public bool EndGame(bool saveGame)
+        {
+            return saveGame;
+        }
+        // Helper method to decrement the counters for blocked columns in the game. If a column's counter reaches zero or below, it is removed from the blocked columns.
+        private static void DecrementBlockedColumns(Game game)
+        {
+            List<int> keys = new List<int>(game.BlockedColumns.Keys);
+            foreach (int col in keys)
+            {
+                game.BlockedColumns[col]--;
+                if (game.BlockedColumns[col] <= 0)
+                    game.BlockedColumns.Remove(col);
+            }
+        }
     }
 }

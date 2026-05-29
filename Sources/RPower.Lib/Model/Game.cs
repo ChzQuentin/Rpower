@@ -1,69 +1,32 @@
-﻿namespace RPower.Lib.Model
+namespace RPower.Lib.Model
 {
-    /// <summary>
-    /// Model représentant une partie de Puissance 4, contenant les informations sur les joueurs, la grille de jeu, les mouvements effectués, et les événements de la partie.
-    /// </summary>
     public class Game
     {
+        public int Slot { get; set; }
         public int Tour { get; set; }
-        public  int Slot { get; set;}
         public string CurrentPlayerName { get; set; }
-        public string WinnerName { get; set; }
+        public string WinnerName { get; set; } = string.Empty;
         public Grid Grid { get; private set; }
         public Player[] Players { get; private set; }
-        public Dictionary<int , Move> LastMoveColumn {  get; private set; }
-       // public Move LastMove { get; set; } = new Move(string.Empty, -1);
-        //public List<GameEvent>? GameEvents { get; }
-        //public int LastMoveColumn { get; set; }
-        //public Dictionary<int, int> BlockedColumns { get; private set; } = new Dictionary<int, int>();
-        //public readonly int WinningCondition  = 4;
 
-        public Game( string player1Name, string player2Name, string player1Color, string player2Color, bool p1IsBot = false, bool p2IsBot = false)
+        // Clé = numéro de tour, Valeur = mouvement joué ce tour
+        public Dictionary<int, Move> LastMoveColumn { get; private set; }
+
+        // Clé = colonne, Valeur = nombre de tours restants de blocage (ajouté pour SteamLeakEvent)
+        public Dictionary<int, int> BlockedColumns { get; private set; }
+
+        public Game(string[] playerNames, bool isBot = false)
         {
-
             Grid = new Grid();
+            LastMoveColumn = new Dictionary<int, Move>();
+            BlockedColumns = new Dictionary<int, int>();
             Players = new Player[2];
-            Players[0] = new Player(player1Name, Enum.Parse<Color>(player1Color, true), p1IsBot);
-            Players[1] = new Player(player2Name, Enum.Parse<Color>(player2Color, true), p2IsBot);
-            CurrentPlayerName = player1Name;
+            Players[0] = new Player(playerNames[0], Color.RED, false);
+            Players[1] = new Player(
+                playerNames.Length > 1 ? playerNames[1] : "Player 2",
+                Color.YELLOW,
+                isBot);
+            CurrentPlayerName = Players[0].Name;
         }
-
-        public Game(int gameId, Player p1, Player p2)
-        {
-            Slot = gameId;
-            Grid = new Grid();
-            Players = new Player[2] { p1, p2 };
-            CurrentPlayerName = p1.Name;
-        }
-
-        //public void ResetGrid()
-        //{
-        //    Grid = new Grid();
-        //}
-
-        //public void DecrementBlockedColumns()
-        //{
-        //    var keys = new List<int>(BlockedColumns.Keys);
-        //    foreach (int col in keys)
-        //    {
-        //        BlockedColumns[col]--;
-        //        if (BlockedColumns[col] <= 0)
-        //            BlockedColumns.Remove(col);
-        //    }
-        //}
-
-        //public bool IsColumnBlocked(int col) => BlockedColumns.ContainsKey(col);
-
-        //public Player? GetCurrentPlayerObject()
-        //{
-        //    for (int i = 0; i < Players.Length; i++)
-        //    {
-        //        if (Players[i].Name == CurrentPlayerName)
-        //        {
-        //            return Players[i];
-        //        }
-        //    }
-        //    return null;
-        //}
     }
 }
