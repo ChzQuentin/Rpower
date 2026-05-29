@@ -11,6 +11,6 @@ namespace RPower.Lib.Manager
     /// </summary>
     public interface IEventManager
     {
-        void TryEvent(Game game, int playerChoiceColumn, int t);
+        bool TryEvent(Game game);
     }
 }

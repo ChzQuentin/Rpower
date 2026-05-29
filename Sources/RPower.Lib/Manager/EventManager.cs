@@ -33,7 +33,7 @@ namespace RPower.Lib.Manager
 
         public event EventHandler<GameEventTriggeredEventArgs>? GameEventTriggered;
 
-        public void TryEvent(Game game, int playerChoiceColumn, int tour)
+        public bool TryEvent(Game game)
         {
             game.LastMoveColumn = playerChoiceColumn;
 

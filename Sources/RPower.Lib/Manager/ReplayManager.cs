@@ -21,7 +21,7 @@ namespace RPower.Lib.Manager
             
         }
 
-        public void ReplayGame(Game g, Move[] moves)
+        public void ReplayGame( Move[] moves)
         {
             if (moves.Length == 0)
             {
