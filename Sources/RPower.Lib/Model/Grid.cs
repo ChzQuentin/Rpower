@@ -1,64 +1,49 @@
-﻿namespace RPower.Lib.Model
+namespace RPower.Lib.Model
 {
-    /// <summary>
-    /// Model représentant la grille de jeu du Puissance 4, qui est une structure de données à deux dimensions (7 colonnes et 6 lignes)
-    /// utilisée pour stocker l'état actuel du jeu.
-    /// </summary>
     public class Grid
     {
-        public const int COLS = 7;
-        public const int ROWS = 6;
-        private readonly Pawn?[,] grid;
-        private readonly bool[,] _scarred;
+        public static readonly int ROWS = 6;
+        public static readonly int COLUMNS = 7;
+
+        private readonly Pawn?[,] cells;
+        private readonly bool[,] scarredCells;
 
         public Grid()
         {
-            grid = new Pawn?[COLS, ROWS];
-            _scarred = new bool[COLS, ROWS];
+            cells = new Pawn?[COLUMNS, ROWS];
+            scarredCells = new bool[COLUMNS, ROWS];
         }
 
-        public Pawn? Get(int x, int y)
+        public Pawn? Get(int col, int row)
         {
-            if (!IsValidPosition(x, y))
-                throw new ArgumentOutOfRangeException(nameof(x), "Not valid position");
-            return grid[x, y];
+            return cells[col, row];
         }
 
-        public void Set(int x, int y, Pawn? p)
+        public void Set(int col, int row, Pawn? pawn)
         {
-            if (!IsValidPosition(x, y))
-                throw new ArgumentOutOfRangeException(nameof(x), "Not valid position");
-            grid[x, y] = p;
+            cells[col, row] = pawn;
         }
 
-        public void SetScarred(int x, int y)
+        public bool IsScarred(int col, int row)
         {
-            if (!IsValidPosition(x, y))
-                throw new ArgumentOutOfRangeException(nameof(x), "Not valid position");
-            _scarred[x, y] = true;
+            return scarredCells[col, row];
         }
 
-        public bool IsScarred(int x, int y)
+        public void SetScarred(int col, int row)
         {
-            if (!IsValidPosition(x, y)) return false;
-            return _scarred[x, y];
+            scarredCells[col, row] = true;
         }
 
-        private bool IsValidPosition(int x, int y)
-            => x >= 0 && x < COLS && y >= 0 && y < ROWS;
+        public bool IsColumnFull(int col)
+        {
+            return cells[col, ROWS - 1] != null;
+        }
 
         public bool IsGridFull()
         {
-            for (int x = 0; x < COLS; x++)
-                if (!IsColumnFull(x)) return false;
+            for (int col = 0; col < COLUMNS; col++)
+                if (!IsColumnFull(col)) return false;
             return true;
-        }
-
-        public bool IsColumnFull(int column)
-        {
-            if (column < 0 || column >= COLS)
-                throw new ArgumentOutOfRangeException(nameof(column), "Not valid column");
-            return grid[column, ROWS - 1] != null;
         }
     }
 }

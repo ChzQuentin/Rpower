@@ -1,23 +1,20 @@
 namespace RPower.Lib.Model
 {
-    /// <summary>
-    /// model pour représenter un événement de fuite de vapeur dans le jeu, qui bloque temporairement certaines colonnes de la grille,
-    /// </summary>
     public class SteamLeakEvent : GameEvent
     {
-        private static readonly Random Random = new Random();
+        private static readonly Random random = new Random();
 
-        public SteamLeakEvent() : base(12) { }
+        public SteamLeakEvent() : base(5, 12) { }
 
         public override void Execute(Game game)
         {
-            int startCol = Random.Next(0, Grid.COLS);
-            int duration = Random.Next(1, 6);
+            int startColumn = random.Next(0, Grid.COLUMNS);
+            int blockDuration = random.Next(1, 6);
 
-            for (int i = 0; i < 3; i++)
+            for (int offset = 0; offset < 3; offset++)
             {
-                int col = (startCol + i) % Grid.COLS;
-                game.BlockedColumns[col] = duration;
+                int blockedColumn = (startColumn + offset) % Grid.COLUMNS;
+                game.BlockedColumns[blockedColumn] = blockDuration;
             }
         }
     }

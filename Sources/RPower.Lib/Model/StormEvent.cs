@@ -1,24 +1,21 @@
 namespace RPower.Lib.Model
 {
-    /// <summary>
-    /// Model pour représenter un événement de tempête dans le jeu,
-    /// </summary>
     public class StormEvent : GameEvent
     {
-        public StormEvent() : base(12) { }
-        private static readonly Random Random = new Random();
+        private static readonly Random random = new Random();
+
+        public StormEvent() : base(4, 12) { }
+
         public override void Execute(Game game)
         {
-            Grid g = game.Grid;
+            int targetColumn = random.Next(0, Grid.COLUMNS);
 
-            int targetCol = Random.Next(0, Grid.COLS);
-
-            for (int r = 0; r < Grid.ROWS; r++)
+            for (int row = 0; row < Grid.ROWS; row++)
             {
-                if (g.Get(targetCol, r) != null)
+                if (game.Grid.Get(targetColumn, row) != null)
                 {
-                    g.Set(targetCol, r, null);
-                    g.SetScarred(targetCol, r);
+                    game.Grid.Set(targetColumn, row, null);
+                    game.Grid.SetScarred(targetColumn, row);
                 }
             }
         }

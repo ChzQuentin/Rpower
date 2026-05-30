@@ -1,6 +1,6 @@
 using RPower.Lib.Model;
 
-namespace RPower.Lib.Manager
+namespace RPower.Lib.Persistance
 {
     /// <summary>
     /// Mnager pour gérer la logique de sauvegarde et de chargement des parties,
@@ -13,7 +13,9 @@ namespace RPower.Lib.Manager
     public interface ISaveManager
     {
         void SaveGame(int slot, Game game);
-        Game? LoadGame(int slot);
+        void addGameToHistory(string winner , string loser) ;
+
+       
         bool UseStub();
     }
 }
