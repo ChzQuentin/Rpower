@@ -3,19 +3,17 @@ using RPower.Lib.Model;
 namespace RPower.Lib.Events
 {
     /// <summary>
-    /// Evenement representant les arguments d'un evenement de mouvement effectue, incluant le joueur qui a effectue le mouvement et les coordonnees du mouvement (colonne et ligne).
+    /// Event arguments for when a move has been made, containing the move that was made.
+    /// Evenement d'arguments pour lorsqu'un mouvement a été effectué, contenant le mouvement qui a été effectué.
     /// </summary>
     public class MoveMadeEventArgs : EventArgs
     {
-        public Player Player { get; }
-        public int Column { get; }
-        public int Row { get; }
-
-        public MoveMadeEventArgs(Player player, int column, int row)
+        // The move that was made.
+        public Move Move { get; }
+        /// Initializes a new instance of the MoveMadeEventArgs class with the specified move.
+        public MoveMadeEventArgs(Move move)
         {
-            Player = player;
-            Column = column;
-            Row = row;
+            Move = move;
         }
     }
 }

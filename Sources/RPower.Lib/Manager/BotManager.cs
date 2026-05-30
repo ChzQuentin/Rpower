@@ -3,97 +3,123 @@ using RPower.Lib.Model;
 namespace RPower.Lib.Manager
 {
     /// <summary>
-    /// Manager pour gérer le comportement des bots,
-    /// cette classe pourrait etre amelioree pour inclure des niveaux de difficulte plus avances (minimax, alpha-beta pruning, etc.),
-    /// mais pour l'instant elle se contente de verifier les conditions de victoire et de bloquer les menaces immediates.
+    /// Manages the bot's decision-making and strategy for playing the game, including checking for winning conditions and choosing moves.
+    /// manage les décisions et la stratégie du bot pour jouer le jeu, y compris vérifier les conditions de victoire et choisir les coups.
     /// </summary>
     public class BotManager : IBotManager
     {
+        // Random instance for choosing random moves when necessary.
         private static readonly Random random = new Random();
-
+        // Checks if the bot has three in a row on the grid for its color.
         public bool HasThreeInRow(Grid grid, Color botColor)
-            => CountMax(grid, botColor) >= 3;
-
+        {
+            return CountMax(grid, botColor) >= 3;
+        }
+        // Checks if the opponent has three in a row on the grid for the opponent's color.
         public bool OpponentHasThreeInRow(Grid grid, Color botColor)
         {
-            Color opponent = botColor == Color.RED ? Color.YELLOW : Color.RED;
-            return CountMax(grid, opponent) >= 3;
+            Color opponentColor = botColor == Color.RED ? Color.YELLOW : Color.RED;
+            return CountMax(grid, opponentColor) >= 3;
         }
-
+        // Chooses the best column for the bot to play based on the current grid state and the bot's color.
         public int ChooseColumn(Grid grid, Color botColor)
         {
-            int? win = FindWinningMove(grid, botColor);
-            if (win.HasValue) return win.Value;
+            // Priorité 1 : coup gagnant
+            int? winningColumn = FindWinningColumn(grid, botColor);
+            if (winningColumn.HasValue) return winningColumn.Value;
 
-            Color opponent = botColor == Color.RED ? Color.YELLOW : Color.RED;
-            int? block = FindWinningMove(grid, opponent);
-            if (block.HasValue) return block.Value;
+            // Priorité 2 : bloquer l'adversaire
+            Color opponentColor = botColor == Color.RED ? Color.YELLOW : Color.RED;
+            int? blockingColumn = FindWinningColumn(grid, opponentColor);
+            if (blockingColumn.HasValue) return blockingColumn.Value;
 
-            return RandomColumn(grid);
+            // Priorité 3 : colonne aléatoire disponible
+            List<int> available = new List<int>();
+            for (int col = 0; col < Grid.COLUMNS; col++)
+                if (!grid.IsColumnFull(col)) available.Add(col);
+
+            if (available.Count == 0) return 0;
+            return available[random.Next(available.Count)];
         }
-
-        private static int? FindWinningMove(Grid grid, Color color)
+        // Helper method to count the maximum number of consecutive pawns of a given color in any direction on the grid.
+        private static int CountMax(Grid grid, Color color)
         {
-            for (int col = 0; col < Grid.COLS; col++)
+            int maxCount = 0;
+            int[] dc = { 1, 0, 1,  1 };
+            int[] dr = { 0, 1, 1, -1 };
+
+            for (int col = 0; col < Grid.COLUMNS; col++)
+            {
+                for (int row = 0; row < Grid.ROWS; row++)
+                {
+                    for (int d = 0; d < 4; d++)
+                    {
+                        int count = 0;
+                        int c = col;
+                        int r = row;
+                        while (c >= 0 && c < Grid.COLUMNS && r >= 0 && r < Grid.ROWS)
+                        {
+                            Pawn? p = grid.Get(c, r);
+                            if (p != null && p.Color == color) count++;
+                            else break;
+                            c += dc[d];
+                            r += dr[d];
+                        }
+                        if (count > maxCount) maxCount = count;
+                    }
+                }
+            }
+            return maxCount;
+        }
+        // Helper method to check if placing a pawn of the given color in any column would result in a win for that color.
+        private static int? FindWinningColumn(Grid grid, Color color)
+        {
+            for (int col = 0; col < Grid.COLUMNS; col++)
             {
                 if (grid.IsColumnFull(col)) continue;
-                int row = FindFirstEmptyRow(grid, col);
+
+                int row = 0;
+                while (row < Grid.ROWS && grid.Get(col, row) != null) row++;
+
                 grid.Set(col, row, new Pawn(color));
-                bool wins = CountMax(grid, color) >= 4;
+                bool wins = CheckAlignment(grid, col, row, 4, color);
                 grid.Set(col, row, null);
+
                 if (wins) return col;
             }
             return null;
         }
-
-        private static int CountMax(Grid grid, Color color)
+        // Helper method to check if there are at least 'required' consecutive pawns of the given color in any direction starting from the specified column and row.
+        private static bool CheckAlignment(Grid grid, int col, int row, int required, Color color)
         {
-            int max = 0;
-            int[] dx = { 1, 0, 1, 1 };
-            int[] dy = { 0, 1, 1, -1 };
+            int[] dc = { 1, 0, 1,  1 };
+            int[] dr = { 0, 1, 1, -1 };
 
-            for (int x = 0; x < Grid.COLS; x++)
+            for (int d = 0; d < 4; d++)
             {
-                for (int y = 0; y < Grid.ROWS; y++)
+                int count = 0;
+                int c = col;
+                int r = row;
+                while (c >= 0 && c < Grid.COLUMNS && r >= 0 && r < Grid.ROWS)
                 {
-                    for (int d = 0; d < 4; d++)
-                    {
-                        int count = CountInDirection(grid, color, x, y, dx[d], dy[d]);
-                        if (count > max) max = count;
-                    }
+                    Pawn? p = grid.Get(c, r);
+                    if (p != null && p.Color == color) count++;
+                    else break;
+                    c += dc[d];
+                    r += dr[d];
                 }
+                c = col - dc[d]; r = row - dr[d];
+                while (c >= 0 && c < Grid.COLUMNS && r >= 0 && r < Grid.ROWS)
+                {
+                    Pawn? p = grid.Get(c, r);
+                    if (p != null && p.Color == color) count++;
+                    else break;
+                    c -= dc[d];
+                    r -= dr[d];
+                }
+                if (count >= required) return true;
             }
-            return max;
-        }
-
-        private static int CountInDirection(Grid grid, Color color, int startX, int startY, int dx, int dy)
-        {
-            int count = 0;
-            int cx = startX, cy = startY;
-            while (cx >= 0 && cx < Grid.COLS && cy >= 0 && cy < Grid.ROWS)
-            {
-                Pawn? p = grid.Get(cx, cy);
-                if (p != null && p.Color == color) count++;
-                else break;
-                cx += dx;
-                cy += dy;
-            }
-            return count;
-        }
-
-        private static int FindFirstEmptyRow(Grid grid, int col)
-        {
-            for (int y = 0; y < Grid.ROWS; y++)
-                if (grid.Get(col, y) == null) return y;
-            return Grid.ROWS - 1;
-        }
-
-        private static int RandomColumn(Grid grid)
-        {
-            int col;
-            do { col = random.Next(0, Grid.COLS); }
-            while (grid.IsColumnFull(col));
-            return col;
+            return false;
         }
     }
 }

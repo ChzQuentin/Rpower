@@ -7,12 +7,12 @@ namespace RPower.Lib.Model
     {
         private static readonly Random random = new Random();
 
-        public InstableFloorEvent() : base(14) { }
+        public InstableFloorEvent() : base(14,6) { }
 
         public override void Execute(Game game)
         {
             Grid g = game.Grid;
-            int targetCol = random.Next(0, Grid.COLS);
+            int targetCol = random.Next(0, Grid.COLUMNS);
 
             if (g.Get(targetCol, 0) != null)
                 g.SetScarred(targetCol, 0);
