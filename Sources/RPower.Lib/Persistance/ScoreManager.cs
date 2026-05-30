@@ -33,7 +33,7 @@ namespace RPower.Lib.Persistance
             {
                 if (gameHistory[i] == null)
                 {
-                    gameHistory[i] = new GameHistory { Winner = winner, Loser = loser };
+                    gameHistory[i] = new GameHistory(i, winner, loser);
                     return;
                 }
             }
