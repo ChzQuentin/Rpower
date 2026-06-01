@@ -19,7 +19,7 @@ namespace RPower.Lib.Model
             int currentRow = -1;
             for (int row = Grid.ROWS - 1; row >= 0; row--)
             {
-                if (game.Grid.Get(originalColumn, row) != null)
+                if (game.Grid.Pawns[originalColumn, row] != null)
                 {
                     currentRow = row;
                     break;
@@ -27,7 +27,7 @@ namespace RPower.Lib.Model
             }
             if (currentRow < 0) return;
 
-            Pawn? pawn = game.Grid.Get(originalColumn, currentRow);// Le pion qui a été joué
+            Pawn? pawn = game.Grid.Pawns[originalColumn, currentRow];// Le pion qui a été joué
             if (pawn == null) return;
 
             int offset = random.Next(0, 2) == 0 ? -1 : 1;
@@ -50,13 +50,13 @@ namespace RPower.Lib.Model
                 if (!found) return;// Si aucune colonne valide n'est trouvée, on ne fait rien
             }
 
-            game.Grid.Set(originalColumn, currentRow, null);// Retirer le pion de sa position originale
+            game.Grid.Pawns[originalColumn, currentRow] = null;// Retirer le pion de sa position originale
 
             int destinationRow = 0;
-            while (destinationRow < Grid.ROWS && game.Grid.Get(targetColumn, destinationRow) != null)// Trouver la première ligne vide dans la colonne cible
+            while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null)// Trouver la première ligne vide dans la colonne cible
                 destinationRow++;
 
-            game.Grid.Set(targetColumn, destinationRow, pawn);// Placer le pion dans la nouvelle colonne
+            game.Grid.Pawns[targetColumn, destinationRow] = pawn;// Placer le pion dans la nouvelle colonne
             game.LastMoveColumn[game.Tour] = new Move(lastMove.PlayerName, targetColumn);// Mettre à jour le coup joué pour refléter la nouvelle colonne
         }
     }

@@ -59,7 +59,7 @@ namespace RPower.Lib.Manager
                         int r = row;
                         while (c >= 0 && c < Grid.COLUMNS && r >= 0 && r < Grid.ROWS)
                         {
-                            Pawn? p = grid.Get(c, r);
+                            Pawn? p = grid.Pawns[c, r];
                             if (p != null && p.Color == color) count++;
                             else break;
                             c += dc[d];
@@ -79,11 +79,11 @@ namespace RPower.Lib.Manager
                 if (grid.IsColumnFull(col)) continue;
 
                 int row = 0;
-                while (row < Grid.ROWS && grid.Get(col, row) != null) row++;
+                while (row < Grid.ROWS && grid.Pawns[col, row] != null) row++;
 
-                grid.Set(col, row, new Pawn(color));
+                grid.Pawns[col, row] = new Pawn(color);
                 bool wins = CheckAlignment(grid, col, row, 4, color);
-                grid.Set(col, row, null);
+                grid.Pawns[col, row] = null;
 
                 if (wins) return col;
             }
@@ -102,7 +102,7 @@ namespace RPower.Lib.Manager
                 int r = row;
                 while (c >= 0 && c < Grid.COLUMNS && r >= 0 && r < Grid.ROWS)
                 {
-                    Pawn? p = grid.Get(c, r);
+                    Pawn? p = grid.Pawns[c, r];
                     if (p != null && p.Color == color) count++;
                     else break;
                     c += dc[d];
@@ -111,7 +111,7 @@ namespace RPower.Lib.Manager
                 c = col - dc[d]; r = row - dr[d];
                 while (c >= 0 && c < Grid.COLUMNS && r >= 0 && r < Grid.ROWS)
                 {
-                    Pawn? p = grid.Get(c, r);
+                    Pawn? p = grid.Pawns[c, r];
                     if (p != null && p.Color == color) count++;
                     else break;
                     c -= dc[d];

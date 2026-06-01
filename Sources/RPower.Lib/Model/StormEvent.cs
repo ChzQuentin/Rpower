@@ -16,9 +16,9 @@ namespace RPower.Lib.Model
 
             for (int row = 0; row < Grid.ROWS; row++)
             {
-                if (game.Grid.Get(targetColumn, row) != null)
+                if (game.Grid.Pawns[targetColumn, row] != null)
                 {
-                    game.Grid.Set(targetColumn, row, null);
+                    game.Grid.Pawns[targetColumn, row] = null;
                     game.Grid.SetScarred(targetColumn, row);
                 }
             }

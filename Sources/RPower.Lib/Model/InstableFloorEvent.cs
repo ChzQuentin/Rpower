@@ -15,14 +15,14 @@ namespace RPower.Lib.Model
             Grid g = game.Grid;
             int targetCol = random.Next(0, Grid.COLUMNS);
 
-            if (g.Get(targetCol, 0) != null)
+            if (g.Pawns[targetCol, 0] != null)
                 g.SetScarred(targetCol, 0);
 
             for (int r = 0; r < Grid.ROWS - 1; r++)
             {
-                g.Set(targetCol, r, g.Get(targetCol, r + 1));
+                g.Pawns[targetCol, r] = g.Pawns[targetCol, r + 1];
             }
-            g.Set(targetCol, Grid.ROWS - 1, null);
+            g.Pawns[targetCol, Grid.ROWS - 1] = null;
         }
     }
 }

@@ -10,7 +10,5 @@ namespace RPower.Lib.Persistance
         Game? LoadGame(int slot);
         Game  ListeGames();
         GameHistory GetPlayerRanking();
-        
-        
     }
 }

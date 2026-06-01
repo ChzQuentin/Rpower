@@ -17,8 +17,6 @@ namespace RPower.Lib.Manager
         private readonly WinManager winManager = new WinManager();
         // Manager for recording and replaying game moves and states.
         private readonly ReplayManager replayManager = new ReplayManager();
-        // Manager for handling the game grid and its state.
-        private readonly GridManager gridManager = new GridManager();
         // Manager for handling bot decisions and strategies when playing against a bot opponent.
         private readonly BotManager botManager = new BotManager();
         // Manager for handling random game events that can affect the players or the game state.
@@ -77,10 +75,10 @@ namespace RPower.Lib.Manager
 
             // Placement du pion
             int destinationRow = 0;
-            while (destinationRow < Grid.ROWS && game.Grid.Get(playerChoiceColumn, destinationRow) != null)
+            while (destinationRow < Grid.ROWS && game.Grid.Pawns[playerChoiceColumn, destinationRow] != null)
                 destinationRow++;
 
-            game.Grid.Set(playerChoiceColumn, destinationRow, new Pawn(currentPlayer.Color));
+            game.Grid.Pawns[playerChoiceColumn, destinationRow] = new Pawn(currentPlayer.Color);
 
             Move move = new Move(currentPlayer.Name, playerChoiceColumn);
             game.LastMoveColumn[game.Tour] = move;

@@ -249,7 +249,7 @@ namespace RPower.Console
             }
         }
 
-        static void AfficherCellule(Game game, Grid grille, int x, int y)
+        static void AfficherCellule(Game game, Grid grid, int x, int y)
         {
             // FIX: Appel de la méthode locale VerifierColonneBloquee
             if (VerifierColonneBloquee(x))
@@ -261,10 +261,10 @@ namespace RPower.Console
             }
             else
             {
-                Pawn? pion = grille.Get(x, y);
+                Pawn? pion = grid.Pawns[x, y];
                 if (pion == null)
                 {
-                    if (grille.IsScarred(x, y))
+                    if (grid.IsScarred(x, y))
                     {
                         System.Console.ForegroundColor = ConsoleColor.Magenta;
                         System.Console.Write(PION_SCARRED);

@@ -13,9 +13,9 @@ namespace RPower.Lib.Model
             // Ligne occupée la plus haute = retire le pion posé ce tour
             for (int row = Grid.ROWS - 1; row >= 0; row--)
             {
-                if (game.Grid.Get(col, row) != null)
+                if (game.Grid.Pawns[col, row] != null)
                 {
-                    game.Grid.Set(col, row, null);
+                    game.Grid.Pawns[col, row] = null;
                     game.LastMoveColumn[game.Tour] = new Move(lastMove.PlayerName, -1);
                     return;
                 }

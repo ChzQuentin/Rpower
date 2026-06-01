@@ -16,7 +16,7 @@ namespace RPower.Lib.Model
 
             //  First, find the lowest empty row in the column of the last move
             int emptyRow = 0;
-            while (emptyRow < Grid.ROWS && game.Grid.Get(col, emptyRow) != null)
+            while (emptyRow < Grid.ROWS && game.Grid.Pawns[col, emptyRow] != null)
                 emptyRow++;
 
             if (emptyRow >= Grid.ROWS) return;
@@ -28,7 +28,7 @@ namespace RPower.Lib.Model
 
             if (currentPlayer == null) return;
 
-            game.Grid.Set(col, emptyRow, new Pawn(currentPlayer.Color));
+            game.Grid.Pawns[col, emptyRow] = new Pawn(currentPlayer.Color);
         }
     }
 }

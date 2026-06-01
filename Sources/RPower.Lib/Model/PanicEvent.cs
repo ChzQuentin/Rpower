@@ -20,7 +20,7 @@ namespace RPower.Lib.Model
             int currentRow = -1;
             for (int row = Grid.ROWS - 1; row >= 0; row--)
             {
-                if (game.Grid.Get(chosenColumn, row) != null)
+                if (game.Grid.Pawns[chosenColumn, row] != null)
                 {
                     currentRow = row;
                     break;
@@ -28,7 +28,7 @@ namespace RPower.Lib.Model
             }
             if (currentRow < 0) return;
 
-            Pawn? pawn = game.Grid.Get(chosenColumn, currentRow);
+            Pawn? pawn = game.Grid.Pawns[chosenColumn, currentRow];
             if (pawn == null) return;
 
             for (int targetColumn = 0; targetColumn < Grid.COLUMNS; targetColumn++)
@@ -36,13 +36,13 @@ namespace RPower.Lib.Model
                 if (targetColumn == centralColumn) continue;
                 if (game.Grid.IsColumnFull(targetColumn)) continue;
 
-                game.Grid.Set(chosenColumn, currentRow, null);
+                game.Grid.Pawns[chosenColumn, currentRow] = null;
 
                 int destinationRow = 0;
-                while (destinationRow < Grid.ROWS && game.Grid.Get(targetColumn, destinationRow) != null)
+                while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null)
                     destinationRow++;
 
-                game.Grid.Set(targetColumn, destinationRow, pawn);
+                game.Grid.Pawns[targetColumn, destinationRow] = pawn;
                 game.LastMoveColumn[game.Tour] = new Move(lastMove.PlayerName, targetColumn);
                 return;
             }

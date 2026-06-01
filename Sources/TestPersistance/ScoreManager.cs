@@ -11,8 +11,16 @@ namespace RPower.Lib.Persistance
     /// Il peut également inclure des fonctionnalités pour réinitialiser l'historique des jeux ou pour gérer plusieurs classements (par exemple, un classement global et un classement local).
     /// </summary>
 
-    public class ScoreManager : IScoreManager
+    public class ScoreManager
     {
+        public Game LoadGame(int slot)
+        {
+            string path = SlotPath(slot);
+
+            using Stream s = File.OpenRead(path);
+            return (GameSerializer.ReadObject(s) as Game)!;
+        }
+
         public string GetPlayerRanking(GameHistory[] gameHistory)
         {
             var wins = new Dictionary<string, int>();

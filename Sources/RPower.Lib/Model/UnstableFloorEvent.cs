@@ -14,13 +14,13 @@ namespace RPower.Lib.Model
         {
             int targetColumn = random.Next(0, Grid.COLUMNS);
 
-            if (game.Grid.Get(targetColumn, 0) != null)
+            if (game.Grid.Pawns[targetColumn, 0] != null)
                 game.Grid.SetScarred(targetColumn, 0);
 
             for (int row = 0; row < Grid.ROWS - 1; row++)
-                game.Grid.Set(targetColumn, row, game.Grid.Get(targetColumn, row + 1));
+                game.Grid.Pawns[targetColumn, row] = game.Grid.Pawns[targetColumn, row + 1];
 
-            game.Grid.Set(targetColumn, Grid.ROWS - 1, null);
+            game.Grid.Pawns[targetColumn, Grid.ROWS - 1] = null;
         }
     }
 }

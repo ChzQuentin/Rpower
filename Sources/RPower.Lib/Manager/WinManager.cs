@@ -14,7 +14,7 @@ namespace RPower.Lib.Manager
             {
                 for (int row = 0; row < Grid.ROWS; row++)
                 {
-                    Pawn? pawn = grid.Get(col, row);
+                    Pawn? pawn = grid.Pawns[col, row];
                     if (pawn == null) continue;
                     if (CheckAlignment(grid, col, row, 4, pawn.Color)) return true;
                 }
@@ -28,7 +28,7 @@ namespace RPower.Lib.Manager
             {
                 for (int row = 0; row < Grid.ROWS; row++)
                 {
-                    Pawn? pawn = game.Grid.Get(col, row);
+                    Pawn? pawn = game.Grid.Pawns[col, row];
                     if (pawn == null) continue;
                     if (CheckAlignment(game.Grid, col, row, 4, pawn.Color))
                     {
@@ -52,7 +52,7 @@ namespace RPower.Lib.Manager
                 int r = row;
                 while (c >= 0 && c < Grid.COLUMNS && r >= 0 && r < Grid.ROWS)
                 {
-                    Pawn? p = grid.Get(c, r);
+                    Pawn? p = grid.Pawns[c, r];
                     if (p != null && p.Color == color) count++;
                     else break;
                     c += dc[d];

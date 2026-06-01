@@ -54,8 +54,8 @@ L’application a été pensée comme un projet évolutif :
 La CI/CD est gérée via GitLab.
 
 - [Wiki projet](https://codefirst.iut.uca.fr/gitlab/IUT_INF63/2026_1A_G12_MAUI/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/-/wikis/home)
-
 - [Documentation](https://codefirst.iut.uca.fr/kubernetes/axdegouyon/doc-2026-1a-g2-de-gouyon-cheze-briki/)
+- [SonarQube](https://codefirst.iut.uca.fr/sonarqube/dashboard?id=2026_1A_G2_DE-GOUYON_CHEZE_BRIKI)
 
 ## Launch
 
@@ -75,19 +75,19 @@ git clone git@codefirst.iut.uca.fr:IUT_INF63/2026_1A_G12_MAUI/2026_1A_G2_DE-GOUY
 Restaurer les dépendances :
 
 ```bash
-dotnet restore
+dotnet restore "Sources/RPower/RPower.csproj"
 ```
 
 Compiler le projet :
 
 ```bash
-dotnet build
+dotnet build "Sources/RPower/RPower.csproj"
 ```
 
 Lancer l’application :
 
 ```bash
-dotnet run
+dotnet run --project "Sources/RPower/RPower.csproj"
 ```
 
 ## État du projet
@@ -115,8 +115,6 @@ Pour activer la simulation ou tester les comportements liés à la persistance :
 
 ### Ce qu’il reste à faire
 
-- Implémentation complète de la persistance (XML / JSON / BDD / WebService)
-- Finalisation des diagrammes liés à l’architecture de persistance
-- Amélioration de l’UI
-- Tests et stabilisation globale
-- Finalisation du projet pour le Jalon 4
+- Implémentation complète de la persistance XML
+- Data Binding
+- Navigation XAML
