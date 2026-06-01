@@ -10,18 +10,21 @@ namespace RPower.Lib.Persistance
     /// de calculer le classement actuel des joueurs en fonction de cet historique, et de fournir une représentation du classement qui peut être affichée aux joueurs.
     /// Il peut également inclure des fonctionnalités pour réinitialiser l'historique des jeux ou pour gérer plusieurs classements (par exemple, un classement global et un classement local).
     /// </summary>
-    
-    
+
     public class ScoreManager : IScoreManager
     {
         public string GetPlayerRanking(GameHistory[] gameHistory)
         {
             var wins = new Dictionary<string, int>();
-            foreach (var winner in gameHistory.Select(h => h.Winner))
+            foreach (var h in gameHistory)
             {
-                if (winner == null) continue;
-                if (!wins.ContainsKey(winner)) wins[winner] = 0;
-                wins[winner]++;
+                if (h == null) continue;
+                foreach (var winner in h.WinnerNames)
+                {
+                    if (winner == null) continue;
+                    if (!wins.ContainsKey(winner)) wins[winner] = 0;
+                    wins[winner]++;
+                }
             }
             var sorted = wins.OrderByDescending(kv => kv.Value);
             return string.Join("\n", sorted.Select((kv, i) => $"{i + 1}. {kv.Key} — {kv.Value} win(s)"));
