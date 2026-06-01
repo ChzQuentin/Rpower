@@ -1,7 +1,8 @@
 namespace RPower.Lib.Model
 {
     /// <summary>
-    /// Model pour représenter un événement de sol instable dans le jeu,
+    /// Model for representing an unstable floor event in the game
+    /// Model pour représenter un événement de sol instable dans le jeu
     /// </summary>
     public class InstableFloorEvent : GameEvent
     {

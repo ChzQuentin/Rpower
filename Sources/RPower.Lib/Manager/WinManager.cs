@@ -2,6 +2,10 @@ using RPower.Lib.Model;
 
 namespace RPower.Lib.Manager
 {
+    /// <summary>
+    /// Manager for determining the winner of the game, including checking the grid for winning conditions and retrieving the winner's name based on the game state.
+    /// Manager pour déterminer le gagnant du jeu, y compris vérifier la grille pour les conditions de victoire et récupérer le nom du gagnant en fonction de l'état du jeu.
+    /// </summary>
     public class WinManager : IWinManager
     {
         public bool IsWinner(Grid grid)
