@@ -1,17 +1,22 @@
+using RPower.Lib.Model;
+
 namespace RPower.Lib.Events
 {
     /// <summary>
-    /// Event arguments for when a game event has been played, containing the ID of the played event.
-    /// Evenement d'arguments pour lorsqu'un événement de jeu a été joué, contenant l'ID de l'événement joué.
+    /// Event arguments for when a game event has been triggered, containing the name of the triggered event and the player who triggered it (if applicable).
+    /// Evenement d'arguments pour lorsqu'un événement de jeu a été déclenché, contenant le nom de l'événement déclenché et le joueur qui l'a déclenché (le cas échéant).
     /// </summary>
     public class GameEventPlayedEventArgs : EventArgs
     {
-        // The ID of the game event that was played.
-        public int GameEventId { get; }
-        /// Initializes a new instance of the GameEventPlayedEventArgs class with the specified game event ID.
-        public GameEventPlayedEventArgs(int gameEventId)
+        // The name of the game event that was triggered.
+        public string EventName { get; }
+        // The player who triggered the event, or null if the event was triggered by the game itself.
+        public Player? Player { get; }
+        /// Initializes a new instance of the GameEventTriggeredEventArgs class with the specified event name and player.
+        public GameEventPlayedEventArgs(string eventName, Player? player)
         {
-            GameEventId = gameEventId;
+            EventName = eventName;
+            Player = player;
         }
     }
 }

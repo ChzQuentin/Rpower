@@ -18,62 +18,43 @@ namespace RPower.Console
         private const string PION_VIDE = " . ";
         private const string PION_SCARRED = " X ";
         private const string SEPARATEUR = "+---+---+---+---+---+---+---+";
+        public static GameManager GameManager = new GameManager();
 
-        private static readonly string[] BOT_NAMES =
-        {
-            "Wall-E", "R2-D2", "Terminator", "C3PO",
-            "Goldorak", "Astro Boy", "Ultron", "EVA", "JARVIS"
-        };
-
-        private static readonly Random _rng = new Random();
-        private static readonly GameManager _gameMgr = new GameManager();
-
-        // Constantes de secours pour la taille de la grille (Puissance 4 standard)
-        private const int NB_COLONNES = 7;
-        private const int NB_LIGNES = 6;
 
         internal static void Main(string[] args)
         {
+            if(GameManager.Game == null) throw new NullReferenceException(nameof(Game));
+
             int tourIndex = 0;
-            bool partieTerminee = false;
-            Game nouvellePartie = null!;
 
             // Abonnements aux événements
-            _gameMgr.GameStarted += OnGameStarted;
-            _gameMgr.TurnChanged += OnTurnChanged;
-            _gameMgr.MoveMade += OnMoveMade;
-            _gameMgr.GameEnded += (s, e) =>
-            {
-                partieTerminee = true;
-                string message = string.IsNullOrEmpty(e.Winner) ? "No winner (Draw)!" : $"{e.Winner} Wins!";
-                AfficherFin(nouvellePartie, message);
-            };
-            _gameMgr.EventManager.GameEventTriggered += OnGameEventTriggered;
+            GameManager.GameStarted += OnGameStarted;
+            GameManager.TurnChanged += OnTurnChanged;
+            GameManager.MoveMade += OnMoveMade;
+            GameManager.GameEventPlayed += OnGameEventPlayed;
 
             AfficherTitre();
 
             bool rejouer = true;
+
             while (rejouer)
             {
                 tourIndex = 0;
-                partieTerminee = false;
 
                 System.Console.WriteLine("\n[Mode Normal] Initialisation de la partie...");
                 (Player p1, Player p2) = SaisirMenu();
 
-                string[] playerNames = { p1.Name, p2.Name };
-                nouvellePartie = new Game(playerNames, true);
+                GameManager.StartGame([p1.Name, p2.Name], true);
 
-                _gameMgr.StartGame(nouvellePartie);
-
-                while (!partieTerminee)
+                while (GameManager.IsGameOver())
                 {
-                    Player joueurActuel = nouvellePartie.Players[tourIndex % 2];
-                    int colonne = ChoisirColonne(nouvellePartie, joueurActuel);
+                    GameManager.Game.CurrentPlayerName = GameManager.Game.Players[tourIndex % 2].Name;
+                    int colonne = ChoisirColonne();
 
                     try
                     {
-                        _gameMgr.PlayTurn(nouvellePartie, colonne);
+                        GameManager.PlayTurn(colonne);
+                        AfficherGrille();
                         tourIndex++;
                     }
                     catch (Exception ex)
@@ -81,6 +62,8 @@ namespace RPower.Console
                         System.Console.WriteLine($"Erreur : {ex.Message}");
                     }
                 }
+
+                AfficherFin(GameManager.Game.WinnerName);
 
                 rejouer = LireOuiNon("\nNew game?");
             }
@@ -108,7 +91,7 @@ namespace RPower.Console
             System.Threading.Thread.Sleep(500);
         }
 
-        private static void OnGameEventTriggered(object? sender, GameEventTriggeredEventArgs e)
+        private static void OnGameEventPlayed(object? sender, GameEventPlayedEventArgs e)
         {
             (string nom, string effet) = GetEventInfo(e.EventName);
 
@@ -117,8 +100,7 @@ namespace RPower.Console
             System.Console.WriteLine($" EVENT : {nom}");
             System.Console.ResetColor();
 
-            if (e.Player != null)
-                System.Console.WriteLine($"   Affected player : {e.Player.Name} ({CouleurLabel(e.Player.Color)})");
+            if (e.Player != null) System.Console.WriteLine($"   Affected player : {e.Player.Name} ({CouleurLabel(e.Player.Color)})");
 
             System.Console.WriteLine($"   Effet : {effet}");
             System.Console.WriteLine("Press Enter to continue...");
@@ -129,7 +111,7 @@ namespace RPower.Console
         {
             nameof(RatPassageEvent) => ("Rat Scurry", "A rat crosses the grid and ejects 1 to 3 random pawns."),
             nameof(SteamLeakEvent) => ("Steam Leak", "3 consecutive columns become inaccessible."),
-            nameof(InstableFloorEvent) => ("Unstable Floor", "A random column shakes: all its pawns move down one space (the bottom one is ejected)."),
+            nameof(UnstableFloorEvent) => ("Unstable Floor", "A random column shakes: all its pawns move down one space (the bottom one is ejected)."),
             nameof(StormEvent) => ("Storm", "An entire column is cleared."),
             nameof(TremblingHandEvent) => ("Trembling Hand", "The active player might drop their pawn in a column adjacent to the intended one."),
             nameof(AdrenalineEvent) => ("Adrenaline", "The player had two pawn"),
@@ -158,8 +140,7 @@ namespace RPower.Console
 
             if (choix == 2)
             {
-                string botName = BOT_NAMES[_rng.Next(BOT_NAMES.Length)];
-                p2 = new Player(botName, Color.YELLOW, true);
+                p2 = new Player("Bot", Color.YELLOW, true);
             }
             else
             {
@@ -175,48 +156,25 @@ namespace RPower.Console
             return new Player(nom, couleur, false);
         }
 
-        static int ChoisirColonne(Game game, Player joueur)
+        static int ChoisirColonne()
         {
-            if (joueur.IsBot)
-                return ChoisirColonnePourBot(game, joueur);
+            if (GameManager.Game == null) throw new NullReferenceException(nameof(Game));
+
+            if (GameManager.Game.Players[1].IsBot) return GameManager.BotManager.ChooseColumn(GameManager.Game.Grid, GameManager.Game.Players[1].Color);
 
             while (true)
             {
-                int col = LireEntier($"{joueur.Name}, choose a column (1-{NB_COLONNES})", 1, NB_COLONNES) - 1;
+                int col = LireEntier($"{GameManager.Game.Players[1].Name}, choose a column (1-{Grid.ROWS})", 1, Grid.COLUMNS) - 1;
 
-                // FIX: Appel de la méthode locale VerifierColonneBloquee
                 if (VerifierColonneBloquee(col))
                 {
                     System.Console.ForegroundColor = ConsoleColor.Magenta;
                     System.Console.WriteLine($"Column {col + 1} is blocked by steam! Choose another one.");
                     System.Console.ResetColor();
-                    continue;
                 }
-                if (!game.Grid.IsColumnFull(col))
-                    return col;
+                if (GameManager.Game.Grid.IsColumnFull(col)) return col;
                 System.Console.WriteLine("This column is full! Try another one.");
             }
-        }
-
-        static int ChoisirColonnePourBot(Game game, Player joueur)
-        {
-            int col = _gameMgr.BotManager.ChooseColumn(game.Grid, joueur.Color);
-
-            // FIX: Appel de la méthode locale VerifierColonneBloquee
-            if (VerifierColonneBloquee(col))
-            {
-                for (int i = 0; i < NB_COLONNES; i++)
-                {
-                    if (!VerifierColonneBloquee(i) && !game.Grid.IsColumnFull(i))
-                    {
-                        col = i;
-                        break;
-                    }
-                }
-            }
-            System.Console.WriteLine($"{joueur.Name} (Bot) chooses column {col + 1}.");
-            System.Threading.Thread.Sleep(1000);
-            return col;
         }
 
         static void AfficherGrille(Game game)
@@ -224,9 +182,8 @@ namespace RPower.Console
             Grid grille = game.Grid;
             System.Console.WriteLine();
 
-            for (int x = 0; x < NB_COLONNES; x++)
+            for (int x = 0; x < Grid.COLUMNS; x++)
             {
-                // FIX: Appel de la méthode locale VerifierColonneBloquee
                 if (VerifierColonneBloquee(x))
                 {
                     System.Console.ForegroundColor = ConsoleColor.Magenta;
@@ -240,10 +197,10 @@ namespace RPower.Console
             }
             System.Console.WriteLine("\n " + SEPARATEUR);
 
-            for (int y = NB_LIGNES - 1; y >= 0; y--)
+            for (int y = Grid.ROWS - 1; y >= 0; y--)
             {
                 System.Console.Write(" |");
-                for (int x = 0; x < NB_COLONNES; x++)
+                for (int x = 0; x < Grid.COLUMNS; x++)
                     AfficherCellule(game, grille, x, y);
                 System.Console.WriteLine("\n " + SEPARATEUR);
             }
@@ -264,7 +221,7 @@ namespace RPower.Console
                 Pawn? pion = grid.Pawns[x, y];
                 if (pion == null)
                 {
-                    if (grid.IsScarred(x, y))
+                    if (grid.ScarredPawns[x, y])
                     {
                         System.Console.ForegroundColor = ConsoleColor.Magenta;
                         System.Console.Write(PION_SCARRED);

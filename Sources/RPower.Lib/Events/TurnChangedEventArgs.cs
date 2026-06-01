@@ -1,4 +1,4 @@
-using RPower.Lib.Model;
+﻿using RPower.Lib.Model;
 
 namespace RPower.Lib.Events
 {

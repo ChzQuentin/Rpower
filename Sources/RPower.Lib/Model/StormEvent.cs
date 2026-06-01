@@ -8,7 +8,7 @@ namespace RPower.Lib.Model
         /// </summary>
         private static readonly Random random = new Random();
 
-        public StormEvent() : base(4, 12) { }
+        public StormEvent() : base("Storm", 12) {}
 
         public override void Execute(Game game)
         {
@@ -19,7 +19,7 @@ namespace RPower.Lib.Model
                 if (game.Grid.Pawns[targetColumn, row] != null)
                 {
                     game.Grid.Pawns[targetColumn, row] = null;
-                    game.Grid.SetScarred(targetColumn, row);
+                    game.Grid.ScarredPawns[targetColumn, row] = true;
                 }
             }
         }

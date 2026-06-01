@@ -8,11 +8,11 @@ namespace RPower.Lib.Model
         /// </summary>
         private static readonly Random random = new Random();
 
-        public TremblingHandEvent() : base(3, 15) { }
+        public TremblingHandEvent() : base("Trembling Hand", 15) {}
 
         public override void Execute(Game game)
         {
-            if (!game.LastMoveColumn.TryGetValue(game.Tour, out Move? lastMove)) return; // Si aucun coup n'a été joué ce tour, on ne fait rien
+            if (!game.Moves.TryGetValue(game.Tour, out Move? lastMove)) return; // Si aucun coup n'a été joué ce tour, on ne fait rien
             int originalColumn = lastMove.YAxis;
 
             // Ligne occupée la plus haute dans la colonne originale
@@ -57,7 +57,7 @@ namespace RPower.Lib.Model
                 destinationRow++;
 
             game.Grid.Pawns[targetColumn, destinationRow] = pawn;// Placer le pion dans la nouvelle colonne
-            game.LastMoveColumn[game.Tour] = new Move(lastMove.PlayerName, targetColumn);// Mettre à jour le coup joué pour refléter la nouvelle colonne
+            game.Moves[game.Tour] = new Move(lastMove.PlayerName, targetColumn);// Mettre à jour le coup joué pour refléter la nouvelle colonne
         }
     }
 }

@@ -27,8 +27,8 @@ namespace RPower.Lib.Model
         [DataMember(Name = "players", Order = 5)]
         public Player[] Players { get; private set; }
 
-        [DataMember(Name = "lastMoveColumn", Order = 6)]
-        public Dictionary<int, Move> LastMoveColumn { get; private set; }
+        [DataMember(Name = "moves", Order = 6)]
+        public Dictionary<int, Move> Moves { get; private set; }
 
         [DataMember(Name = "blockedColumns", Order = 7)]
         public Dictionary<int, int> BlockedColumns { get; private set; }
@@ -36,7 +36,7 @@ namespace RPower.Lib.Model
         public Game(string[] playerNames, bool isBot = false)
         {
             Grid = new Grid();
-            LastMoveColumn = new Dictionary<int, Move>();
+            Moves = new Dictionary<int, Move>();
             BlockedColumns = new Dictionary<int, int>();
             Players = new Player[2];
             Players[0] = new Player(playerNames[0], Color.RED, false);

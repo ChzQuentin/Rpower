@@ -15,30 +15,20 @@ namespace RPower.Lib.Model
         [DataMember(Name = "pawns", Order = 0)]
         public Pawn?[,] Pawns { get; set; }
 
-        [DataMember(Name = "scarredCells", Order = 1)]
-        private bool[,] scarredCells;
+        [DataMember(Name = "scarredPawns", Order = 1)]
+        public bool[,] ScarredPawns { get; set; }
 
         public Grid()
         {
             Pawns = new Pawn?[COLUMNS, ROWS];
-            scarredCells = new bool[COLUMNS, ROWS];
+            ScarredPawns = new bool[COLUMNS, ROWS];
         }
 
         [OnDeserializing]
         private void OnDeserializing(StreamingContext sc)
         {
             Pawns = new Pawn?[COLUMNS, ROWS];
-            scarredCells = new bool[COLUMNS, ROWS];
-        }
-
-        public bool IsScarred(int col, int row)
-        {
-            return scarredCells[col, row];
-        }
-
-        public void SetScarred(int col, int row)
-        {
-            scarredCells[col, row] = true;
+            ScarredPawns = new bool[COLUMNS, ROWS];
         }
 
         public bool IsColumnFull(int col)

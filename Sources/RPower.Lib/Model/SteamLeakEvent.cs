@@ -8,7 +8,7 @@ namespace RPower.Lib.Model
         /// </summary>
         private static readonly Random random = new Random();
 
-        public SteamLeakEvent() : base(5, 12) { }
+        public SteamLeakEvent() : base("Steam Leak", 12) {}
 
         public override void Execute(Game game)
         {
