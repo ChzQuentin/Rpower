@@ -2,6 +2,7 @@ using RPower.Lib.Events;
 using RPower.Lib.Manager;
 using RPower.Lib.Model;
 using System.Windows.Input;
+using Microsoft.Maui.Controls.Shapes;
 using GameGrid = RPower.Lib.Model.Grid;
 using ModelColor = RPower.Lib.Model.Color;
 
@@ -21,6 +22,9 @@ public partial class GamePage : ContentPage
     private bool _botPlaying = false;
     private ModelColor _botColor = ModelColor.YELLOW;
     private readonly bool[] _localBlocked = new bool[7];
+
+    // Matrice pour suivre l'état de la grille et savoir où ajouter un nouveau pion
+    private readonly string[,] _previousColors = new string[6, 7];
 
     // ── Propriétés bindables ─────────────────────────────────────────────────
 
@@ -116,107 +120,6 @@ public partial class GamePage : ContentPage
         Col6BlockedProperty
     };
 
-    // ── Cellules de la grille ────────────────────────────────────────────────
-
-    private static BindableProperty MakeCellProp(string name) =>
-        BindableProperty.Create(name, typeof(string), typeof(GamePage), "#0D2B6E");
-
-    public static readonly BindableProperty Cell00Property = MakeCellProp(nameof(Cell00));
-    public static readonly BindableProperty Cell01Property = MakeCellProp(nameof(Cell01));
-    public static readonly BindableProperty Cell02Property = MakeCellProp(nameof(Cell02));
-    public static readonly BindableProperty Cell03Property = MakeCellProp(nameof(Cell03));
-    public static readonly BindableProperty Cell04Property = MakeCellProp(nameof(Cell04));
-    public static readonly BindableProperty Cell05Property = MakeCellProp(nameof(Cell05));
-    public static readonly BindableProperty Cell06Property = MakeCellProp(nameof(Cell06));
-    public static readonly BindableProperty Cell10Property = MakeCellProp(nameof(Cell10));
-    public static readonly BindableProperty Cell11Property = MakeCellProp(nameof(Cell11));
-    public static readonly BindableProperty Cell12Property = MakeCellProp(nameof(Cell12));
-    public static readonly BindableProperty Cell13Property = MakeCellProp(nameof(Cell13));
-    public static readonly BindableProperty Cell14Property = MakeCellProp(nameof(Cell14));
-    public static readonly BindableProperty Cell15Property = MakeCellProp(nameof(Cell15));
-    public static readonly BindableProperty Cell16Property = MakeCellProp(nameof(Cell16));
-    public static readonly BindableProperty Cell20Property = MakeCellProp(nameof(Cell20));
-    public static readonly BindableProperty Cell21Property = MakeCellProp(nameof(Cell21));
-    public static readonly BindableProperty Cell22Property = MakeCellProp(nameof(Cell22));
-    public static readonly BindableProperty Cell23Property = MakeCellProp(nameof(Cell23));
-    public static readonly BindableProperty Cell24Property = MakeCellProp(nameof(Cell24));
-    public static readonly BindableProperty Cell25Property = MakeCellProp(nameof(Cell25));
-    public static readonly BindableProperty Cell26Property = MakeCellProp(nameof(Cell26));
-    public static readonly BindableProperty Cell30Property = MakeCellProp(nameof(Cell30));
-    public static readonly BindableProperty Cell31Property = MakeCellProp(nameof(Cell31));
-    public static readonly BindableProperty Cell32Property = MakeCellProp(nameof(Cell32));
-    public static readonly BindableProperty Cell33Property = MakeCellProp(nameof(Cell33));
-    public static readonly BindableProperty Cell34Property = MakeCellProp(nameof(Cell34));
-    public static readonly BindableProperty Cell35Property = MakeCellProp(nameof(Cell35));
-    public static readonly BindableProperty Cell36Property = MakeCellProp(nameof(Cell36));
-    public static readonly BindableProperty Cell40Property = MakeCellProp(nameof(Cell40));
-    public static readonly BindableProperty Cell41Property = MakeCellProp(nameof(Cell41));
-    public static readonly BindableProperty Cell42Property = MakeCellProp(nameof(Cell42));
-    public static readonly BindableProperty Cell43Property = MakeCellProp(nameof(Cell43));
-    public static readonly BindableProperty Cell44Property = MakeCellProp(nameof(Cell44));
-    public static readonly BindableProperty Cell45Property = MakeCellProp(nameof(Cell45));
-    public static readonly BindableProperty Cell46Property = MakeCellProp(nameof(Cell46));
-    public static readonly BindableProperty Cell50Property = MakeCellProp(nameof(Cell50));
-    public static readonly BindableProperty Cell51Property = MakeCellProp(nameof(Cell51));
-    public static readonly BindableProperty Cell52Property = MakeCellProp(nameof(Cell52));
-    public static readonly BindableProperty Cell53Property = MakeCellProp(nameof(Cell53));
-    public static readonly BindableProperty Cell54Property = MakeCellProp(nameof(Cell54));
-    public static readonly BindableProperty Cell55Property = MakeCellProp(nameof(Cell55));
-    public static readonly BindableProperty Cell56Property = MakeCellProp(nameof(Cell56));
-
-    public string Cell00 { get => (string)GetValue(Cell00Property); set => SetValue(Cell00Property, value); }
-    public string Cell01 { get => (string)GetValue(Cell01Property); set => SetValue(Cell01Property, value); }
-    public string Cell02 { get => (string)GetValue(Cell02Property); set => SetValue(Cell02Property, value); }
-    public string Cell03 { get => (string)GetValue(Cell03Property); set => SetValue(Cell03Property, value); }
-    public string Cell04 { get => (string)GetValue(Cell04Property); set => SetValue(Cell04Property, value); }
-    public string Cell05 { get => (string)GetValue(Cell05Property); set => SetValue(Cell05Property, value); }
-    public string Cell06 { get => (string)GetValue(Cell06Property); set => SetValue(Cell06Property, value); }
-    public string Cell10 { get => (string)GetValue(Cell10Property); set => SetValue(Cell10Property, value); }
-    public string Cell11 { get => (string)GetValue(Cell11Property); set => SetValue(Cell11Property, value); }
-    public string Cell12 { get => (string)GetValue(Cell12Property); set => SetValue(Cell12Property, value); }
-    public string Cell13 { get => (string)GetValue(Cell13Property); set => SetValue(Cell13Property, value); }
-    public string Cell14 { get => (string)GetValue(Cell14Property); set => SetValue(Cell14Property, value); }
-    public string Cell15 { get => (string)GetValue(Cell15Property); set => SetValue(Cell15Property, value); }
-    public string Cell16 { get => (string)GetValue(Cell16Property); set => SetValue(Cell16Property, value); }
-    public string Cell20 { get => (string)GetValue(Cell20Property); set => SetValue(Cell20Property, value); }
-    public string Cell21 { get => (string)GetValue(Cell21Property); set => SetValue(Cell21Property, value); }
-    public string Cell22 { get => (string)GetValue(Cell22Property); set => SetValue(Cell22Property, value); }
-    public string Cell23 { get => (string)GetValue(Cell23Property); set => SetValue(Cell23Property, value); }
-    public string Cell24 { get => (string)GetValue(Cell24Property); set => SetValue(Cell24Property, value); }
-    public string Cell25 { get => (string)GetValue(Cell25Property); set => SetValue(Cell25Property, value); }
-    public string Cell26 { get => (string)GetValue(Cell26Property); set => SetValue(Cell26Property, value); }
-    public string Cell30 { get => (string)GetValue(Cell30Property); set => SetValue(Cell30Property, value); }
-    public string Cell31 { get => (string)GetValue(Cell31Property); set => SetValue(Cell31Property, value); }
-    public string Cell32 { get => (string)GetValue(Cell32Property); set => SetValue(Cell32Property, value); }
-    public string Cell33 { get => (string)GetValue(Cell33Property); set => SetValue(Cell33Property, value); }
-    public string Cell34 { get => (string)GetValue(Cell34Property); set => SetValue(Cell34Property, value); }
-    public string Cell35 { get => (string)GetValue(Cell35Property); set => SetValue(Cell35Property, value); }
-    public string Cell36 { get => (string)GetValue(Cell36Property); set => SetValue(Cell36Property, value); }
-    public string Cell40 { get => (string)GetValue(Cell40Property); set => SetValue(Cell40Property, value); }
-    public string Cell41 { get => (string)GetValue(Cell41Property); set => SetValue(Cell41Property, value); }
-    public string Cell42 { get => (string)GetValue(Cell42Property); set => SetValue(Cell42Property, value); }
-    public string Cell43 { get => (string)GetValue(Cell43Property); set => SetValue(Cell43Property, value); }
-    public string Cell44 { get => (string)GetValue(Cell44Property); set => SetValue(Cell44Property, value); }
-    public string Cell45 { get => (string)GetValue(Cell45Property); set => SetValue(Cell45Property, value); }
-    public string Cell46 { get => (string)GetValue(Cell46Property); set => SetValue(Cell46Property, value); }
-    public string Cell50 { get => (string)GetValue(Cell50Property); set => SetValue(Cell50Property, value); }
-    public string Cell51 { get => (string)GetValue(Cell51Property); set => SetValue(Cell51Property, value); }
-    public string Cell52 { get => (string)GetValue(Cell52Property); set => SetValue(Cell52Property, value); }
-    public string Cell53 { get => (string)GetValue(Cell53Property); set => SetValue(Cell53Property, value); }
-    public string Cell54 { get => (string)GetValue(Cell54Property); set => SetValue(Cell54Property, value); }
-    public string Cell55 { get => (string)GetValue(Cell55Property); set => SetValue(Cell55Property, value); }
-    public string Cell56 { get => (string)GetValue(Cell56Property); set => SetValue(Cell56Property, value); }
-
-    private static readonly BindableProperty[,] _cellProperties = new BindableProperty[6, 7]
-    {
-        { Cell00Property, Cell01Property, Cell02Property, Cell03Property, Cell04Property, Cell05Property, Cell06Property },
-        { Cell10Property, Cell11Property, Cell12Property, Cell13Property, Cell14Property, Cell15Property, Cell16Property },
-        { Cell20Property, Cell21Property, Cell22Property, Cell23Property, Cell24Property, Cell25Property, Cell26Property },
-        { Cell30Property, Cell31Property, Cell32Property, Cell33Property, Cell34Property, Cell35Property, Cell36Property },
-        { Cell40Property, Cell41Property, Cell42Property, Cell43Property, Cell44Property, Cell45Property, Cell46Property },
-        { Cell50Property, Cell51Property, Cell52Property, Cell53Property, Cell54Property, Cell55Property, Cell56Property },
-    };
-
     // ── Commandes ────────────────────────────────────────────────────────────
 
     public static readonly BindableProperty DropCommandProperty =
@@ -254,7 +157,15 @@ public partial class GamePage : ContentPage
         DismissEventCommand = new Command(OnDismissEvent);
         DismissGameOverCommand = new Command(OnDismissGameOver);
 
+        InitializePreviousColors();
         AbonnerEvenements();
+    }
+
+    private void InitializePreviousColors()
+    {
+        for (int r = 0; r < 6; r++)
+            for (int c = 0; c < 7; c++)
+                _previousColors[r, c] = "#0D2B6E";
     }
 
     // ── Abonnements aux événements ───────────────────────────────────────────
@@ -313,11 +224,20 @@ public partial class GamePage : ContentPage
         IsEventOverlayVisible = true;
     }
 
-    // ── Synchronisation visuelle ─────────────────────────────────────────────
+    // ── Synchronisation visuelle & Animation de chute ────────────────────────
 
     private void SyncGrille()
     {
         if (_currentGame == null) return;
+
+        // Pour les événements globaux (comme le rat ou la tempête), on nettoie les anciens pions animés restants
+        // afin de reconstruire la grille proprement selon l'état réel du moteur de jeu
+        var elementsAEnlever = BoardGrid.Children.OfType<Border>().ToList();
+        foreach (var item in elementsAEnlever)
+        {
+            BoardGrid.Children.Remove(item);
+        }
+
         for (int col = 0; col < GameGrid.COLUMNS; col++)
         {
             for (int row = 0; row < GameGrid.ROWS; row++)
@@ -328,10 +248,74 @@ public partial class GamePage : ContentPage
                     couleur = _currentGame.Grid.IsScarred(col, row) ? "#660066" : "#0D2B6E";
                 else
                     couleur = pawn.Color == ModelColor.RED ? "#CC0000" : "#DDAA00";
+
                 int ligneVisuelle = (GameGrid.ROWS - 1) - row;
-                SetValue(_cellProperties[ligneVisuelle, col], couleur);
+
+                // Cas 1 : La case vient d'être jouée à l'instant -> On lance l'animation de chute
+                if (_previousColors[ligneVisuelle, col] == "#0D2B6E" && (couleur == "#CC0000" || couleur == "#DDAA00"))
+                {
+                    AnimerChutePion(ligneVisuelle, col, couleur);
+                }
+                // Cas 2 : La case contient déjà un pion fixe (chargement, événement, etc.)
+                else if (couleur != "#0D2B6E")
+                {
+                    CreerPionFixeImmediat(ligneVisuelle, col, couleur);
+                }
+
+                _previousColors[ligneVisuelle, col] = couleur;
             }
         }
+    }
+
+    private void CreerPionFixeImmediat(int row, int col, string colorHex)
+    {
+        var staticPawn = GenereVisuelPion(colorHex);
+        Microsoft.Maui.Controls.Grid.SetRow(staticPawn, row);
+        Microsoft.Maui.Controls.Grid.SetColumn(staticPawn, col);
+        BoardGrid.Children.Add(staticPawn);
+    }
+
+    private async void AnimerChutePion(int row, int col, string colorHex)
+    {
+        var fallingPawn = GenereVisuelPion(colorHex);
+
+        // Positionnement initial en haut de la grille (Ligne 0, Colonne cible)
+        Microsoft.Maui.Controls.Grid.SetRow(fallingPawn, 0);
+        Microsoft.Maui.Controls.Grid.SetColumn(fallingPawn, col);
+
+        // Hors-champ au-dessus du plateau
+        fallingPawn.TranslationY = -400;
+
+        // Ajout dans la grille (passe automatiquement devant les boutons transparents du XAML)
+        BoardGrid.Children.Add(fallingPawn);
+
+        // Calcul exact de la distance de chute (50px par cellule + RowSpacing de 6px)
+        double distanceParLigne = 50 + BoardGrid.RowSpacing;
+        double targetTranslationY = row * distanceParLigne;
+
+        // Lancement de la chute fluide avec un rebond réaliste en bas
+        await fallingPawn.TranslateTo(0, targetTranslationY, 400, Easing.BounceOut);
+
+        // MODIFICATION CRUCIALE : On change sa position Grid définitive au lieu de le détruire !
+        fallingPawn.TranslationY = 0; // On réinitialise la translation
+        Microsoft.Maui.Controls.Grid.SetRow(fallingPawn, row); // Et on le fixe sur sa ligne d'arrivée définitive
+    }
+
+    // Helper pour générer le visuel parfait d'un pion circulaire
+    private Border GenereVisuelPion(string colorHex)
+    {
+        return new Border
+        {
+            WidthRequest = 50,
+            HeightRequest = 50,
+            BackgroundColor = Microsoft.Maui.Graphics.Color.FromArgb(colorHex),
+            Stroke = Microsoft.Maui.Graphics.Color.FromArgb("#1E5FCC"),
+            StrokeThickness = 2,
+            StrokeShape = new RoundRectangle { CornerRadius = 30 },
+            InputTransparent = true, // Permet de cliquer à travers pour continuer à jouer
+            HorizontalOptions = LayoutOptions.Center,
+            VerticalOptions = LayoutOptions.Center
+        };
     }
 
     private void SyncColonnesBloquees()
@@ -456,9 +440,14 @@ public partial class GamePage : ContentPage
         IsGameOverVisible = false;
         IsEventOverlayVisible = false;
 
-        for (int r = 0; r < 6; r++)
-            for (int c = 0; c < 7; c++)
-                SetValue(_cellProperties[r, c], "#0D2B6E");
+        InitializePreviousColors();
+
+        // On nettoie complètement la grille des anciens pions Borders graphiques
+        var elementsAEnlever = BoardGrid.Children.OfType<Border>().ToList();
+        foreach (var item in elementsAEnlever)
+        {
+            BoardGrid.Children.Remove(item);
+        }
 
         for (int i = 0; i < GameGrid.COLUMNS; i++)
         {

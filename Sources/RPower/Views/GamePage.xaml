@@ -5,14 +5,14 @@
              Title="RPower"
              BackgroundImageSource="fondjeu.png">
 
-    <AbsoluteLayout>
+    <AbsoluteLayout x:Name="MainAbsoluteLayout">
 
         <Grid RowDefinitions="*,Auto"
           AbsoluteLayout.LayoutBounds="0,0,1,1"
           AbsoluteLayout.LayoutFlags="All">
 
-            <!-- Plateau centré -->
-            <Frame Grid.Row="0"
+            <Frame x:Name="BoardFrame"
+               Grid.Row="0"
                BackgroundColor="#CC0D2B6E"
                BorderColor="#1E5FCC"
                CornerRadius="12"
@@ -20,10 +20,12 @@
                HorizontalOptions="Center"
                VerticalOptions="Center">
 
-                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
+                <Grid x:Name="BoardGrid"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
                   ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
                   RowSpacing="6"
                   ColumnSpacing="6">
+
                     <Grid Grid.Row="0" Grid.Column="0" WidthRequest="50" HeightRequest="50">
                         <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell00}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="0"/>
                         <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col0Blocked}" InputTransparent="True">
@@ -410,12 +412,10 @@
                 </Grid>
             </Frame>
 
-            <!-- Boîtiers joueurs + bouton quitter en bas -->
             <Grid Grid.Row="1"
                   ColumnDefinitions="Auto,*,Auto,Auto"
                   Padding="0,6,0,0">
 
-                <!-- Boîtier J1 (bouton rouge) -->
                 <Border Grid.Column="0"
                         BackgroundColor="#6B5A3E"
                         Stroke="#4A3C2A"
@@ -458,7 +458,6 @@
                     </Grid>
                 </Border>
 
-                <!-- Bouton QUIT centré -->
                 <Button Grid.Column="2"
                         Text="QUIT"
                         FontFamily="Mosart"
@@ -473,7 +472,6 @@
                         HorizontalOptions="Center"
                         Clicked="OnQuitClicked"/>
 
-                <!-- Boîtier J2 (bouton jaune) -->
                 <Border Grid.Column="3"
                         BackgroundColor="#6B5A3E"
                         Stroke="#4A3C2A"
@@ -518,7 +516,6 @@
 
             </Grid>
 
-            <!-- Overlay de saisie des noms -->
             <Grid x:Name="NameInputOverlay"
                   Grid.RowSpan="2"
                   BackgroundColor="#CC000000"
@@ -578,7 +575,6 @@
 
         </Grid>
 
-        <!-- Overlay Event -->
         <Grid AbsoluteLayout.LayoutBounds="0,0,1,1"
               AbsoluteLayout.LayoutFlags="All"
               BackgroundColor="#CC000000"
@@ -613,7 +609,6 @@
             </VerticalStackLayout>
         </Grid>
 
-        <!-- Overlay Game Over -->
         <Grid AbsoluteLayout.LayoutBounds="0,0,1,1"
               AbsoluteLayout.LayoutFlags="All"
               BackgroundColor="#CC000000"
