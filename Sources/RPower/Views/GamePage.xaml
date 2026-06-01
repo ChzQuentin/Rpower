@@ -407,96 +407,110 @@
                             <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
                         </Border>
                     </Grid>
-
                 </Grid>
             </Frame>
 
-            <!-- Boîtiers joueurs en bas -->
+            <!-- Boîtiers joueurs + bouton quitter en bas -->
             <Grid Grid.Row="1"
-              ColumnDefinitions="Auto,*,Auto"
-              Padding="0,6,0,0">
+                  ColumnDefinitions="Auto,*,Auto,Auto"
+                  Padding="0,6,0,0">
 
                 <!-- Boîtier J1 (bouton rouge) -->
                 <Border Grid.Column="0"
-                    BackgroundColor="#6B5A3E"
-                    Stroke="#4A3C2A"
-                    StrokeThickness="3"
-                    Padding="8">
+                        BackgroundColor="#6B5A3E"
+                        Stroke="#4A3C2A"
+                        StrokeThickness="3"
+                        Padding="8">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="10,10,4,4"/>
                     </Border.StrokeShape>
                     <Grid RowDefinitions="Auto,Auto" RowSpacing="6">
                         <Border Grid.Row="0"
-                            BackgroundColor="#CC0000"
-                            Stroke="#8B0000"
-                            StrokeThickness="2"
-                            WidthRequest="18"
-                            HeightRequest="14"
-                            HorizontalOptions="Center">
+                                BackgroundColor="#CC0000"
+                                Stroke="#8B0000"
+                                StrokeThickness="2"
+                                WidthRequest="18"
+                                HeightRequest="14"
+                                HorizontalOptions="Center">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="3"/>
                             </Border.StrokeShape>
                         </Border>
                         <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="6">
                             <Border Grid.Column="0"
-                                BackgroundColor="#0A0A0A"
-                                Stroke="#2A2A2A"
-                                StrokeThickness="2"
-                                WidthRequest="160"
-                                HeightRequest="70">
+                                    BackgroundColor="#0A0A0A"
+                                    Stroke="#2A2A2A"
+                                    StrokeThickness="2"
+                                    WidthRequest="160"
+                                    HeightRequest="70">
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="4"/>
                                 </Border.StrokeShape>
                                 <Label Text="{Binding Player1Name}"
-                                   TextColor="White"
-                                   FontFamily="Mosart"
-                                   FontSize="14"
-                                   FontAttributes="Bold"
-                                   HorizontalOptions="Center"
-                                   VerticalOptions="Center"/>
+                                       TextColor="White"
+                                       FontFamily="Mosart"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
                             </Border>
                         </Grid>
                     </Grid>
                 </Border>
 
+                <!-- Bouton QUIT centré -->
+                <Button Grid.Column="2"
+                        Text="QUIT"
+                        FontFamily="Mosart"
+                        FontSize="14"
+                        BackgroundColor="Transparent"
+                        BorderColor="#A9A9A9"
+                        BorderWidth="1"
+                        TextColor="#A9A9A9"
+                        WidthRequest="100"
+                        HeightRequest="45"
+                        VerticalOptions="Center"
+                        HorizontalOptions="Center"
+                        Clicked="OnQuitClicked"/>
+
                 <!-- Boîtier J2 (bouton jaune) -->
-                <Border Grid.Column="2"
-                    BackgroundColor="#6B5A3E"
-                    Stroke="#4A3C2A"
-                    StrokeThickness="3"
-                    Padding="8">
+                <Border Grid.Column="3"
+                        BackgroundColor="#6B5A3E"
+                        Stroke="#4A3C2A"
+                        StrokeThickness="3"
+                        Padding="8">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="10,10,4,4"/>
                     </Border.StrokeShape>
                     <Grid RowDefinitions="Auto,Auto" RowSpacing="6">
                         <Border Grid.Row="0"
-                            BackgroundColor="#DDAA00"
-                            Stroke="#AA7700"
-                            StrokeThickness="2"
-                            WidthRequest="18"
-                            HeightRequest="14"
-                            HorizontalOptions="Center">
+                                BackgroundColor="#DDAA00"
+                                Stroke="#AA7700"
+                                StrokeThickness="2"
+                                WidthRequest="18"
+                                HeightRequest="14"
+                                HorizontalOptions="Center">
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="3"/>
                             </Border.StrokeShape>
                         </Border>
                         <Grid Grid.Row="1" ColumnDefinitions="Auto,*" ColumnSpacing="6">
                             <Border Grid.Column="1"
-                                BackgroundColor="#0A0A0A"
-                                Stroke="#2A2A2A"
-                                StrokeThickness="2"
-                                WidthRequest="160"
-                                HeightRequest="70">
+                                    BackgroundColor="#0A0A0A"
+                                    Stroke="#2A2A2A"
+                                    StrokeThickness="2"
+                                    WidthRequest="160"
+                                    HeightRequest="70">
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="4"/>
                                 </Border.StrokeShape>
                                 <Label Text="{Binding Player2Name}"
-                                   TextColor="White"
-                                   FontFamily="Mosart"
-                                   FontSize="14"
-                                   FontAttributes="Bold"
-                                   HorizontalOptions="Center"
-                                   VerticalOptions="Center"/>
+                                       TextColor="White"
+                                       FontFamily="Mosart"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
                             </Border>
                         </Grid>
                     </Grid>
@@ -506,102 +520,98 @@
 
             <!-- Overlay de saisie des noms -->
             <Grid x:Name="NameInputOverlay"
-              Grid.RowSpan="2"
-              BackgroundColor="#CC000000"
-              IsVisible="True">
+                  Grid.RowSpan="2"
+                  BackgroundColor="#CC000000"
+                  IsVisible="True">
                 <Border BackgroundColor="#1A1A1A"
-                    Stroke="#A9A9A9"
-                    StrokeThickness="1"
-                    Padding="24"
-                    HorizontalOptions="Center"
-                    VerticalOptions="Center"
-                    MinimumWidthRequest="280">
+                        Stroke="#A9A9A9"
+                        StrokeThickness="1"
+                        Padding="24"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        MinimumWidthRequest="280">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="12"/>
                     </Border.StrokeShape>
                     <VerticalStackLayout Spacing="14">
                         <Label Text="ENTER PLAYER NAMES"
-                           TextColor="White"
-                           FontFamily="Mosart"
-                           FontSize="18"
-                           FontAttributes="Bold"
-                           HorizontalOptions="Center"/>
-
+                               TextColor="White"
+                               FontFamily="Mosart"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"/>
                         <Label Text="Player 1 (RED)"
-                           TextColor="#CC0000"
-                           FontFamily="Mosart"
-                           FontSize="13"
-                           FontAttributes="Bold"/>
+                               TextColor="#CC0000"
+                               FontFamily="Mosart"
+                               FontSize="13"
+                               FontAttributes="Bold"/>
                         <Entry x:Name="Player1NameEntry"
-                           Placeholder="Player 1"
-                           PlaceholderColor="#888"
-                           TextColor="White"
-                           FontFamily="Mosart"
-                           BackgroundColor="#2A2A2A"
-                           Text="Player 1"/>
-
+                               Placeholder="Player 1"
+                               PlaceholderColor="#888"
+                               TextColor="White"
+                               FontFamily="Mosart"
+                               BackgroundColor="#2A2A2A"
+                               Text="Player 1"/>
                         <Label x:Name="Player2Label"
-                           Text="Player 2 (YELLOW)"
-                           TextColor="#DDAA00"
-                           FontFamily="Mosart"
-                           FontSize="13"
-                           FontAttributes="Bold"/>
+                               Text="Player 2 (YELLOW)"
+                               TextColor="#DDAA00"
+                               FontFamily="Mosart"
+                               FontSize="13"
+                               FontAttributes="Bold"/>
                         <Entry x:Name="Player2NameEntry"
-                           Placeholder="Player 2"
-                           PlaceholderColor="#888"
-                           TextColor="White"
-                           FontFamily="Mosart"
-                           BackgroundColor="#2A2A2A"
-                           Text="Player 2"/>
-
+                               Placeholder="Player 2"
+                               PlaceholderColor="#888"
+                               TextColor="White"
+                               FontFamily="Mosart"
+                               BackgroundColor="#2A2A2A"
+                               Text="Player 2"/>
                         <Button Text="START"
-                            BackgroundColor="#1E5FCC"
-                            TextColor="White"
-                            FontFamily="Mosart"
-                            FontAttributes="Bold"
-                            CornerRadius="8"
-                            Clicked="OnStartGameClicked"/>
+                                BackgroundColor="#1E5FCC"
+                                TextColor="White"
+                                FontFamily="Mosart"
+                                FontAttributes="Bold"
+                                CornerRadius="8"
+                                Clicked="OnStartGameClicked"/>
                     </VerticalStackLayout>
                 </Border>
             </Grid>
 
         </Grid>
 
-        <!-- Overlay Event : bloque le jeu jusqu'au clic "OK" -->
+        <!-- Overlay Event -->
         <Grid AbsoluteLayout.LayoutBounds="0,0,1,1"
-          AbsoluteLayout.LayoutFlags="All"
-          BackgroundColor="#CC000000"
-          IsVisible="{Binding IsEventOverlayVisible}">
+              AbsoluteLayout.LayoutFlags="All"
+              BackgroundColor="#CC000000"
+              IsVisible="{Binding IsEventOverlayVisible}">
             <VerticalStackLayout Spacing="24"
-                             HorizontalOptions="Center"
-                             VerticalOptions="Center"
-                             Padding="40,0">
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 Padding="40,0">
                 <Label Text="{Binding EventName}"
-                   TextColor="White"
-                   FontFamily="Mosart"
-                   FontSize="48"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center"
-                   HorizontalTextAlignment="Center"/>
+                       TextColor="White"
+                       FontFamily="Mosart"
+                       FontSize="48"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"/>
                 <Label Text="{Binding EventDescription}"
-                   TextColor="#CCCCCC"
-                   FontFamily="Mosart"
-                   FontSize="24"
-                   HorizontalOptions="Center"
-                   HorizontalTextAlignment="Center"/>
+                       TextColor="#CCCCCC"
+                       FontFamily="Mosart"
+                       FontSize="24"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"/>
                 <Button Text="OK"
-                    BackgroundColor="#1E5FCC"
-                    TextColor="White"
-                    FontFamily="Mosart"
-                    FontAttributes="Bold"
-                    FontSize="18"
-                    CornerRadius="8"
-                    WidthRequest="200"
-                    HorizontalOptions="Center"
-                    Command="{Binding DismissEventCommand}"/>
+                        BackgroundColor="#1E5FCC"
+                        TextColor="White"
+                        FontFamily="Mosart"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        CornerRadius="8"
+                        WidthRequest="200"
+                        HorizontalOptions="Center"
+                        Command="{Binding DismissEventCommand}"/>
             </VerticalStackLayout>
         </Grid>
-
 
         <!-- Overlay Game Over -->
         <Grid AbsoluteLayout.LayoutBounds="0,0,1,1"

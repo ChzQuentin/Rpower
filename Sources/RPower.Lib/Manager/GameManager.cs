@@ -132,7 +132,7 @@ namespace RPower.Lib.Manager
         private static void DecrementBlockedColumns(Game game)
         {
             List<int> keys = new List<int>(game.BlockedColumns.Keys);
-            foreach (int col in keys)
+            foreach (int col in keys)// On ne peut pas modifier un dictionnaire pendant l'itération, donc on itère sur une copie des clés
             {
                 game.BlockedColumns[col]--;
                 if (game.BlockedColumns[col] <= 0)

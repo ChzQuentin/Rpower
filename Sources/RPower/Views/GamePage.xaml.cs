@@ -3,7 +3,7 @@ using RPower.Lib.Manager;
 using RPower.Lib.Model;
 using System.Windows.Input;
 using GameGrid = RPower.Lib.Model.Grid;
-using ModelColor = RPower.Lib.Model.Color; // alias pour éviter ambiguïté avec Microsoft.Maui.Graphics.Color
+using ModelColor = RPower.Lib.Model.Color;
 
 namespace RPower.Views;
 
@@ -13,6 +13,7 @@ public partial class GamePage : ContentPage
     public string Mode { get; set; } = "HvH";
 
     private readonly GameManager _gameMgr = new GameManager();
+    private readonly PersistenceManager _persistence = new PersistenceManager();
     private Game? _currentGame;
 
     private bool _currentPlayerIsBot = false;
@@ -267,7 +268,7 @@ public partial class GamePage : ContentPage
         _gameMgr.EventManager.GameEventTriggered += OnGameEventTriggered;
     }
 
-    // ── Handlers (aucun accès direct au modèle ici) ──────────────────────────
+    // ── Handlers ────────────────────────────────────────────────────────────
 
     private void OnGameStarted(object? sender, GameStartedEventArgs e)
     {
@@ -369,7 +370,7 @@ public partial class GamePage : ContentPage
         IsGameOverVisible = false;
     }
 
-    private void TriggerBotSiNecessaire()
+    private async Task TriggerBotSiNecessaire()
     {
         if (_currentGame == null || _partieTerminee) return;
         if (IsEventOverlayVisible) return;
@@ -379,7 +380,9 @@ public partial class GamePage : ContentPage
         _botPlaying = true;
         try
         {
+            await Task.Delay(1500);
             int col = _gameMgr.BotManager.ChooseColumn(_currentGame.Grid, _botColor);
+
             if (_localBlocked[col])
             {
                 col = -1;
@@ -395,6 +398,40 @@ public partial class GamePage : ContentPage
         {
             _botPlaying = false;
         }
+    }
+
+    // ── Quitter et sauvegarder ───────────────────────────────────────────────
+
+    private async void OnQuitClicked(object sender, EventArgs e)
+    {
+        if (_currentGame == null || _partieTerminee)
+        {
+            await Shell.Current.GoToAsync("//MainPage");
+            return;
+        }
+
+        string action = await DisplayActionSheet(
+            "Save before quitting?",
+            "Cancel",
+            null,
+            "Slot 1", "Slot 2", "Slot 3", "Slot 4", "Slot 5");
+
+        if (action == "Cancel" || action == null) return;
+
+        int slot = action switch
+        {
+            "Slot 1" => 1,
+            "Slot 2" => 2,
+            "Slot 3" => 3,
+            "Slot 4" => 4,
+            "Slot 5" => 5,
+            _ => -1
+        };
+
+        if (slot == -1) return;
+
+        _persistence.SaveGame(slot, _currentGame);
+        await Shell.Current.GoToAsync("//MainPage");
     }
 
     // ── Démarrage de la partie ───────────────────────────────────────────────
