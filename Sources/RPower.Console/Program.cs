@@ -35,13 +35,9 @@ namespace RPower.Console
 
             ShowTitle();
 
-            bool playing = true;
-
-            while (playing)
+            while (WhatToDo())
             {
                 turnIndex = 0;
-
-                if(WhatToDo()) return;
 
                 if (GameManager.Game == null) throw new NullReferenceException(nameof(Game));
 
@@ -69,8 +65,6 @@ namespace RPower.Console
 
                 string message = string.IsNullOrEmpty(winnerName) ? "No winner (Draw)!" : $"{winnerName} Wins!\nAnd {loserName} loses...";
                 ShowEnd(message);
-
-                playing = ReadBoolChoice("\nNew game?");
             }
 
             System.Console.WriteLine("\nThanks for playing RPower!");
@@ -149,10 +143,10 @@ namespace RPower.Console
             else if (choice == 1)
             {
                 ShowMenu();
-                return false;
+                return true;
             }
 
-            return true;
+            return false;
         }
 
         static void ShowHistory()
@@ -211,7 +205,7 @@ namespace RPower.Console
             string p2 = "Bot";
             bool isBot = true;
 
-            if (choice == 1)
+            if(choice == 1)
             {
                 p2 = ReadString("Player 2 - enter your name");
                 isBot = false;
@@ -288,7 +282,7 @@ namespace RPower.Console
                     System.Console.WriteLine($"Column {col + 1} is blocked by steam! Choose another one.");
                     System.Console.ResetColor();
                 }
-                if(GameManager.Game.Grid.IsColumnFull(col)) return col;
+                if(!GameManager.Game.Grid.IsColumnFull(col)) return col;
                 System.Console.WriteLine("This column is full! Try another one.");
             }
         }
