@@ -154,7 +154,7 @@ namespace RPower.Console
             }
             else if (choice == 1)
             {
-                ShowMenu();
+                ShowGameMode();
                 return true;
             }
 
@@ -225,7 +225,7 @@ namespace RPower.Console
             System.Console.ReadLine();
         }
 
-        static void ShowMenu()
+        static void ShowGameMode()
         {
             System.Console.Clear();
             System.Console.WriteLine("=== Game Mode ===");
@@ -246,7 +246,7 @@ namespace RPower.Console
                 {
                     System.Console.WriteLine("\nNo saved game in this slot.");
                     System.Threading.Thread.Sleep(1250);
-                    ShowMenu();
+                    ShowGameMode();
                 }
                 else
                 {
