@@ -12,48 +12,28 @@ namespace RPower.Lib.Model
         public static readonly int ROWS = 6;
         public static readonly int COLUMNS = 7;
 
-        [DataMember(Name = "cells", Order = 0)]
-        private Pawn?[,] cells;
+        [DataMember(Name = "pawns", Order = 0)]
+        public Pawn?[,] Pawns { get; set; }
 
-        [DataMember(Name = "scarredCells", Order = 1)]
-        private bool[,] scarredCells;
+        [DataMember(Name = "scarredPawns", Order = 1)]
+        public bool[,] ScarredPawns { get; set; }
 
         public Grid()
         {
-            cells = new Pawn?[COLUMNS, ROWS];
-            scarredCells = new bool[COLUMNS, ROWS];
+            Pawns = new Pawn?[COLUMNS, ROWS];
+            ScarredPawns = new bool[COLUMNS, ROWS];
         }
 
         [OnDeserializing]
         private void OnDeserializing(StreamingContext sc)
         {
-            cells = new Pawn?[COLUMNS, ROWS];
-            scarredCells = new bool[COLUMNS, ROWS];
-        }
-
-        public Pawn? Get(int col, int row)
-        {
-            return cells[col, row];
-        }
-
-        public void Set(int col, int row, Pawn? pawn)
-        {
-            cells[col, row] = pawn;
-        }
-
-        public bool IsScarred(int col, int row)
-        {
-            return scarredCells[col, row];
-        }
-
-        public void SetScarred(int col, int row)
-        {
-            scarredCells[col, row] = true;
+            Pawns = new Pawn?[COLUMNS, ROWS];
+            ScarredPawns = new bool[COLUMNS, ROWS];
         }
 
         public bool IsColumnFull(int col)
         {
-            return cells[col, ROWS - 1] != null;
+            return Pawns[col, ROWS - 1] != null;
         }
 
         public bool IsGridFull()

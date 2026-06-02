@@ -12,7 +12,6 @@
 		<ProjectReference Include="..\RPower.Stub\RPower.Stub.csproj" />
 	</ItemGroup>
 
-	<!-- Le passe-droit pour ton projet de test est ici -->
 	<ItemGroup>
 		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
 			<_Parameter1>RPower.Test</_Parameter1>

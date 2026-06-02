@@ -27,23 +27,32 @@ namespace RPower.Lib.Model
         [DataMember(Name = "players", Order = 5)]
         public Player[] Players { get; private set; }
 
-        [DataMember(Name = "lastMoveColumn", Order = 6)]
-        public Dictionary<int, Move> LastMoveColumn { get; private set; }
+        [DataMember(Name = "moves", Order = 6)]
+        public Dictionary<int, Move> Moves { get; private set; }
 
         [DataMember(Name = "blockedColumns", Order = 7)]
-        public Dictionary<int, int> BlockedColumns { get; private set; }
+        public Dictionary<int, bool> BlockedColumns { get; private set; }
 
-        public Game(string[] playerNames, bool isBot = false)
+        public Game(string[] playerNames, bool isBot)
         {
             Grid = new Grid();
-            LastMoveColumn = new Dictionary<int, Move>();
-            BlockedColumns = new Dictionary<int, int>();
+
+            Moves = new Dictionary<int, Move>();
+
+            BlockedColumns = new Dictionary<int, bool>();
+            for(int i = 0; i < Grid.COLUMNS; i++)
+            {
+                BlockedColumns[i] = false;
+            }
+
             Players = new Player[2];
+
             Players[0] = new Player(playerNames[0], Color.RED, false);
-            Players[1] = new Player(
-                playerNames.Length > 1 ? playerNames[1] : "Player 2",
-                Color.YELLOW,
-                isBot);
+
+            Players[1] = new Player(playerNames[1], Color.YELLOW, isBot);
+
+            Tour = 0;
+
             CurrentPlayerName = Players[0].Name;
         }
     }

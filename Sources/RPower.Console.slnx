@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="RPower.Console/RPower.Console.csproj" />
   <Project Path="RPower.Lib/RPower.Lib.csproj" />
-  <Project Path="RPower.Stub/RPower.Stub.csproj" Id="e265f406-7a94-4200-8bdd-7c0f456e4650" />
-  <Project Path="RPower.Test/RPower.Test.csproj" Id="140c6208-229f-4273-b078-c777616ee65a" />
+  <Project Path="RPower.Stub/RPower.Stub.csproj" />
+  <Project Path="RPower.Test/RPower.Test.csproj" />
+  <Project Path="TestPersistance/TestPersistance.csproj" Id="acf4e896-f3fa-4fcd-943c-4b80fa05f592" />
 </Solution>
