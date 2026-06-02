@@ -1,140 +1,155 @@
+using RPower.Lib.Manager;
 using RPower.Lib.Model;
+using Xunit;
+using System.Collections.Generic;
 
-namespace RPower.Lib.Manager
+namespace RPower.Test
 {
-    public class BotManager : IBotManager
+    public class BotManagerTests
     {
-        private static readonly Random random = new Random();
+        private readonly BotManager _bot = new BotManager();
 
-        // Helper pour vérifier si une position est valide dans la grille
-        private static bool IsValidPosition(int col, int row)
+        [Fact]
+        public void ChooseColumn_GrilleVide_RetourneColonneValide()
         {
-            return col >= 0 && col < Grid.COLUMNS && row >= 0 && row < Grid.ROWS;
+            var grid = new Grid();
+            int col = _bot.ChooseColumn(grid, Color.RED);
+            Assert.True(col >= 0 && col < Grid.COLUMNS);
         }
 
-        public bool HasThreeInRow(Grid grid, Color botColor)
+        [Fact]
+        public void ChooseColumn_BotGagneEnUnCoup_ChoisitLaColonneGagnante()
         {
-            return CountMax(grid, botColor) >= 3;
+            var grid = new Grid();
+            // Alignement horizontal au sol (ligne 0) nécessitant la colonne 3 pour gagner (4 alignés)
+            grid.Pawns[0, 0] = new Pawn(Color.RED);
+            grid.Pawns[1, 0] = new Pawn(Color.RED);
+            grid.Pawns[2, 0] = new Pawn(Color.RED);
+            
+            Assert.Equal(3, _bot.ChooseColumn(grid, Color.RED));
         }
 
-        public bool OpponentHasThreeInRow(Grid grid, Color botColor)
+        [Fact]
+        public void ChooseColumn_AdversaireGagneEnUnCoup_BlockeLaMenace()
         {
-            Color opponentColor = botColor == Color.RED ? Color.YELLOW : Color.RED;
-            return CountMax(grid, opponentColor) >= 3;
+            var grid = new Grid();
+            // L'adversaire menace de gagner en colonne 3
+            grid.Pawns[0, 0] = new Pawn(Color.YELLOW);
+            grid.Pawns[1, 0] = new Pawn(Color.YELLOW);
+            grid.Pawns[2, 0] = new Pawn(Color.YELLOW);
+            
+            Assert.Equal(3, _bot.ChooseColumn(grid, Color.RED));
         }
 
-        public int ChooseColumn(Grid grid, Color botColor)
+        [Fact]
+        public void ChooseColumn_ToutesColonnesPleinesSaufUne_ChoisitCelleLibre()
         {
-            // 1. Coup gagnant
-            int? winningColumn = FindWinningColumn(grid, botColor);
-            if (winningColumn.HasValue) return winningColumn.Value;
-
-            // 2. Bloquer l'adversaire
-            Color opponentColor = botColor == Color.RED ? Color.YELLOW : Color.RED;
-            int? blockingColumn = FindWinningColumn(grid, opponentColor);
-            if (blockingColumn.HasValue) return blockingColumn.Value;
-
-            // 3. Colonne aléatoire disponible
-            List<int> available = new List<int>();
-            for (int col = 0; col < Grid.COLUMNS; col++)
-                if (!grid.IsColumnFull(col)) available.Add(col);
-
-            if (available.Count == 0) return 0;
-            return available[random.Next(available.Count)];
-        }
-
-        private static int CountMax(Grid grid, Color color)
-        {
-            int maxCount = 0;
-            int[] dc = { 1, 0, 1, 1 };
-            int[] dr = { 0, 1, 1, -1 };
-
-            for (int col = 0; col < Grid.COLUMNS; col++)
+            var grid = new Grid();
+            for (int c = 0; c < Grid.COLUMNS; c++)
             {
-                for (int row = 0; row < Grid.ROWS; row++)
+                if (c == 4) continue;
+                for (int r = 0; r < Grid.ROWS; r++) 
                 {
-                    for (int d = 0; d < 4; d++)
-                    {
-                        int count = 0;
-                        int c = col;
-                        int r = row;
-
-                        while (IsValidPosition(c, r))
-                        {
-                            Pawn? p = grid.Pawns[c, r];
-                            if (p != null && p.Color == color) count++;
-                            else break;
-
-                            c += dc[d];
-                            r += dr[d];
-                        }
-
-                        if (count > maxCount) maxCount = count;
-                    }
+                    grid.Pawns[c, r] = new Pawn(Color.RED);
                 }
             }
-
-            return maxCount;
+            Assert.Equal(4, _bot.ChooseColumn(grid, Color.YELLOW));
         }
 
-        private static int? FindWinningColumn(Grid grid, Color color)
+        [Fact]
+        public void ChooseColumn_VictoirePrioritaireSurBlocage()
         {
-            for (int col = 0; col < Grid.COLUMNS; col++)
-            {
-                if (grid.IsColumnFull(col)) continue;
-
-                int row = 0;
-                while (row < Grid.ROWS && grid.Pawns[col, row] != null) row++;
-
-                if (row >= Grid.ROWS) continue; // sécurité supplémentaire
-
-                grid.Pawns[col, row] = new Pawn(color);
-                bool wins = CheckAlignment(grid, col, row, 4, color);
-                grid.Pawns[col, row] = null;
-
-                if (wins) return col;
-            }
-
-            return null;
+            var grid = new Grid();
+            // Le Bot peut gagner en colonne 3 (ligne 0)
+            grid.Pawns[0, 0] = new Pawn(Color.RED);
+            grid.Pawns[1, 0] = new Pawn(Color.RED);
+            grid.Pawns[2, 0] = new Pawn(Color.RED);
+            
+            // L'adversaire peut AUSSI gagner en colonne 6 (ligne 0)
+            grid.Pawns[4, 0] = new Pawn(Color.YELLOW);
+            grid.Pawns[5, 0] = new Pawn(Color.YELLOW);
+            grid.Pawns[6, 0] = new Pawn(Color.YELLOW);
+            
+            // Le bot doit prioriser SA victoire (colonne 3) plutôt que le blocage (colonne 3 de l'adversaire ou autre)
+            Assert.Equal(3, _bot.ChooseColumn(grid, Color.RED));
         }
 
-        private static bool CheckAlignment(Grid grid, int col, int row, int required, Color color)
+        [Fact]
+        public void HasThreeInRow_TroisAlignésHorizontal_RetourneTrue()
         {
-            int[] dc = { 1, 0, 1, 1 };
-            int[] dr = { 0, 1, 1, -1 };
+            var grid = new Grid();
+            grid.Pawns[0, 0] = new Pawn(Color.RED);
+            grid.Pawns[1, 0] = new Pawn(Color.RED);
+            grid.Pawns[2, 0] = new Pawn(Color.RED);
+            
+            Assert.True(_bot.HasThreeInRow(grid, Color.RED));
+        }
 
-            for (int d = 0; d < 4; d++)
-            {
-                int count = 1; // on compte le pion actuel
+        [Fact]
+        public void HasThreeInRow_TroisAlignésVertical_RetourneTrue()
+        {
+            var grid = new Grid();
+            grid.Pawns[0, 0] = new Pawn(Color.RED);
+            grid.Pawns[0, 1] = new Pawn(Color.RED);
+            grid.Pawns[0, 2] = new Pawn(Color.RED);
+            
+            Assert.True(_bot.HasThreeInRow(grid, Color.RED));
+        }
 
-                // Vérifier dans la direction positive
-                int c = col + dc[d];
-                int r = row + dr[d];
-                while (IsValidPosition(c, r))
-                {
-                    Pawn? p = grid.Pawns[c, r];
-                    if (p != null && p.Color == color) count++;
-                    else break;
-                    c += dc[d];
-                    r += dr[d];
-                }
+        [Fact]
+        public void HasThreeInRow_DeuxSeulement_RetourneFalse()
+        {
+            var grid = new Grid();
+            grid.Pawns[0, 0] = new Pawn(Color.RED);
+            grid.Pawns[1, 0] = new Pawn(Color.RED);
+            
+            Assert.False(_bot.HasThreeInRow(grid, Color.RED));
+        }
 
-                // Vérifier dans la direction négative
-                c = col - dc[d];
-                r = row - dr[d];
-                while (IsValidPosition(c, r))
-                {
-                    Pawn? p = grid.Pawns[c, r];
-                    if (p != null && p.Color == color) count++;
-                    else break;
-                    c -= dc[d];
-                    r -= dr[d];
-                }
+        [Fact]
+        public void HasThreeInRow_GrilleVide_RetourneFalse()
+        {
+            var grid = new Grid();
+            Assert.False(_bot.HasThreeInRow(grid, Color.RED));
+        }
 
-                if (count >= required) return true;
-            }
+        [Fact]
+        public void HasThreeInRow_MauvaiseCouleur_RetourneFalse()
+        {
+            var grid = new Grid();
+            grid.Pawns[0, 0] = new Pawn(Color.YELLOW);
+            grid.Pawns[1, 0] = new Pawn(Color.YELLOW);
+            grid.Pawns[2, 0] = new Pawn(Color.YELLOW);
+            
+            Assert.False(_bot.HasThreeInRow(grid, Color.RED));
+        }
 
-            return false;
+        [Fact]
+        public void OpponentHasThreeInRow_AdversaireTroisAlignés_RetourneTrue()
+        {
+            var grid = new Grid();
+            grid.Pawns[0, 0] = new Pawn(Color.YELLOW);
+            grid.Pawns[1, 0] = new Pawn(Color.YELLOW);
+            grid.Pawns[2, 0] = new Pawn(Color.YELLOW);
+            
+            Assert.True(_bot.OpponentHasThreeInRow(grid, Color.RED));
+        }
+
+        [Fact]
+        public void OpponentHasThreeInRow_AdversaireDeux_RetourneFalse()
+        {
+            var grid = new Grid();
+            grid.Pawns[0, 0] = new Pawn(Color.YELLOW);
+            grid.Pawns[1, 0] = new Pawn(Color.YELLOW);
+            
+            Assert.False(_bot.OpponentHasThreeInRow(grid, Color.RED));
+        }
+
+        [Fact]
+        public void OpponentHasThreeInRow_GrilleVide_RetourneFalse()
+        {
+            var grid = new Grid();
+            Assert.False(_bot.OpponentHasThreeInRow(grid, Color.RED));
         }
     }
 }
