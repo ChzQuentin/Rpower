@@ -8,7 +8,7 @@ namespace RPower.Lib.Persistance
     internal interface ILoadManager
     {
         Game? LoadGame(int slot);
-        Game  ListeGames();
-        GameHistory GetPlayerRanking();
+        Game[]  ListGames();
+        GameHistory GetHistory();
     }
 }
