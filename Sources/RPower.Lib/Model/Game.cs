@@ -33,7 +33,7 @@ namespace RPower.Lib.Model
         [DataMember(Name = "blockedColumns", Order = 7)]
         public Dictionary<int, bool> BlockedColumns { get; private set; }
 
-        public Game(string[] playerNames, bool isBot = false)
+        public Game(string[] playerNames, bool isBot)
         {
             Grid = new Grid();
 

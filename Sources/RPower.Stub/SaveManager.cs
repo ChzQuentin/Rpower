@@ -1,6 +1,4 @@
-﻿using RPower.Lib.Events;
-using RPower.Lib.Manager;
-using RPower.Lib.Model;
+﻿using RPower.Lib.Model;
 using RPower.Lib.Persistance;
 
 namespace RPower.Stub
