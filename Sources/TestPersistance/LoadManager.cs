@@ -29,15 +29,12 @@ namespace RPower.Lib.Manager
                 Directory.CreateDirectory(SaveDirectory);
         }
 
-        public void SaveGame(int slot, Game game)
+        public Game LoadGame(int slot)
         {
-            EnsureDirectory();
-            game.Slot = slot;
             string path = SlotPath(slot);
 
-            using TextWriter tw = File.CreateText(path);
-            using XmlWriter writer = XmlWriter.Create(tw, XmlSettings);
-            GameSerializer.WriteObject(writer, game);
+            using Stream s = File.OpenRead(path);
+            return (GameSerializer.ReadObject(s) as Game)!;
         }
 
         public List<Game> ListGames()
@@ -55,39 +52,7 @@ namespace RPower.Lib.Manager
             return games;
         }
 
-        public void AddGameToHistory(string winner, string loser)
-        {
-            EnsureDirectory();
-            string path = HistoryPath();
-            GameHistory? history = null;
-
-            if (File.Exists(path))
-            {
-                using Stream s = File.OpenRead(path);
-                history = HistorySerializer.ReadObject(s) as GameHistory;
-            }
-
-            if (history == null)
-                history = new GameHistory(0, winner, loser);
-            else
-            {
-                for (int i = 0; i < GameHistory.HISTORY_SIZE; i++)
-                {
-                    if (history.WinnerNames[i] == null)
-                    {
-                        history.WinnerNames[i] = winner;
-                        history.LoserNames[i] = loser;
-                        break;
-                    }
-                }
-            }
-
-            using TextWriter tw = File.CreateText(path);
-            using XmlWriter writer = XmlWriter.Create(tw, XmlSettings);
-            HistorySerializer.WriteObject(writer, history);
-        }
-
-        public GameHistory? GetPlayerRanking()
+        public GameHistory[] LoadHistory()
         {
             string path = HistoryPath();
             if (!File.Exists(path)) return null;
