@@ -58,7 +58,7 @@ namespace RPower.Console
                     }
                     catch (Exception e)
                     {
-                        System.Console.WriteLine($"Erreur : {e.Message}");
+                        System.Console.WriteLine($"Error: {e.Message}");
                     }
                 }
 
@@ -79,7 +79,7 @@ namespace RPower.Console
         private static void OnGameStarted(object? sender, GameStartedEventArgs e)
         {
             System.Console.WriteLine("\nGame Started!");
-            System.Console.WriteLine("Press ENTER to start...");
+            System.Console.WriteLine("\nPress ENTER to start...");
             System.Console.ReadLine();
         }
 
@@ -98,17 +98,17 @@ namespace RPower.Console
 
         private static void OnGameEventPlayed(object? sender, GameEventPlayedEventArgs e)
         {
-            (string nom, string effet) = GetEventInfo(e.EventName);
+            (string nom, string effect) = GetEventInfo(e.EventName);
 
             System.Console.WriteLine();
             System.Console.ForegroundColor = ConsoleColor.Cyan;
-            System.Console.WriteLine($" EVENT : {nom}");
+            System.Console.WriteLine($" Event: {nom}");
             System.Console.ResetColor();
 
-            if (e.Player != null) System.Console.WriteLine($"   Affected player : {e.Player.Name} ({ColorLabel(e.Player.Color)})");
+            if (e.Player != null) System.Console.WriteLine($"   Affected player: {e.Player.Name} ({ColorLabel(e.Player.Color)})");
 
-            System.Console.WriteLine($"   Effet : {effet}");
-            System.Console.WriteLine("Press ENTER to continue...");
+            System.Console.WriteLine($"  Effect: {effect}");
+            System.Console.WriteLine("\nPress ENTER to continue...");
             System.Console.ReadLine();
         }
 
@@ -127,6 +127,7 @@ namespace RPower.Console
 
         static bool WhatToDo()
         {
+            System.Console.Clear();
             System.Console.WriteLine("=== Action ===");
             System.Console.WriteLine("1. Play Game");
             System.Console.WriteLine("2. View History");
@@ -156,6 +157,8 @@ namespace RPower.Console
 
         static void ShowHistory()
         {
+            System.Console.Clear();
+
             GameHistory[] gameHistory = LoadManager.LoadHistory();
 
             if (gameHistory == null || gameHistory.Length == 0)
@@ -168,18 +171,41 @@ namespace RPower.Console
 
             foreach (GameHistory history in gameHistory)
             {
-                System.Console.WriteLine($"Game #{history.Id} : winner : {history.WinnerName} ; loser : {history.LoserName}");
+                System.Console.WriteLine($"Game #{history.Id} : winner: {history.WinnerName} ; loser: {history.LoserName}");
             }
+
+            System.Console.WriteLine("\nPress ENTER to continue...");
+            System.Console.ReadLine();
         }
 
         static void ShowMenu()
         {
+            System.Console.Clear();
             System.Console.WriteLine("=== Game Mode ===");
             System.Console.WriteLine("1. Player against Player");
             System.Console.WriteLine("2. Player against Bot");
             System.Console.WriteLine("3. Load Game");
 
             int choice = ReadInt("Your choice", 1, 3);
+
+            if(choice == 3)
+            {
+                ShowGames();
+                int slot = ReadInt("Choose a game", 1, 5) - 1;
+
+                Game? game = LoadManager.LoadGame(slot);
+
+                if (game == null)
+                {
+                    System.Console.WriteLine("\nNo saved game in this slot.");
+                }
+                else
+                {
+                    GameManager.Game = game;
+                }
+
+                return;
+            }
 
             string p1 = ReadString("Player 1 - enter your name");
             string p2 = "Bot";
@@ -192,31 +218,17 @@ namespace RPower.Console
                 string[] players = { p1, p2 };
                 GameManager.Game = new Game(players, isBot);
             }
-            else if(choice == 2)
+            else
             {
                 string[] players = { p1, p2 };
                 GameManager.Game = new Game(players, isBot);
-            }
-            else
-            {
-                ShowGames();
-                int slot = ReadInt("Choose a game", 1, 5);
-
-                Game? game = LoadManager.LoadGame(slot);
-
-                if (game == null)
-                {
-                    System.Console.WriteLine("No saved game in this slot.");
-                }
-                else
-                {
-                    GameManager.Game = game;
-                }
             }
         }
 
         public static void ShowGames()
         {
+            System.Console.Clear();
+
             Game[] games = LoadManager.ListGames();
 
             if (games == null || games.Length == 0)
@@ -232,7 +244,7 @@ namespace RPower.Console
                 string player1 = game.Players.Length > 0 ? game.Players[0].Name : "Unknown";
                 string player2 = game.Players.Length > 1 ? game.Players[1].Name : "Unknown";
 
-                System.Console.WriteLine($"Slot: {game.Slot} ; Players: {player1} vs {player2} ; Turns: {game.Tour}");
+                System.Console.WriteLine($"Slot: {game.Slot + 1} ; Players: {player1} vs {player2} ; Turns: {game.Tour}");
             }
         }
 
@@ -357,7 +369,7 @@ namespace RPower.Console
             if (ReadBoolChoice("\nDo you want to see the moves history?"))
             {
                 System.Console.WriteLine("Replay unavailable. Sorry.");
-                System.Console.WriteLine("Press ENTER to continue...");
+                System.Console.WriteLine("\nPress ENTER to continue...");
                 System.Console.ReadLine();
             }
         }
@@ -375,6 +387,7 @@ namespace RPower.Console
             System.Console.WriteLine("╔══════════════════════════════╗");
             System.Console.WriteLine("║            RPOWER            ║");
             System.Console.WriteLine("╚══════════════════════════════╝\n");
+            System.Threading.Thread.Sleep(2000);
         }
 
         static void ShowRules()
