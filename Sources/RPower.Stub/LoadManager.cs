@@ -3,8 +3,6 @@ using RPower.Lib.Manager;
 using RPower.Lib.Model;
 using RPower.Lib.Persistance;
 
-
-
 namespace RPower.Stub
 {
     public class LoadManager : ILoadManager

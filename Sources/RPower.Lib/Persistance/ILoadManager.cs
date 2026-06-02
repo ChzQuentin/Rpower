@@ -5,7 +5,7 @@ using System.Text;
 
 namespace RPower.Lib.Persistance
 {
-    internal interface ILoadManager
+    public interface ILoadManager
     {
         Game? LoadGame(int slot);
         Game[]  ListGames();

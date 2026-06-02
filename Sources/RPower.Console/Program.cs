@@ -1,8 +1,9 @@
-﻿using System;
-using System.Diagnostics.CodeAnalysis;
+﻿using System.Diagnostics.CodeAnalysis;
 using RPower.Lib.Events;
 using RPower.Lib.Manager;
 using RPower.Lib.Model;
+using RPower.Lib.Persistance;
+using RPower.Stub;
 
 namespace RPower.Console
 {
@@ -19,7 +20,8 @@ namespace RPower.Console
         private const string SEPARATEUR = "+---+---+---+---+---+---+---+";
 
         public static GameManager GameManager = new GameManager();
-
+        public static ILoadManager LoadManager = new LoadManager();
+        public static ISaveManager SaveManager = new SaveManager();
 
         internal static void Main(string[] args)
         {
@@ -141,10 +143,12 @@ namespace RPower.Console
             else if (choice == 2)
             {
                 ShowHistory();
+                return WhatToDo();
             }
             else if (choice == 1)
             {
                 ShowMenu();
+                return false;
             }
 
             return true;
@@ -152,15 +156,23 @@ namespace RPower.Console
 
         static void ShowHistory()
         {
-            GameHistory gameHistory = GameManager.GetHistory();
+            GameHistory[] gameHistory = LoadManager.LoadHistory();
 
-            foreach(int id in gameHistory.Id)
+            if (gameHistory == null || gameHistory.Length == 0)
             {
+                System.Console.WriteLine("No history available.");
+                return;
+            }
 
+            System.Console.WriteLine("=== Game History ===");
+
+            foreach (GameHistory history in gameHistory)
+            {
+                System.Console.WriteLine($"Game #{history.Id} : winner : {history.WinnerName} ; loser : {history.LoserName}");
             }
         }
 
-        static (string, string, bool) ShowMenu()
+        static void ShowMenu()
         {
             System.Console.WriteLine("=== Game Mode ===");
             System.Console.WriteLine("1. Player against Player");
@@ -177,9 +189,51 @@ namespace RPower.Console
             {
                 p2 = ReadString("Player 2 - enter your name");
                 isBot = false;
+                string[] players = { p1, p2 };
+                GameManager.Game = new Game(players, isBot);
+            }
+            else if(choice == 2)
+            {
+                string[] players = { p1, p2 };
+                GameManager.Game = new Game(players, isBot);
+            }
+            else
+            {
+                ShowGames();
+                int slot = ReadInt("Choose a game", 1, 5);
+
+                Game? game = LoadManager.LoadGame(slot);
+
+                if (game == null)
+                {
+                    System.Console.WriteLine("No saved game in this slot.");
+                }
+                else
+                {
+                    GameManager.Game = game;
+                }
+            }
+        }
+
+        public static void ShowGames()
+        {
+            Game[] games = LoadManager.ListGames();
+
+            if (games == null || games.Length == 0)
+            {
+                System.Console.WriteLine("No saved games available.");
+                return;
             }
 
-            return (p1, p2, isBot);
+            System.Console.WriteLine("=== Saved Games ===");
+
+            foreach (Game game in games)
+            {
+                string player1 = game.Players.Length > 0 ? game.Players[0].Name : "Unknown";
+                string player2 = game.Players.Length > 1 ? game.Players[1].Name : "Unknown";
+
+                System.Console.WriteLine($"Slot: {game.Slot} ; Players: {player1} vs {player2} ; Turns: {game.Tour}");
+            }
         }
 
         static int ChooseColumnBot()

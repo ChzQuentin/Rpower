@@ -124,11 +124,5 @@ namespace RPower.Lib.Manager
             if (Game == null) throw new NullReferenceException(nameof(Game));
             return winManager.IsWinner(Game.Grid) || Game.Grid.IsGridFull();
         }
-
-        // Method to end the game, which can include saving the game state if desired. Currently, it simply returns whether the game should be saved.
-        public bool EndGame(bool saveGame)
-        {
-            return saveGame;
-        }
     }
 }
