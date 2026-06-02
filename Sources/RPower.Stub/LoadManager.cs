@@ -20,7 +20,7 @@ namespace RPower.Stub
 
         public GameHistory[] LoadHistory()
         {
-            GameHistory[] historyArray = new GameHistory[3];
+            GameHistory[] historyArray = new GameHistory[GameHistory.HISTORY_SIZE];
          
             historyArray[0] = new GameHistory(0, "M. Battache", "Bot");
             historyArray[1] = new GameHistory(1, "Bot", "M. Battache");
@@ -42,7 +42,7 @@ namespace RPower.Stub
             games[0] = game1;
 
             Player p1_game2 = new Player("Rayane", Color.RED, false);
-            Player p2_game2 = new Player("RPower", Color.YELLOW, false);
+            Player p2_game2 = new Player("Quentin", Color.YELLOW, false);
             string[] namesGame2 = new string[] { p1_game2.Name, p2_game2.Name };
             Game game2 = new Game(namesGame2, isBot: false);
             game2.Slot = 1;

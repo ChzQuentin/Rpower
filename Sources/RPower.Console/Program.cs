@@ -46,7 +46,6 @@ namespace RPower.Console
                 {
                     ShowGrid();
 
-                    GameManager.Game.CurrentPlayerName = GameManager.Game.Players[turnIndex % 2].Name;
                     col = PlayerChooseColumn();
 
                     //If the choice is -1, the player want to exit the party
@@ -99,21 +98,21 @@ namespace RPower.Console
         {
             System.Console.Clear();
             System.Console.WriteLine($"\nA move was made.");
-            System.Threading.Thread.Sleep(500);
+            System.Threading.Thread.Sleep(750);
         }
 
         private static void OnGameEventPlayed(object? sender, GameEventPlayedEventArgs e)
         {
-            (string nom, string effect) = GetEventInfo(e.EventName);
+            (string Name, string effect) = GetEventInfo(e.Name);
 
             System.Console.WriteLine();
             System.Console.ForegroundColor = ConsoleColor.Cyan;
-            System.Console.WriteLine($" Event: {nom}");
+            System.Console.WriteLine($"Event: {Name}");
             System.Console.ResetColor();
 
-            if (e.Player != null) System.Console.WriteLine($"   Affected player: {e.Player.Name} ({ColorLabel(e.Player.Color)})");
+            if (e.Player != null) System.Console.WriteLine($"Affected player: {e.Player.Name} ({ColorLabel(e.Player.Color)})");
 
-            System.Console.WriteLine($"  Effect: {effect}");
+            System.Console.WriteLine($"Effect: {effect}");
             System.Console.WriteLine("\nPress ENTER to continue...");
             System.Console.ReadLine();
         }
@@ -258,20 +257,19 @@ namespace RPower.Console
 
             string p1 = ReadStringChoice("Player 1 - enter your name");
             string p2 = "Bot";
+            string[] players = { p1, p2 };
             bool isBot = true;
 
             if(choice == 1)
             {
                 p2 = ReadStringChoice("Player 2 - enter your name");
                 isBot = false;
-                string[] players = { p1, p2 };
+                players = [p1, p2];
                 GameManager.Game = new Game(players, isBot);
+                return;
             }
-            else
-            {
-                string[] players = { p1, p2 };
-                GameManager.Game = new Game(players, isBot);
-            }
+
+            GameManager.Game = new Game(players, isBot);
         }
 
         public static void ShowGames()
@@ -316,7 +314,7 @@ namespace RPower.Console
                     }
                 }
             }
-            System.Console.WriteLine($"{GameManager.Game.Players[1]} chooses column {col + 1}.");
+            System.Console.WriteLine($"{GameManager.Game.Players[1].Name} chooses column {col + 1}.");
             System.Threading.Thread.Sleep(1250);
             return col;
         }

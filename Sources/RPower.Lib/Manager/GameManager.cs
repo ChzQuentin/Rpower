@@ -55,9 +55,6 @@ namespace RPower.Lib.Manager
         {
             Game = new Game(playerNames, isBot);
 
-            replayManager.Reset();
-            Game.Tour = 0;
-
             GameStarted?.Invoke(this, new GameStartedEventArgs(Game));
             TurnChanged?.Invoke(this, new TurnChangedEventArgs(Game.Players[0]));
         }
@@ -65,9 +62,6 @@ namespace RPower.Lib.Manager
         public void StartGame()
         {
             if (Game == null) throw new NullReferenceException(nameof(Game));
-
-            replayManager.Reset();
-            Game.Tour = 0;
 
             GameStarted?.Invoke(this, new GameStartedEventArgs(Game));
             TurnChanged?.Invoke(this, new TurnChangedEventArgs(Game.Players[0]));
@@ -78,25 +72,11 @@ namespace RPower.Lib.Manager
         {
             if (Game == null) throw new NullReferenceException(nameof(Game));
 
-            Player currentPlayer = Game.Players[Game.Tour % 2];
+            Player currentPlayer = (Game.Players[0].Name == Game.CurrentPlayerName) ? Game.Players[0] : Game.Players[1];
 
-            // Colonne hors limites ou bloquée : passe le tour
-            if (playerChoiceColumn < 0 || playerChoiceColumn >= Grid.COLUMNS
-                || Game.BlockedColumns.ContainsKey(playerChoiceColumn))
-            {
-                Game.Tour++;
-                Player nextPlayer = Game.Players[Game.Tour % 2];
-                Game.CurrentPlayerName = nextPlayer.Name;
-                TurnChanged?.Invoke(this, new TurnChangedEventArgs(nextPlayer));
-                return;
-            }
-
-            if (Game.Grid.IsColumnFull(playerChoiceColumn)) return;
-
-            // Placement du pion
+            // Pawn placement
             int destinationRow = 0;
-            while (destinationRow < Grid.ROWS && Game.Grid.Pawns[playerChoiceColumn, destinationRow] != null)
-                destinationRow++;
+            while(destinationRow < Grid.ROWS && Game.Grid.Pawns[playerChoiceColumn, destinationRow] != null) destinationRow++;
 
             Game.Grid.Pawns[playerChoiceColumn, destinationRow] = new Pawn(currentPlayer.Color);
 

@@ -51,6 +51,8 @@ namespace RPower.Lib.Model
 
             Players[1] = new Player(playerNames[1], Color.YELLOW, isBot);
 
+            Tour = 0;
+
             CurrentPlayerName = Players[0].Name;
         }
     }

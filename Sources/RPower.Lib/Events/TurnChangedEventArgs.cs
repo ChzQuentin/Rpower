@@ -11,9 +11,9 @@ namespace RPower.Lib.Events
         // The current player whose turn it is.
         public Player CurrentPlayer { get; }
         /// Initializes a new instance of the TurnChangedEventArgs class with the specified current player.
-        public TurnChangedEventArgs(Player currentPlayer)
+        public TurnChangedEventArgs(Player player)
         {
-            CurrentPlayer = currentPlayer;
+            CurrentPlayer = player;
         }
     }
 }
