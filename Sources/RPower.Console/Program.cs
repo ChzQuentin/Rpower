@@ -7,8 +7,7 @@ using RPower.Lib.Model;
 namespace RPower.Console
 {
     /// <summary>
-    /// Point d'entrée de l'application console RPower. Orchestration de la boucle de jeu, gestion des événements de
-    /// GameManager et des interactions utilisateur via la console.
+    /// Entry point for the RPower console application. Orchestration of the game loop, management of GameManager events and user interactions via the console.
     /// </summary>
     [ExcludeFromCodeCoverage]
     internal static class Program
@@ -23,17 +22,15 @@ namespace RPower.Console
 
         internal static void Main(string[] args)
         {
-            if(GameManager.Game == null) throw new NullReferenceException(nameof(Game));
-
             int tourIndex = 0;
 
-            // Abonnements aux événements
+            // Event subscirption
             GameManager.GameStarted += OnGameStarted;
             GameManager.TurnChanged += OnTurnChanged;
             GameManager.MoveMade += OnMoveMade;
             GameManager.GameEventPlayed += OnGameEventPlayed;
 
-            AfficherTitre();
+            ShowTitle();
 
             bool rejouer = true;
 
@@ -41,31 +38,38 @@ namespace RPower.Console
             {
                 tourIndex = 0;
 
-                System.Console.WriteLine("\n[Mode Normal] Initialisation de la partie...");
-                (Player p1, Player p2) = SaisirMenu();
+                (string p1, string p2, bool isBot) = GetMenu();
 
-                GameManager.StartGame([p1.Name, p2.Name], true);
+                GameManager.StartGame([p1, p2], isBot);
 
-                while (GameManager.IsGameOver())
+                if (GameManager.Game == null) throw new NullReferenceException(nameof(Game));
+
+                while (! GameManager.IsGameOver())
                 {
+                    ShowGrid();
                     GameManager.Game.CurrentPlayerName = GameManager.Game.Players[tourIndex % 2].Name;
-                    int colonne = ChoisirColonne();
+                    int colonne = ChooseColumn();
 
                     try
                     {
                         GameManager.PlayTurn(colonne);
-                        AfficherGrille();
                         tourIndex++;
                     }
-                    catch (Exception ex)
+                    catch (Exception e)
                     {
-                        System.Console.WriteLine($"Erreur : {ex.Message}");
+                        System.Console.WriteLine($"Erreur : {e.Message}");
                     }
                 }
 
-                AfficherFin(GameManager.Game.WinnerName);
+                string loserName = string.Empty;
+                string winnerName = GameManager.winManager.GetWinnerName(GameManager.Game);
+                foreach (Player p in GameManager.Game.Players) if (p.Name != winnerName) { loserName = p.Name; break; }
 
-                rejouer = LireOuiNon("\nNew game?");
+
+                string message = string.IsNullOrEmpty(winnerName) ? "No winner (Draw)!" : $"{winnerName} Wins!\nAnd {loserName} loses...";
+                ShowEnd(message);
+
+                rejouer = ReadBoolChoice("\nNew game?");
             }
 
             System.Console.WriteLine("\nThanks for playing RPower! See you soon!");
@@ -120,71 +124,82 @@ namespace RPower.Console
             _ => (eventName, "Unknown effect.")
         };
 
-        static (Player, Player) SaisirMenu()
+        static (string, string, bool) GetMenu()
         {
             System.Console.WriteLine("=== Game mode ===");
             System.Console.WriteLine("1. Player against Player");
             System.Console.WriteLine("2. Player against Bot");
             System.Console.WriteLine("3. Game rules");
 
-            int choix = LireEntier("Your choice", 1, 3);
+            int choix = ReadInt("Your choice", 1, 3);
 
             if (choix == 3)
             {
-                AfficherRegles();
-                return SaisirMenu();
+                ShowRules();
+                return GetMenu();
             }
 
-            Player p1 = CreerJoueur("Player 1", Color.RED);
-            Player p2;
+            string p1 = ReadString($"Player 1 - enter your name");
+            string p2 = "Bot";
+            bool isBot = true;
 
-            if (choix == 2)
+            if (choix == 1)
             {
-                p2 = new Player("Bot", Color.YELLOW, true);
-            }
-            else
-            {
-                p2 = CreerJoueur("Player 2", Color.YELLOW);
+                p2 = ReadString($"Player 2 - enter your name");
+                isBot = false;
             }
 
-            return (p1, p2);
+            return (p1, p2, isBot);
         }
 
-        static Player CreerJoueur(string etiquette, Color couleur)
+        static int ChooseColumnBot()
         {
-            string nom = LireChaine($"{etiquette} - enter your name");
-            return new Player(nom, couleur, false);
+            int col = GameManager.BotManager.ChooseColumn(GameManager.Game.Grid, GameManager.Game.Players[1].Color);
+
+            if (BlockedColumnVerification(col))
+            {
+                for (int i = 0; i < Grid.COLUMNS; i++)
+                {
+                    if (!BlockedColumnVerification(i) && !GameManager.Game.Grid.IsColumnFull(i))
+                    {
+                        col = i;
+                        break;
+                    }
+                }
+            }
+            System.Console.WriteLine($"{GameManager.Game.Players[1]} chooses column {col + 1}.");
+            System.Threading.Thread.Sleep(1000);
+            return col;
         }
 
-        static int ChoisirColonne()
+        static int ChooseColumn()
         {
-            if (GameManager.Game == null) throw new NullReferenceException(nameof(Game));
+            int col = 0;
 
-            if (GameManager.Game.Players[1].IsBot) return GameManager.BotManager.ChooseColumn(GameManager.Game.Grid, GameManager.Game.Players[1].Color);
+            if(GameManager.Game.Players[1].IsBot && GameManager.Game.CurrentPlayerName == GameManager.Game.Players[1].Name) col = ChooseColumnBot();
 
-            while (true)
+            while(true)
             {
-                int col = LireEntier($"{GameManager.Game.Players[1].Name}, choose a column (1-{Grid.ROWS})", 1, Grid.COLUMNS) - 1;
+                col = ReadInt($"{GameManager.Game.CurrentPlayerName}, choose a column (1-{Grid.ROWS})", 1, Grid.COLUMNS) - 1;
 
-                if (VerifierColonneBloquee(col))
+                if(BlockedColumnVerification(col))
                 {
                     System.Console.ForegroundColor = ConsoleColor.Magenta;
                     System.Console.WriteLine($"Column {col + 1} is blocked by steam! Choose another one.");
                     System.Console.ResetColor();
                 }
-                if (GameManager.Game.Grid.IsColumnFull(col)) return col;
+                if(GameManager.Game.Grid.IsColumnFull(col)) return col;
                 System.Console.WriteLine("This column is full! Try another one.");
             }
         }
 
-        static void AfficherGrille(Game game)
+        static void ShowGrid()
         {
-            Grid grille = game.Grid;
             System.Console.WriteLine();
 
-            for (int x = 0; x < Grid.COLUMNS; x++)
+            for(int x = 0; x < Grid.COLUMNS; x++)
             {
-                if (VerifierColonneBloquee(x))
+                if(BlockedColumnVerification(x))
                 {
                     System.Console.ForegroundColor = ConsoleColor.Magenta;
                     System.Console.Write($"  {x + 1} ");
@@ -197,19 +212,18 @@ namespace RPower.Console
             }
             System.Console.WriteLine("\n " + SEPARATEUR);
 
-            for (int y = Grid.ROWS - 1; y >= 0; y--)
+            for(int y = Grid.ROWS - 1; y >= 0; y--)
             {
                 System.Console.Write(" |");
                 for (int x = 0; x < Grid.COLUMNS; x++)
-                    AfficherCellule(game, grille, x, y);
+                    ShowCell(x, y);
                 System.Console.WriteLine("\n " + SEPARATEUR);
             }
         }
 
-        static void AfficherCellule(Game game, Grid grid, int x, int y)
+        static void ShowCell(int x, int y)
         {
-            // FIX: Appel de la méthode locale VerifierColonneBloquee
-            if (VerifierColonneBloquee(x))
+            if (BlockedColumnVerification(x))
             {
                 System.Console.ForegroundColor = ConsoleColor.Magenta;
                 System.Console.Write(" X ");
@@ -218,10 +232,10 @@ namespace RPower.Console
             }
             else
             {
-                Pawn? pion = grid.Pawns[x, y];
+                Pawn? pion = GameManager.Game.Grid.Pawns[x, y];
                 if (pion == null)
                 {
-                    if (grid.ScarredPawns[x, y])
+                    if (GameManager.Game.Grid.ScarredPawns[x, y])
                     {
                         System.Console.ForegroundColor = ConsoleColor.Magenta;
                         System.Console.Write(PION_SCARRED);
@@ -243,15 +257,15 @@ namespace RPower.Console
             }
         }
 
-        static void AfficherFin(Game game, string message)
+        static void ShowEnd(string message)
         {
             System.Console.Clear();
-            AfficherGrille(game);
+            ShowGrid();
             System.Console.WriteLine("\n" + new string('═', 30));
-            System.Console.WriteLine($"  {message}");
+            System.Console.WriteLine($" {message}");
             System.Console.WriteLine(new string('═', 30));
 
-            if (LireOuiNon("\nDo you want to see the moves history?"))
+            if (ReadBoolChoice("\nDo you want to see the moves history?"))
             {
                 System.Console.WriteLine("Replay unavailable with current signatures.");
                 System.Console.WriteLine("Press Enter to continue...");
@@ -259,19 +273,12 @@ namespace RPower.Console
             }
         }
 
-        /// <summary>
-        /// FIX: Méthode de secours pour centraliser la vérification des colonnes bloquées.
-        /// Si votre bibliothèque stocke cette information ailleurs (ex: _gameMgr.EventManager.IsBlocked(col)),
-        /// changez simplement le retour ci-dessous.
-        /// </summary>
-        private static bool VerifierColonneBloquee(int col)
+        private static bool BlockedColumnVerification(int col)
         {
-            // Par défaut renvoie false pour ne bloquer le jeu console à aucun moment.
-            // Si vous trouvez la propriété correspondante dans RPower.Lib, liez-la ici.
-            return false;
+            return GameManager.Game.BlockedColumns[col];
         }
 
-        static void AfficherTitre()
+        static void ShowTitle()
         {
             System.Console.Clear();
             System.Console.WriteLine("╔══════════════════════════════╗");
@@ -279,14 +286,118 @@ namespace RPower.Console
             System.Console.WriteLine("╚══════════════════════════════╝\n");
         }
 
-        static void AfficherRegles()
+        static void ShowRules()
         {
             System.Console.Clear();
+
             System.Console.WriteLine("# RPower — Game Rules\n");
+
+            System.Console.WriteLine("========================================");
+            System.Console.WriteLine("1. GENERAL RULES");
+            System.Console.WriteLine("========================================\n");
+
+            System.Console.WriteLine("RPower is inspired by Connect Four, with unique mechanics");
+            System.Console.WriteLine("designed to make each match more strategic and immersive.\n");
+
+            System.Console.WriteLine("Objective:");
+            System.Console.WriteLine("- Align 4 pawns of your color before your opponent.\n");
+
+            System.Console.WriteLine("Board:");
+            System.Console.WriteLine("- 6 rows × 7 columns.\n");
+
+            System.Console.WriteLine("Players:");
+            System.Console.WriteLine("- 2 players.\n");
+
+            System.Console.WriteLine("Pawns:");
+            System.Console.WriteLine("- 21 pawns per player.");
+            System.Console.WriteLine("- One player uses Iron Pawns, the other Copper Pawns.\n");
+
+            System.Console.WriteLine("A. Match Flow");
+            System.Console.WriteLine("- Players take turns.");
+            System.Console.WriteLine("- On their turn, a player chooses a column and inserts a pawn.");
+            System.Console.WriteLine("- The pawn falls to the lowest available position in that column.");
+            System.Console.WriteLine("- The turn then passes to the other player.\n");
+
+            System.Console.WriteLine("B. Important Rules");
+            System.Console.WriteLine("- Pawns can only be placed in non-full columns.");
+            System.Console.WriteLine("- Pawns never float: they always rest on the bottom");
+            System.Console.WriteLine("  of the board or on top of another pawn");
+            System.Console.WriteLine("  (unless modified by an event).");
+            System.Console.WriteLine("- A line of 4 pawns can be horizontal, vertical,");
+            System.Console.WriteLine("  or diagonal.\n");
+
+            System.Console.WriteLine("========================================");
+            System.Console.WriteLine("2. RANDOM EVENTS");
+            System.Console.WriteLine("========================================\n");
+
+            System.Console.WriteLine("To make every match unique, random events may occur.");
+            System.Console.WriteLine("- Chance per turn: 30%");
+            System.Console.WriteLine("- Events can affect the board, one player,");
+            System.Console.WriteLine("  or both players for a single turn.\n");
+
+            System.Console.WriteLine("A. Environmental Events");
+            System.Console.WriteLine("----------------------------------------");
+            System.Console.WriteLine("Rat Passage        (Weight: 14)");
+            System.Console.WriteLine("  A rat crosses the board and ejects");
+            System.Console.WriteLine("  1 to 3 random pawns.\n");
+
+            System.Console.WriteLine("Steam Leak         (Weight: 8)");
+            System.Console.WriteLine("  3 consecutive columns become unavailable.\n");
+
+            System.Console.WriteLine("Unstable Floor     (Weight: 8)");
+            System.Console.WriteLine("  A random column shakes.");
+            System.Console.WriteLine("  All pawns in that column move down by one cell,");
+            System.Console.WriteLine("  and the bottom pawn is ejected.\n");
+
+            System.Console.WriteLine("Storm              (Weight: 4)");
+            System.Console.WriteLine("  An entire column is emptied.\n");
+
+            System.Console.WriteLine("B. Player Events");
+            System.Console.WriteLine("----------------------------------------");
+            System.Console.WriteLine("Shaky Hand         (Weight: 8)");
+            System.Console.WriteLine("  The active player's pawn may land");
+            System.Console.WriteLine("  in a neighboring column instead.\n");
+
+            System.Console.WriteLine("Adrenaline         (Weight: 6)");
+            System.Console.WriteLine("  The player may place 2 pawns");
+            System.Console.WriteLine("  in the same column.\n");
+
+            System.Console.WriteLine("Panic              (Weight: 8)");
+            System.Console.WriteLine("  The player cannot place a pawn");
+            System.Console.WriteLine("  in the central columns.\n");
+
+            System.Console.WriteLine("Fatigue            (Weight: 6)");
+            System.Console.WriteLine("  The player skips their turn.\n");
+
+            System.Console.WriteLine("========================================");
+            System.Console.WriteLine("3. PAWN AND EVENT MANAGEMENT");
+            System.Console.WriteLine("========================================\n");
+
+            System.Console.WriteLine("- Events may move or destroy pawns.");
+            System.Console.WriteLine("- If an affected cell is empty, the event");
+            System.Console.WriteLine("  has no effect.");
+            System.Console.WriteLine("- Events do not instantly validate a winning line.");
+            System.Console.WriteLine("- Victory conditions are checked only after");
+            System.Console.WriteLine("  the player's entire turn has been completed.\n");
+
+            System.Console.WriteLine("========================================");
+            System.Console.WriteLine("4. END OF THE GAME");
+            System.Console.WriteLine("========================================\n");
+
+            System.Console.WriteLine("- A player wins by aligning 4 pawns.");
+            System.Console.WriteLine("- The winner receives one victory point.");
+            System.Console.WriteLine("- If the board becomes completely full,");
+            System.Console.WriteLine("  the match is considered a draw.");
+            System.Console.WriteLine("- A special event is then triggered to continue");
+            System.Console.WriteLine("  the game until a winner is determined.");
+            System.Console.WriteLine("- The losing player's character plays a defeat");
+            System.Console.WriteLine("  animation where the opponent neutralizes them.\n");
+
+            System.Console.WriteLine("Press ENTER to continue...");
             System.Console.ReadLine();
         }
 
-        private static int LireEntier(string message, int min, int max)
+        private static int ReadInt(string message, int min, int max)
         {
             while (true)
             {
@@ -297,7 +408,7 @@ namespace RPower.Console
             }
         }
 
-        private static string LireChaine(string message)
+        private static string ReadString(string message)
         {
             while (true)
             {
@@ -307,7 +418,7 @@ namespace RPower.Console
             }
         }
 
-        private static bool LireOuiNon(string message)
+        private static bool ReadBoolChoice(string message)
         {
             System.Console.Write($"{message} (y/n) : ");
             string? saisie = System.Console.ReadLine()?.ToLower();

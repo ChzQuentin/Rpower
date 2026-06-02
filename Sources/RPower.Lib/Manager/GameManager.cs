@@ -39,9 +39,6 @@ namespace RPower.Lib.Manager
         // Event triggered when a move is made, providing details about the move that was made.
         public event EventHandler<MoveMadeEventArgs>? MoveMade;
 
-        // Event triggered when the game ends, providing details about the winner and loser (if applicable).
-        public event EventHandler<GameEndedEventArgs>? GameEnded;
-
         // Event triggered when a game event is played (like a rat passage event).
         public event EventHandler<GameEventPlayedEventArgs>? GameEventPlayed;
 
@@ -87,7 +84,6 @@ namespace RPower.Lib.Manager
             if (playerChoiceColumn < 0 || playerChoiceColumn >= Grid.COLUMNS
                 || Game.BlockedColumns.ContainsKey(playerChoiceColumn))
             {
-                DecrementBlockedColumns();
                 Game.Tour++;
                 Player nextPlayer = Game.Players[Game.Tour % 2];
                 Game.CurrentPlayerName = nextPlayer.Name;
@@ -110,24 +106,12 @@ namespace RPower.Lib.Manager
 
             MoveMade?.Invoke(this, new MoveMadeEventArgs(move));
 
+            // If win, we exit
+            if (IsGameOver()) return;
+
             // Événement aléatoire
-            if (random.NextDouble() < EVENT_PROBABILITY)
-                eventManager.TryEvent(Game);
+            if (random.NextDouble() < EVENT_PROBABILITY) eventManager.TryEvent(Game);
 
-            // Vérification victoire
-            string winnerName = winManager.GetWinnerName(Game);
-            if (!string.IsNullOrEmpty(winnerName))
-            {
-                string loserName = string.Empty;
-                foreach (Player p in Game.Players)
-                    if (p.Name != winnerName) { loserName = p.Name; break; }
-
-                Game.WinnerName = winnerName;
-                GameEnded?.Invoke(this, new GameEndedEventArgs(winnerName, loserName));
-                return;
-            }
-
-            DecrementBlockedColumns();
             Game.Tour++;
             Player next = Game.Players[Game.Tour % 2];
             Game.CurrentPlayerName = next.Name;
@@ -145,20 +129,6 @@ namespace RPower.Lib.Manager
         public bool EndGame(bool saveGame)
         {
             return saveGame;
-        }
-
-        // Helper method to decrement the counters for blocked columns in the game. If a column's counter reaches zero or below, it is removed from the blocked columns.
-        private void DecrementBlockedColumns()
-        {
-            if (Game == null) throw new NullReferenceException(nameof(Game));
-
-            List<int> keys = new List<int>(Game.BlockedColumns.Keys);
-            foreach (int col in keys)// On ne peut pas modifier un dictionnaire pendant l'itération, donc on itère sur une copie des clés
-            {
-                Game.BlockedColumns[col]--;
-                if (Game.BlockedColumns[col] <= 0)
-                    Game.BlockedColumns.Remove(col);
-            }
         }
     }
 }
