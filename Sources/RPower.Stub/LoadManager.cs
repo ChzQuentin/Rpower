@@ -3,7 +3,6 @@ using RPower.Lib.Persistance;
 
 namespace RPower.Stub
 {
-
     public class LoadManager : ILoadManager
     {
         private Game[] games;
@@ -20,13 +19,13 @@ namespace RPower.Stub
 
         public GameHistory[] LoadHistory()
         {
-            GameHistory[] historyArray = new GameHistory[GameHistory.HISTORY_SIZE];
-         
-            historyArray[0] = new GameHistory(0, "M. Battache", "Bot");
-            historyArray[1] = new GameHistory(1, "Bot", "M. Battache");
-            historyArray[2] = new GameHistory(2, "Bot", "M. Battache");
+            GameHistory[] histories = new GameHistory[GameHistory.HISTORY_SIZE];
+
+            histories[0] = new GameHistory(0, "M. Battache", "Bot");
+            histories[1] = new GameHistory(1, "Bot", "M. Battache");
+            histories[2] = new GameHistory(2, "Bot", "M. Battache");
            
-            return historyArray;
+            return histories;
         }
 
         public LoadManager()
