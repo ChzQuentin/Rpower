@@ -11,7 +11,7 @@ namespace RPower.Stub
         {
             return;
         }
-        public void SaveHistory(GameHistory gameHistory)
+        public void SaveHistory(GameHistory[] gameHistory)
         {
             return;
         }

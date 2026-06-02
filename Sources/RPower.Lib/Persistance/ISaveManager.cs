@@ -13,6 +13,6 @@ namespace RPower.Lib.Persistance
     public interface ISaveManager
     {
         void SaveGame(int slot, Game game);
-        void SaveHistory(GameHistory gameHistory);
+        void SaveHistory(GameHistory[] gameHistory);
     }
 }

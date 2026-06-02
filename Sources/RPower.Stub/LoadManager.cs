@@ -11,10 +11,11 @@ namespace RPower.Stub
     {
         public Game LoadGame(int slot)
         {
-            Player p1 = new Player("MonsieurBattache", Color.RED, false);
-            Player p2 = new Player("RPowerIA", Color.YELLOW, true);
+            string player1 = "M. Battache";
+            string player2 = "Bot";
+            bool isBot = true;
 
-            Game game = new Game(4242, p1, p2);
+            Game game = new Game({player1, player2}, isBot);
 
             return game;
         }

@@ -9,6 +9,6 @@ namespace RPower.Lib.Persistance
     {
         Game? LoadGame(int slot);
         Game[]  ListGames();
-        GameHistory GetHistory();
+        GameHistory[] LoadHistory();
     }
 }
