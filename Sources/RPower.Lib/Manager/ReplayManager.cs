@@ -24,12 +24,5 @@ namespace RPower.Lib.Manager
                 Console.WriteLine($"Tour {i + 1} — {moves[i].PlayerName} : colonne {moves[i].YAxis + 1}");
             Console.WriteLine("==============");
         }
-
-        public void Reset()
-        {
-            recordedMoves.Clear();
-        }
-
-        public Move[] GetMoves() => recordedMoves.ToArray();
     }
 }

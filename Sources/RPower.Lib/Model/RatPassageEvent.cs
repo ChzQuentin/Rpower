@@ -8,7 +8,7 @@ namespace RPower.Lib.Model
         /// </summary>
         private static readonly Random random = new Random();
 
-        public RatPassageEvent() : base(7, 14) { }
+        public RatPassageEvent() : base("Rat Passage", 14) {}
 
         public override void Execute(Game game)
         {
@@ -22,10 +22,10 @@ namespace RPower.Lib.Model
                 int col = random.Next(0, Grid.COLUMNS);
                 int row = random.Next(0, Grid.ROWS);
 
-                if (game.Grid.Get(col, row) != null)
+                if (game.Grid.Pawns[col, row] != null)
                 {
-                    game.Grid.Set(col, row, null);
-                    game.Grid.SetScarred(col, row);
+                    game.Grid.Pawns[col, row] = null;
+                    game.Grid.ScarredPawns[col, row] = true;
                     pawnsEaten++;
                 }
                 attempts++;

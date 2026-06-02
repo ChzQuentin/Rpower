@@ -5,12 +5,10 @@ using System.Text;
 
 namespace RPower.Lib.Persistance
 {
-    internal interface ILoadManager
+    public interface ILoadManager
     {
         Game? LoadGame(int slot);
-        Game  ListeGames();
-        GameHistory GetPlayerRanking();
-        
-        
+       public  Game[]  ListGames();
+       public GameHistory[] LoadHistory();
     }
 }

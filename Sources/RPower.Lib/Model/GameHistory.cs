@@ -12,21 +12,19 @@ namespace RPower.Lib.Model
         public static readonly int HISTORY_SIZE = 50;
 
         [DataMember(Name = "id", Order = 0)]
-        public int Id { get; set; }
+        public int Id { get; private set; }
 
-        [DataMember(Name = "winnerNames", Order = 1)]
-        public string?[] WinnerNames { get; set; }
+        [DataMember(Name = "winnerName", Order = 1)]
+        public string WinnerName { get; private set; }
 
-        [DataMember(Name = "loserNames", Order = 2)]
-        public string?[] LoserNames { get; set; }
+        [DataMember(Name = "loserName", Order = 2)]
+        public string LoserName { get; private set; }
 
         public GameHistory(int id, string winner, string loser)
         {
             Id = id;
-            WinnerNames = new string?[HISTORY_SIZE];
-            LoserNames = new string?[HISTORY_SIZE];
-            WinnerNames[0] = winner;
-            LoserNames[0] = loser;
+            WinnerName = winner;
+            LoserName = loser;
         }
     }
 }
