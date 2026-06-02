@@ -28,7 +28,7 @@ namespace RPower.Lib.Manager
             new FatigueEvent()
         };
         // Event triggered when a game event is executed, providing details about the event and the affected player (if applicable).
-        public event EventHandler<GameEventTriggeredEventArgs>? GameEventTriggered;
+        public event EventHandler<GameEventPlayedEventArgs>? GameEventPlayed;
         // Attempts to trigger a random game event, either environmental or player-related, and executes its effects on the game state. Returns true if an event was successfully triggered.
         public bool TryEvent(Game game)
         {
@@ -39,8 +39,7 @@ namespace RPower.Lib.Manager
                 int index = random.Next(0, environmentalEvents.Count);
                 GameEvent selectedEvent = environmentalEvents[index];
                 selectedEvent.Execute(game);
-                GameEventTriggered?.Invoke(this,
-                    new GameEventTriggeredEventArgs(selectedEvent.GetType().Name, null));
+                GameEventPlayed?.Invoke(this, new GameEventPlayedEventArgs(selectedEvent.GetType().Name, null));
             }
             else
             {
@@ -52,8 +51,7 @@ namespace RPower.Lib.Manager
                     if (p.Name == game.CurrentPlayerName) { currentPlayer = p; break; }
 
                 selectedEvent.Execute(game);
-                GameEventTriggered?.Invoke(this,
-                    new GameEventTriggeredEventArgs(selectedEvent.GetType().Name, currentPlayer));
+                GameEventPlayed?.Invoke(this, new GameEventPlayedEventArgs(selectedEvent.GetType().Name, currentPlayer));
             }
 
             return true;

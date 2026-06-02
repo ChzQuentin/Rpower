@@ -4,7 +4,7 @@ using RPower.Lib.Model;
 
 namespace RPower.Lib.Manager
 {
-    public class PersistenceManager : ISaveManager, ILoadManager
+    public class SaveManager
     {
         private static readonly string SaveDirectory = "Saves";
 
@@ -38,14 +38,6 @@ namespace RPower.Lib.Manager
             using TextWriter tw = File.CreateText(path);
             using XmlWriter writer = XmlWriter.Create(tw, XmlSettings);
             GameSerializer.WriteObject(writer, game);
-        }
-
-        public Game LoadGame(int slot)
-        {
-            string path = SlotPath(slot);
-
-            using Stream s = File.OpenRead(path);
-            return (GameSerializer.ReadObject(s) as Game)!;
         }
 
         public List<Game> ListGames()
