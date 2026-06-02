@@ -65,15 +65,18 @@ namespace RPower.Console
                     {
                         System.Console.WriteLine($"Error: {e.Message}");
                     }
+
+                    if (GameManager.IsGameOver())
+                    {
+                        string loserName = string.Empty;
+                        string winnerName = GameManager.winManager.GetWinnerName(GameManager.Game);
+                        foreach (Player p in GameManager.Game.Players) if (p.Name != winnerName) { loserName = p.Name; break; }
+                        SaveHistory(winnerName, loserName);
+
+                        string message = string.IsNullOrEmpty(winnerName) ? "No winner (Draw)!" : $"{winnerName} Wins!\nAnd {loserName} loses...";
+                        ShowEnd(message);
+                    }
                 }
-
-                string loserName = string.Empty;
-                string winnerName = GameManager.winManager.GetWinnerName(GameManager.Game);
-                foreach (Player p in GameManager.Game.Players) if (p.Name != winnerName) { loserName = p.Name; break; }
-                SaveHistory(winnerName, loserName);
-
-                string message = string.IsNullOrEmpty(winnerName) ? "No winner (Draw)!" : $"{winnerName} Wins!\nAnd {loserName} loses...";
-                ShowEnd(message);
             }
 
             System.Console.WriteLine("\nThanks for playing RPower!");
@@ -186,11 +189,16 @@ namespace RPower.Console
                 }
                 gameHistories[id % 50] = new GameHistory(id, winner, loser);
                 SaveManager.SaveHistory(gameHistories);
-                return;
+            }
+            else
+            {
+                gameHistories = new GameHistory[] { new GameHistory(id, winner, loser) };
+                SaveManager.SaveHistory(gameHistories);
             }
 
-            gameHistories = new GameHistory[] {new GameHistory(id, winner, loser)};
-            SaveManager.SaveHistory(gameHistories);
+            System.Console.Clear();
+            System.Console.WriteLine("Game saved.");
+            System.Threading.Thread.Sleep(1250);
         }
 
         static void ShowHistory()
