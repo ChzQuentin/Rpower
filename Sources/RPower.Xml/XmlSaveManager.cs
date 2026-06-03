@@ -5,7 +5,7 @@ using RPower.Lib.Persistence;
 namespace RPower.Xml
 {
     /// <summary>
-    /// Persists game state and history to XML files using DataContractSerializer.
+    /// Persists game state and history to XML files in "AppData/Local/RPower/Saves" using DataContractSerializer.
     /// Save slots are stored as individual files: Game_1.xml, Game_2.xml.
     /// History is stored in a single History.xml file.
     /// </summary>
