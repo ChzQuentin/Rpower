@@ -4,8 +4,6 @@ namespace RPower.Lib.Manager
 {
     public class BotManager : IBotManager
     {
-        private static readonly Random random = new Random();
-
         // Helper to check if a position is valid in the grid
         private static bool IsValidPosition(int col, int row)
         {
@@ -40,7 +38,7 @@ namespace RPower.Lib.Manager
                 if (!grid.IsColumnFull(col)) available.Add(col);
 
             if (available.Count == 0) return 0;
-            return available[random.Next(available.Count)];
+            return available[Random.Shared.Next(available.Count)];
         }
 
         private static int CountMax(Grid grid, Color color)
