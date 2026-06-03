@@ -31,7 +31,7 @@ namespace RPower.Console
             GameManager.GameStarted += OnGameStarted;
             GameManager.TurnChanged += OnTurnChanged;
             GameManager.MoveMade += OnMoveMade;
-            GameManager.GameEventPlayed += OnGameEventPlayed;
+            GameManager.eventManager.GameEventPlayed += OnGameEventPlayed;
 
             ShowTitle();
 
@@ -117,7 +117,7 @@ namespace RPower.Console
             System.Console.ReadLine();
         }
 
-        private static (string nom, string effet) GetEventInfo(string eventName) => eventName switch
+        private static (string name, string effet) GetEventInfo(string eventName) => eventName switch
         {
             nameof(RatPassageEvent) => ("Rat Scurry", "A rat crosses the grid and ejects 1 to 3 random pawns."),
             nameof(SteamLeakEvent) => ("Steam Leak", "3 consecutive columns become inaccessible."),
@@ -217,7 +217,10 @@ namespace RPower.Console
 
             foreach (GameHistory history in gameHistories)
             {
-                System.Console.WriteLine($"Game #{history.Id + 1} : winner: {history.WinnerName} ; loser: {history.LoserName}");
+                if(history != null)
+                {
+                    System.Console.WriteLine($"Game #{history.Id + 1} : winner: {history.WinnerName} ; loser: {history.LoserName}");
+                }
             }
 
             System.Console.WriteLine("\nPress ENTER to continue...");
@@ -301,7 +304,7 @@ namespace RPower.Console
         {
             if (GameManager.Game == null) throw new NullReferenceException(nameof(Game));
 
-            int col = GameManager.BotManager.ChooseColumn(GameManager.Game.Grid, GameManager.Game.Players[1].Color);
+            int col = GameManager.botManager.ChooseColumn(GameManager.Game.Grid, GameManager.Game.Players[1].Color);
 
             if (BlockedColumnVerification(col))
             {
@@ -451,8 +454,6 @@ namespace RPower.Console
         static void ShowRules()
         {
             System.Console.Clear();
-
-            System.Console.WriteLine("# RPower — Game Rules\n");
 
             System.Console.WriteLine("╔══════════════════════════════╗");
             System.Console.WriteLine("║         GENERAL RULES        ║");

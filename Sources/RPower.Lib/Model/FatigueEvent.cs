@@ -1,5 +1,9 @@
 namespace RPower.Lib.Model
 {
+    /// <summary>
+    /// Game event that causes player fatigue, canceling the current move and effectively skipping the player's turn.
+    /// The pawn placed during the current turn is removed from the board.
+    /// </summary>
     public class FatigueEvent : GameEvent
     {
         public FatigueEvent() : base("Fatigue", 10) {}
@@ -10,7 +14,7 @@ namespace RPower.Lib.Model
             int col = lastMove.YAxis;
             if (col < 0 || col >= Grid.COLUMNS) return;
 
-            // Ligne occupée la plus haute = retire le pion posé ce tour
+            // Highest occupied line, remove the pawn placed this turn
             for (int row = Grid.ROWS - 1; row >= 0; row--)
             {
                 if (game.Grid.Pawns[col, row] != null)

@@ -4,7 +4,6 @@ namespace RPower.Lib.Model
 {
     /// <summary>
     /// Class representing the history of a game, including the winner and loser names, allowing for the storage of game results for future reference and analysis.
-    /// Classe représentant l'historique d'un jeu, y compris les noms du gagnant et du perdant, permettant le stockage des résultats de jeu pour référence future et analyse.
     /// </summary>
     [DataContract(Name = "gameHistory")]
     public class GameHistory
