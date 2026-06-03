@@ -4,18 +4,15 @@ namespace RPower.Lib.Model
     {
         /// <summary>
         /// Random instance used to determine the direction of the trembling hand effect, which can cause a player's last move to shift left or right on the grid, potentially altering the game state and strategy.
-        /// instance aléatoire utilisée pour déterminer la direction de l'effet de la main tremblante, qui peut faire déplacer le dernier coup d'un joueur vers la gauche ou la droite sur la grille, modifiant potentiellement l'état du jeu et la stratégie.
         /// </summary>
-        private static readonly Random random = new Random();
-
         public TremblingHandEvent() : base("Trembling Hand", 15) {}
 
         public override void Execute(Game game)
         {
-            if (!game.Moves.TryGetValue(game.Tour, out Move? lastMove)) return; // Si aucun coup n'a été joué ce tour, on ne fait rien
+            if (!game.Moves.TryGetValue(game.Tour, out Move? lastMove)) return; // If no move has been made this round, nothing is done
             int originalColumn = lastMove.YAxis;
 
-            // Ligne occupée la plus haute dans la colonne originale
+            // Highest occupied row in the original column
             int currentRow = -1;
             for (int row = Grid.ROWS - 1; row >= 0; row--)
             {
@@ -27,15 +24,15 @@ namespace RPower.Lib.Model
             }
             if (currentRow < 0) return;
 
-            Pawn? pawn = game.Grid.Pawns[originalColumn, currentRow];// Le pion qui a été joué
+            Pawn? pawn = game.Grid.Pawns[originalColumn, currentRow];// The pawn that was played
             if (pawn == null) return;
 
-            int offset = random.Next(0, 2) == 0 ? -1 : 1;
+            int offset = Random.Shared.Next(0, 2) == 0 ? -1 : 1;
             int targetColumn = originalColumn + offset;
 
             if (targetColumn < 0 || targetColumn >= Grid.COLUMNS || game.Grid.IsColumnFull(targetColumn))
             {
-                int startIndex = random.Next(0, Grid.COLUMNS);
+                int startIndex = Random.Shared.Next(0, Grid.COLUMNS);
                 bool found = false;
                 for (int i = 0; i < Grid.COLUMNS; i++)
                 {
@@ -47,17 +44,17 @@ namespace RPower.Lib.Model
                         break;
                     }
                 }
-                if (!found) return;// Si aucune colonne valide n'est trouvée, on ne fait rien
+                if (!found) return;// If no valid column is found, nothing is done
             }
 
-            game.Grid.Pawns[originalColumn, currentRow] = null;// Retirer le pion de sa position originale
+            game.Grid.Pawns[originalColumn, currentRow] = null;// Remove the pawn from its original position
 
             int destinationRow = 0;
-            while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null)// Trouver la première ligne vide dans la colonne cible
+            while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null)// Find the first empty row in the target column
                 destinationRow++;
 
-            game.Grid.Pawns[targetColumn, destinationRow] = pawn;// Placer le pion dans la nouvelle colonne
-            game.Moves[game.Tour] = new Move(lastMove.PlayerName, targetColumn);// Mettre à jour le coup joué pour refléter la nouvelle colonne
+            game.Grid.Pawns[targetColumn, destinationRow] = pawn;// Place the pawn in the new column
+            game.Moves[game.Tour] = new Move(lastMove.PlayerName, targetColumn);// Update the move played to reflect the new column
         }
     }
 }

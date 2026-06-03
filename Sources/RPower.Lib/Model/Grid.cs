@@ -4,7 +4,6 @@ namespace RPower.Lib.Model
 {
     /// <summary>
     /// Represents the game grid for Connect Four, managing the state of each cell and tracking scarred cells that cannot be used for future moves. Provides methods to get and set cell values, check if columns or the entire grid are full, and manage scarred cells.
-    /// Represente la grille de jeu pour Connect Four, gérant l'état de chaque cellule et suivant les cellules marquées comme "scarred" qui ne peuvent pas être utilisées pour les futurs coups. Fournit des méthodes pour obtenir et définir les valeurs des cellules, vérifier si les colonnes ou la grille entière sont pleines, et gérer les cellules scarred.
     /// </summary>
     [DataContract(Name = "grid")]
     public class Grid

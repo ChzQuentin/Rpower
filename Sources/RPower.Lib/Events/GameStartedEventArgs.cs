@@ -4,7 +4,6 @@ namespace RPower.Lib.Events
 {
     /// <summary>
     /// Event arguments for when a game has been loaded, containing the loaded game information.
-    /// Evenement d'arguments pour lorsqu'une partie a été chargée, contenant les informations sur la partie chargée.
     /// </summary>
     public class GameStartedEventArgs : EventArgs
     {

@@ -4,7 +4,6 @@ namespace RPower.Lib.Model
     {
         /// <summary>
         /// Event that causes the player to panic, forcing them to move their last placed pawn from the central column to a random non-central column if they placed it in the central column. This event adds an element of unpredictability and can disrupt the player's strategy if they rely on controlling the central column.
-        /// Evenement qui fait paniquer le joueur, le forçant à déplacer son dernier pion placé de la colonne centrale vers une colonne non centrale aléatoire s'il l'a placé dans la colonne centrale. Cet événement ajoute un élément d'imprévisibilité et peut perturber la stratégie du joueur s'il compte sur le contrôle de la colonne centrale.
         /// </summary>
         public PanicEvent() : base("Panic", 10) {}
 
@@ -16,7 +15,7 @@ namespace RPower.Lib.Model
 
             if (chosenColumn != centralColumn) return;
 
-            // Trouve la ligne occupée la plus haute dans la colonne centrale
+            // Find the highest occupied row in the center column
             int currentRow = -1;
             for (int row = Grid.ROWS - 1; row >= 0; row--)
             {
