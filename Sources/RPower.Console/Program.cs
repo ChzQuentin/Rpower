@@ -83,6 +83,7 @@ namespace RPower.Console
 
         private static void OnGameStarted(object? sender, GameStartedEventArgs e)
         {
+            System.Console.Clear();
             System.Console.WriteLine("\nGame Started!");
             System.Console.WriteLine("\nPress ENTER to start...");
             System.Console.ReadLine();
@@ -98,7 +99,7 @@ namespace RPower.Console
         {
             System.Console.Clear();
             System.Console.WriteLine($"\nA move was made.");
-            System.Threading.Thread.Sleep(750);
+            System.Threading.Thread.Sleep(500);
         }
 
         private static void OnGameEventPlayed(object? sender, GameEventPlayedEventArgs e)
@@ -154,6 +155,7 @@ namespace RPower.Console
             else if (choice == 1)
             {
                 ShowGameMode();
+                System.Console.Clear();
                 return true;
             }
 
@@ -249,13 +251,10 @@ namespace RPower.Console
                     System.Console.WriteLine("\nNo saved game in this slot.");
                     System.Threading.Thread.Sleep(1250);
                     ShowGameMode();
+                    return;
                 }
-                else
-                {
-                    GameManager.Game = game;
-                }
+                GameManager.Game = game;
                 return;
-
             }
 
             string p1 = ReadStringChoice("Player 1 - enter your name");
