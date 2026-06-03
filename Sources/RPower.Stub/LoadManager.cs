@@ -1,9 +1,9 @@
-﻿using RPower.Lib.Model;
-using RPower.Lib.Persistance;
+﻿using RPower.Lib.Models;
+using RPower.Lib.Persistence;
 
 namespace RPower.Stub
 {
-    public class LoadManager : ILoadManager
+    public class StubLoadManager : ILoadManager
     {
         private Game[] games;
 
@@ -28,7 +28,7 @@ namespace RPower.Stub
             return histories;
         }
 
-        public LoadManager()
+        public StubLoadManager()
         {
             games = new Game[5];
 

@@ -1,9 +1,9 @@
-﻿using RPower.Lib.Model;
-using RPower.Lib.Persistance;
+﻿using RPower.Lib.Models;
+using RPower.Lib.Persistence;
 
 namespace RPower.Stub
 {
-    public class SaveManager : ISaveManager
+    public class StubSaveManager : ISaveManager
     {
         public void SaveGame(int slot, Game game)
         {
