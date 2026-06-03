@@ -53,7 +53,7 @@ L’application a été pensée comme un projet évolutif :
 
 La CI/CD est gérée via GitLab.
 
-- [Wiki projet](https://codefirst.iut.uca.fr/gitlab/IUT_INF63/2026_1A_G12_MAUI/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/-/wikis/home)
+- [Wiki](https://codefirst.iut.uca.fr/gitlab/IUT_INF63/2026_1A_G12_MAUI/2026_1A_G2_DE-GOUYON_CHEZE_BRIKI/-/wikis/home)
 - [Documentation](https://codefirst.iut.uca.fr/kubernetes/axdegouyon/doc-2026-1a-g2-de-gouyon-cheze-briki/)
 - [SonarQube](https://codefirst.iut.uca.fr/sonarqube/dashboard?id=2026_1A_G2_DE-GOUYON_CHEZE_BRIKI)
 

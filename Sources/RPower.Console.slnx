@@ -3,5 +3,5 @@
   <Project Path="RPower.Lib/RPower.Lib.csproj" />
   <Project Path="RPower.Stub/RPower.Stub.csproj" />
   <Project Path="RPower.Test/RPower.Test.csproj" />
-  <Project Path="TestPersistance/TestPersistance.csproj" />
+  <Project Path="RPower.Xml/RPower.Xml.csproj" />
 </Solution>
