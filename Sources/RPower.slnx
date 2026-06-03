@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="RPower.Lib/RPower.Lib.csproj" />
+  <Project Path="RPower.Xml/RPower.Xml.csproj" />
   <Project Path="RPower/RPower.csproj" />
 </Solution>

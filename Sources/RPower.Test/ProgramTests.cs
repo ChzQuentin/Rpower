@@ -1,7 +1,7 @@
-﻿using System;
+﻿using RPower.Lib.EventArgs;
+using RPower.Lib.Managers;
+using RPower.Lib.Models;
 using Xunit;
-using RPower.Lib.Model;
-using RPower.Lib.Events;
 
 namespace RPower.Test
 {
