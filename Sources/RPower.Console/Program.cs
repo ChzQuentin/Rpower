@@ -31,7 +31,7 @@ namespace RPower.Console
             GameManager.GameStarted += OnGameStarted;
             GameManager.TurnChanged += OnTurnChanged;
             GameManager.MoveMade += OnMoveMade;
-            GameManager.GameEventPlayed += OnGameEventPlayed;
+            GameManager.eventManager.GameEventPlayed += OnGameEventPlayed;
 
             ShowTitle();
 
@@ -83,6 +83,7 @@ namespace RPower.Console
 
         private static void OnGameStarted(object? sender, GameStartedEventArgs e)
         {
+            System.Console.Clear();
             System.Console.WriteLine("\nGame Started!");
             System.Console.WriteLine("\nPress ENTER to start...");
             System.Console.ReadLine();
@@ -98,7 +99,7 @@ namespace RPower.Console
         {
             System.Console.Clear();
             System.Console.WriteLine($"\nA move was made.");
-            System.Threading.Thread.Sleep(750);
+            System.Threading.Thread.Sleep(500);
         }
 
         private static void OnGameEventPlayed(object? sender, GameEventPlayedEventArgs e)
@@ -117,7 +118,7 @@ namespace RPower.Console
             System.Console.ReadLine();
         }
 
-        private static (string nom, string effet) GetEventInfo(string eventName) => eventName switch
+        private static (string name, string effet) GetEventInfo(string eventName) => eventName switch
         {
             nameof(RatPassageEvent) => ("Rat Scurry", "A rat crosses the grid and ejects 1 to 3 random pawns."),
             nameof(SteamLeakEvent) => ("Steam Leak", "3 consecutive columns become inaccessible."),
@@ -154,6 +155,7 @@ namespace RPower.Console
             else if (choice == 1)
             {
                 ShowGameMode();
+                System.Console.Clear();
                 return true;
             }
 
@@ -217,7 +219,10 @@ namespace RPower.Console
 
             foreach (GameHistory history in gameHistories)
             {
-                System.Console.WriteLine($"Game #{history.Id + 1} : winner: {history.WinnerName} ; loser: {history.LoserName}");
+                if(history != null)
+                {
+                    System.Console.WriteLine($"Game #{history.Id + 1} : winner: {history.WinnerName} ; loser: {history.LoserName}");
+                }
             }
 
             System.Console.WriteLine("\nPress ENTER to continue...");
@@ -246,13 +251,10 @@ namespace RPower.Console
                     System.Console.WriteLine("\nNo saved game in this slot.");
                     System.Threading.Thread.Sleep(1250);
                     ShowGameMode();
+                    return;
                 }
-                else
-                {
-                    GameManager.Game = game;
-                }
+                GameManager.Game = game;
                 return;
-
             }
 
             string p1 = ReadStringChoice("Player 1 - enter your name");
@@ -301,7 +303,7 @@ namespace RPower.Console
         {
             if (GameManager.Game == null) throw new NullReferenceException(nameof(Game));
 
-            int col = GameManager.BotManager.ChooseColumn(GameManager.Game.Grid, GameManager.Game.Players[1].Color);
+            int col = GameManager.botManager.ChooseColumn(GameManager.Game.Grid, GameManager.Game.Players[1].Color);
 
             if (BlockedColumnVerification(col))
             {
@@ -451,8 +453,6 @@ namespace RPower.Console
         static void ShowRules()
         {
             System.Console.Clear();
-
-            System.Console.WriteLine("# RPower — Game Rules\n");
 
             System.Console.WriteLine("╔══════════════════════════════╗");
             System.Console.WriteLine("║         GENERAL RULES        ║");

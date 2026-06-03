@@ -5,27 +5,23 @@ namespace RPower.Lib.Manager
 {
     /// <summary>
     /// Manages the overall game flow, including starting and ending games, processing player turns, checking for win conditions, and coordinating interactions between different managers (win, replay, grid, bot, event).
-    /// Manage le flux global du jeu, y compris le démarrage et la fin des jeux, le traitement des tours des joueurs, la vérification des conditions de victoire et la coordination des interactions entre les différents gestionnaires (victoire, replay, grille, bot, événement).
     /// </summary>
     public class GameManager
     {
         // Probability of a random event occurring after a move is made (30% chance).
         public const float EVENT_PROBABILITY = 0.30f;
 
-        // Random instance for determining if a random event should occur after a move.
-        public static readonly Random random = new Random();
-
         // Managers for handling different aspects of the game.
-        public readonly WinManager winManager = new WinManager();
+        public readonly IWinManager winManager = new WinManager();
 
         // Manager for recording and replaying game moves and states.
-        public readonly ReplayManager replayManager = new ReplayManager();
+        public readonly IReplayManager replayManager = new ReplayManager();
 
         // Manager for handling bot decisions and strategies when playing against a bot opponent.
-        public readonly BotManager botManager = new BotManager();
+        public readonly IBotManager botManager = new BotManager();
 
         // Manager for handling random game events that can affect the players or the game state.
-        public readonly EventManager eventManager = new EventManager();
+        public readonly IEventManager eventManager = new EventManager();
 
         // The main game.
         public Game? Game;
@@ -38,18 +34,6 @@ namespace RPower.Lib.Manager
 
         // Event triggered when a move is made, providing details about the move that was made.
         public event EventHandler<MoveMadeEventArgs>? MoveMade;
-
-        // Event triggered when a game event is played (like a rat passage event).
-        public event EventHandler<GameEventPlayedEventArgs>? GameEventPlayed;
-
-        // Public properties to access the different managers for external use if needed.
-        public ReplayManager ReplayManager => replayManager;
-
-        // Public property to access the GridManager for external use if needed.
-        public BotManager BotManager => botManager;
-
-        // Public property to access the EventManager for external use if needed.
-        public EventManager EventManager => eventManager;
 
         public void StartGame(string[] playerNames, bool isBot)
         {
@@ -90,7 +74,7 @@ namespace RPower.Lib.Manager
             if (IsGameOver()) return;
 
             // Événement aléatoire
-            if (random.NextDouble() < EVENT_PROBABILITY) eventManager.TryEvent(Game);
+            if (Random.Shared.NextDouble() < EVENT_PROBABILITY) eventManager.TryEvent(Game);
 
             Game.Tour++;
             Player next = Game.Players[Game.Tour % 2];
