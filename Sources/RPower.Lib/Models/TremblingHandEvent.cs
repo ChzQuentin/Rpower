@@ -21,42 +21,49 @@ namespace RPower.Lib.Models
                     break;
                 }
             }
+
             if (currentRow < 0) return;
 
-            Pawn? pawn = game.Grid.Pawns[col, currentRow]; // The pawn that was played
+            Pawn? pawn = game.Grid.Pawns[col, currentRow];
             if (pawn == null) return;
 
+            ReplacePawn(game, col, currentRow, pawn);
+        }
+
+        private static void ReplacePawn(Game game, int col, int currentRow, Pawn pawn)
+        {
             int offset = Random.Shared.Next(0, 2) == 0 ? -1 : 1;
             int targetColumn = col + offset;
 
             if (targetColumn < 0 || targetColumn >= Grid.COLUMNS || game.Grid.IsColumnFull(targetColumn))
             {
-                int alternativeColumn = FindAlternativeColumn(game, col);
-                if (alternativeColumn == -1) return; // If no valid column is found, nothing is done
-                targetColumn = alternativeColumn;
+                int startIndex = Random.Shared.Next(0, Grid.COLUMNS);
+                bool found = false;
+
+                for (int i = 0; i < Grid.COLUMNS; i++)
+                {
+                    int candidate = (startIndex + i) % Grid.COLUMNS;
+                    if (candidate != col && !game.Grid.IsColumnFull(candidate))
+                    {
+                        targetColumn = candidate;
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found) return;
             }
 
-            game.Grid.Pawns[col, currentRow] = null; // Remove the pawn from its original position
+            game.Grid.Pawns[col, currentRow] = null;
 
             int destinationRow = 0;
-            while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null) destinationRow++;
+            while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null)
+                destinationRow++;
 
-            game.Grid.Pawns[targetColumn, destinationRow] = pawn; // Place the pawn in the new column
-            game.ChangeLastMove(new Move(game.Moves[game.Turn - 1].PlayerName, targetColumn)); // Update the last move played to reflect the new column
-        }
+            game.Grid.Pawns[targetColumn, destinationRow] = pawn;
 
-        private static int FindAlternativeColumn(Game game, int originalCol)
-        {
-            int startIndex = Random.Shared.Next(0, Grid.COLUMNS);
-            for (int i = 0; i < Grid.COLUMNS; i++)
-            {
-                int candidate = (startIndex + i) % Grid.COLUMNS;
-                if (candidate != originalCol && !game.Grid.IsColumnFull(candidate))
-                {
-                    return candidate;
-                }
-            }
-            return -1;
+            game.ChangeLastMove(new Move(game.Moves[game.Turn - 1].PlayerName, targetColumn)
+            );
         }
     }
 }

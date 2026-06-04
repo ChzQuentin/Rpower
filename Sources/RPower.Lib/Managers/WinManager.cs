@@ -41,8 +41,7 @@ namespace RPower.Lib.Managers
                 for (int row = 0; row < Grid.ROWS; row++)
                 {
                     Pawn? pawn = grid.Pawns[col, row];
-                    if (pawn != null && CheckAlignment(grid, col, row, 4, pawn.Color))
-                        return pawn.Color;
+                    if (pawn != null && CheckAlignment(grid, col, row, 4, pawn.Color)) return pawn.Color;
                 }
             }
             return null;

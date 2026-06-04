@@ -4,9 +4,6 @@ namespace RPower.Lib.Managers
 {
     public class BotManager : IBotManager
     {
-        private static readonly int[] Dc = { 1, 0, 1, 1 };
-        private static readonly int[] Dr = { 0, 1, 1, -1 };
-
         /// <summary>
         /// Helper to check if a position is valid in the grid
         /// </summary>
@@ -43,10 +40,7 @@ namespace RPower.Lib.Managers
             // Random column available
             List<int> available = new List<int>();
             for (int col = 0; col < Grid.COLUMNS; col++)
-            {
-                if (!grid.IsColumnFull(col))
-                    available.Add(col);
-            }
+                if (!grid.IsColumnFull(col)) available.Add(col);
 
             if (available.Count == 0) return 0;
             return available[Random.Shared.Next(available.Count)];
@@ -60,18 +54,19 @@ namespace RPower.Lib.Managers
             {
                 for (int row = 0; row < Grid.ROWS; row++)
                 {
-                    int currentMax = GetMaxFromPosition(grid, col, row, color);
-                    if (currentMax > maxCount)
-                        maxCount = currentMax;
+                    maxCount = Math.Max(maxCount, CountFromCell(grid, color, col, row));
                 }
             }
 
             return maxCount;
         }
 
-        private static int GetMaxFromPosition(Grid grid, int col, int row, Color color)
+        private static int CountFromCell(Grid grid, Color color, int col, int row)
         {
             int maxCount = 0;
+
+            int[] dc = { 1, 0, 1, 1 };
+            int[] dr = { 0, 1, 1, -1 };
 
             for (int d = 0; d < 4; d++)
             {
@@ -82,17 +77,14 @@ namespace RPower.Lib.Managers
                 while (IsValidPosition(c, r))
                 {
                     Pawn? p = grid.Pawns[c, r];
-                    if (p != null && p.Color == color)
-                        count++;
-                    else
-                        break;
+                    if (p == null || p.Color != color) break;
 
-                    c += Dc[d];
-                    r += Dr[d];
+                    count++;
+                    c += dc[d];
+                    r += dr[d];
                 }
 
-                if (count > maxCount)
-                    maxCount = count;
+                if (count > maxCount) maxCount = count;
             }
 
             return maxCount;
@@ -104,7 +96,9 @@ namespace RPower.Lib.Managers
             {
                 if (grid.IsColumnFull(col)) continue;
 
-                int row = GetFirstAvailableRow(grid, col);
+                int row = 0;
+                while (row < Grid.ROWS && grid.Pawns[col, row] != null) row++;
+
                 if (row >= Grid.ROWS) continue;
 
                 grid.Pawns[col, row] = new Pawn(color);
@@ -117,25 +111,14 @@ namespace RPower.Lib.Managers
             return null;
         }
 
-        private static int GetFirstAvailableRow(Grid grid, int col)
-        {
-            int row = 0;
-            while (row < Grid.ROWS && grid.Pawns[col, row] != null)
-                row++;
-            return row;
-        }
-
         private static bool CheckAlignment(Grid grid, int col, int row, int required, Color color)
         {
+            int[] dc = { 1, 0, 1, 1 };
+            int[] dr = { 0, 1, 1, -1 };
+
             for (int d = 0; d < 4; d++)
             {
-                int count = 1;
-
-                // Check in the positive direction
-                count = CheckDirection(grid, col + Dc[d], row + Dr[d], Dc[d], Dr[d], color, count);
-
-                // Check in the negative direction
-                count = CheckDirection(grid, col - Dc[d], row - Dr[d], -Dc[d], -Dr[d], color, count);
+                int count = 1 + CountDirection(grid, col, row, dc[d], dr[d], color) + CountDirection(grid, col, row, -dc[d], -dr[d], color);
 
                 if (count >= required) return true;
             }
@@ -143,22 +126,20 @@ namespace RPower.Lib.Managers
             return false;
         }
 
-        private static int CheckDirection(Grid grid, int startC, int startR, int stepC, int stepR, Color color, int currentCount)
+        private static int CountDirection(Grid grid, int col, int row, int dc, int dr, Color color)
         {
-            int c = startC;
-            int r = startR;
-            int count = currentCount;
+            int count = 0;
+            int c = col + dc;
+            int r = row + dr;
 
             while (IsValidPosition(c, r))
             {
                 Pawn? p = grid.Pawns[c, r];
-                if (p != null && p.Color == color)
-                    count++;
-                else
-                    break;
+                if (p == null || p.Color != color) break;
 
-                c += stepC;
-                r += stepR;
+                count++;
+                c += dc;
+                r += dr;
             }
 
             return count;

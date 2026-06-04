@@ -11,7 +11,7 @@ namespace RPower.Lib.Managers
         /// <summary>
         /// GameEvent alert with a system event.
         /// </summary>
-        public event EventHandler<GameEventPlayedEventArgs>? GameEventPlayed;
+        event EventHandler<GameEventPlayedEventArgs>? GameEventPlayed;
 
         /// <summary>
         /// Used to attempt to trigger a random event in the game, based on certain conditions or probabilities. Returns true if an event was raised, otherwise false.

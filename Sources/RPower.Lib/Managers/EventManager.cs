@@ -16,7 +16,7 @@ namespace RPower.Lib.Managers
         /// <summary>
         /// List of possible environmental events that can occur in the game.
         /// </summary>
-        private readonly List<GameEvent> environmentalEvents = new List<GameEvent>
+        private IReadOnlyList<GameEvent> environmentalEvents = new List<GameEvent>
         {
             new StormEvent(),
             new SteamLeakEvent(),
@@ -27,7 +27,7 @@ namespace RPower.Lib.Managers
         /// <summary>
         /// List of possible player events that can affect the current player in the game.
         /// </summary>
-        private readonly List<GameEvent> playerEvents = new List<GameEvent>
+        private IReadOnlyList<GameEvent> playerEvents = new List<GameEvent>
         {
             new PanicEvent(),
             new AdrenalineEvent(),
