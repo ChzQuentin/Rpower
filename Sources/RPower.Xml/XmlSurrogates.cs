@@ -43,7 +43,7 @@ namespace RPower.Xml
                 Turn = game.Turn,
                 CurrentPlayerName = game.CurrentPlayerName,
                 Players = game.Players,
-                Moves = game.Moves,
+                Moves = game.Moves.ToArray(),
                 BlockedColumns = game.BlockedColumns.Select(kv => new BlockedColumnEntry { Key = kv.Key, Value = kv.Value }).ToList()
             };
 
@@ -83,16 +83,16 @@ namespace RPower.Xml
             SetProp(game, nameof(Game.CurrentPlayerName), CurrentPlayerName);
             SetProp(game, nameof(Game.Grid), grid);
             SetProp(game, nameof(Game.Players), Players);
-            SetProp(game, nameof(Game.Moves), Moves);
             SetProp(game, nameof(Game.BlockedColumns), blockedColumns);
+            game.SetMoves(Moves);
 
             return game;
         }
 
-        private static void SetProp(object target, string propName, object? value)
+        private static void SetProp(Game game, string name, object? value)
         {
-            var prop = target.GetType().GetProperty(propName) ?? throw new InvalidOperationException(nameof(propName));
-            prop.SetValue(target, value);
+            var prop = game.GetType().GetProperty(name) ?? throw new InvalidOperationException(nameof(name));
+            prop.SetValue(game, value);
         }
     }
 

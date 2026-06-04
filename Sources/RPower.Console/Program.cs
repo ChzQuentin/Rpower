@@ -1,10 +1,12 @@
-﻿using System.Diagnostics.CodeAnalysis;
+﻿using RPower.Lib.EventArgs;
 using RPower.Lib.Managers;
-using RPower.Lib.EventArgs;
 using RPower.Lib.Models;
 using RPower.Lib.Persistence;
-using RPower.Xml;
 using RPower.Stub;
+using RPower.Xml;
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace RPower.Console
 {
@@ -26,8 +28,6 @@ namespace RPower.Console
 
         internal static void Main(string[] args)
         {
-            int turnIndex = 0;
-
             // Event subscription
             GameManager.GameStarted += OnGameStarted;
             GameManager.TurnChanged += OnTurnChanged;
@@ -38,10 +38,9 @@ namespace RPower.Console
 
             while (WhatToDo())
             {
-                turnIndex = 0;
                 int col = -1;
 
-                if (GameManager.Game == null) throw new NullReferenceException(nameof(Game));
+                if (GameManager.Game == null) throw new NullReferenceException(nameof(GameManager.Game));
 
                 while (! GameManager.IsGameOver())
                 {
@@ -56,15 +55,7 @@ namespace RPower.Console
                         break;
                     }
 
-                    try
-                    {
-                        GameManager.PlayTurn(col);
-                        turnIndex++;
-                    }
-                    catch (Exception e)
-                    {
-                        System.Console.WriteLine($"Error: {e.Message}");
-                    }
+                    GameManager.PlayTurn(col);
 
                     if(GameManager.IsGameOver())
                     {
@@ -77,7 +68,7 @@ namespace RPower.Console
                             SaveHistory(winnerName, loserName);
                         }
                         
-                        string message = string.IsNullOrEmpty(winnerName) ? "No winner (Draw)!" : $"{winnerName} Wins!\nAnd {loserName} loses...";
+                        string message = string.IsNullOrEmpty(winnerName) ? "No winner, it's a draw!" : $"{winnerName} Wins!\nAnd {loserName} loses...";
                         ShowEnd(message);
                     }
                 }
@@ -169,15 +160,14 @@ namespace RPower.Console
 
         public static void EndGame()
         {
-            if (GameManager.Game == null) throw new NullReferenceException(nameof(Game));
+            if (GameManager.Game == null) throw new NullReferenceException(nameof(GameManager.Game));
 
             System.Console.Clear();
-            System.Console.WriteLine("Do you want to save the game?");
-            if(ReadBoolChoice("Your choice"))
+            if(ReadBoolChoice("Do you want to save the game"))
             {
                 ShowGames();
                 System.Console.WriteLine();
-                int slot = ReadIntChoice("Where do you want to save game", 1, 5) - 1;
+                int slot = ReadIntChoice("Choose a game slot", 1, 5) - 1;
                 SaveManager.SaveGame(slot, GameManager.Game);
                 System.Console.WriteLine("Game saved.");
             }
@@ -186,20 +176,21 @@ namespace RPower.Console
         public static void SaveHistory(string winner, string loser)
         {
             int id = 0;
-            GameHistory[] gameHistories = LoadManager.LoadHistory();
+            GameHistory[]? gameHistories = LoadManager.LoadHistory();
 
             if (! (gameHistories == null || gameHistories.Length == 0))
             {
-                foreach (GameHistory history in gameHistories)
+                foreach(GameHistory history in gameHistories)
                 {
                     id++;
                 }
-                gameHistories[id % 50] = new GameHistory(id, winner, loser);
+                gameHistories[id % GameHistory.HISTORY_SIZE] = new GameHistory(id, winner, loser);
                 SaveManager.SaveHistory(gameHistories);
             }
             else
             {
-                gameHistories = new GameHistory[] { new GameHistory(id, winner, loser) };
+                gameHistories = new GameHistory[GameHistory.HISTORY_SIZE];
+                gameHistories[0] = new GameHistory(id, winner, loser);
                 SaveManager.SaveHistory(gameHistories);
             }
         }
@@ -208,7 +199,7 @@ namespace RPower.Console
         {
             System.Console.Clear();
 
-            GameHistory[] gameHistories = LoadManager.LoadHistory();
+            GameHistory[]? gameHistories = LoadManager.LoadHistory();
 
             if (gameHistories == null || gameHistories.Length == 0)
             {
@@ -223,7 +214,7 @@ namespace RPower.Console
             {
                 if(history != null)
                 {
-                    System.Console.WriteLine($"Game #{history.Id + 1} : winner: {history.WinnerName} ; loser: {history.LoserName}");
+                    System.Console.WriteLine($"Game #{history.Id + 1}:\t\tWinner: {history.WinnerName}\tLoser: {history.LoserName}");
                 }
             }
 
@@ -245,14 +236,14 @@ namespace RPower.Console
             {
                 ShowGames();
 
-                Game[] games = LoadManager.ListGames();
+                Game[]? games = LoadManager.ListGames();
                 if (games == null || games.Length == 0)
                 {
                     ShowGameMode();
                     return;
                 }
 
-                int slot = ReadIntChoice("Choose a game", 1, 5) - 1;
+                int slot = ReadIntChoice("Choose a game slot", 1, 5) - 1;
 
                 Game? game = LoadManager.LoadGame(slot);
 
@@ -263,32 +254,32 @@ namespace RPower.Console
                     ShowGameMode();
                     return;
                 }
-                GameManager.Game = game;
+                GameManager.StartGame(game);
                 return;
             }
 
-            string p1 = ReadString("Player 1 - enter your name");
-            string p2 = "Bot";
+            string p1 = ReadString("Player 1 - Enter your name");
+            string p2 = "RPowerBot";
             string[] players = { p1, p2 };
             bool isBot = true;
 
             if(choice == 1)
             {
-                p2 = ReadString("Player 2 - enter your name");
+                p2 = ReadString("Player 2 - Enter your name");
                 isBot = false;
                 players = [p1, p2];
-                GameManager.Game = new Game(players, isBot);
+                GameManager.StartGame(players, isBot);
                 return;
             }
 
-            GameManager.Game = new Game(players, isBot);
+            GameManager.StartGame(players, isBot);
         }
 
         public static void ShowGames()
         {
             System.Console.Clear();
 
-            Game[] games = LoadManager.ListGames();
+            Game[]? games = LoadManager.ListGames();
 
             if (games == null || games.Length == 0)
             {
@@ -305,13 +296,13 @@ namespace RPower.Console
                 string player1 = game.Players.Length > 0 ? game.Players[0].Name : "Unknown";
                 string player2 = game.Players.Length > 1 ? game.Players[1].Name : "Unknown";
 
-                System.Console.WriteLine($"Slot: {game.Slot + 1} ; Players: {player1} vs {player2} ; Turns: {game.Turn}");
+                System.Console.WriteLine($"Slot: {game.Slot + 1}\t\tPlayers: {player1} vs {player2}\tTurns: {game.Turn}");
             }
         }
 
         static int ChooseColumnBot()
         {
-            if (GameManager.Game == null) throw new NullReferenceException(nameof(Game));
+            if (GameManager.Game == null) throw new NullReferenceException(nameof(GameManager.Game));
 
             int col = GameManager.BotManager.ChooseColumn(GameManager.Game.Grid, GameManager.Game.Players[1].Color);
 
@@ -326,14 +317,14 @@ namespace RPower.Console
                     }
                 }
             }
-            System.Console.WriteLine($"{GameManager.Game.Players[1].Name} chooses column {col + 1}.");
+            System.Console.WriteLine($"\n{GameManager.Game.Players[1].Name} chooses column {col + 1}.");
             System.Threading.Thread.Sleep(1250);
             return col;
         }
 
         static int PlayerChooseColumn()
         {
-            if (GameManager.Game == null) throw new NullReferenceException(nameof(Game));
+            if (GameManager.Game == null) throw new NullReferenceException(nameof(GameManager.Game));
 
             int col = 0;
 
@@ -344,14 +335,14 @@ namespace RPower.Console
 
             while(true)
             {
-                col = ReadIntChoice($"{GameManager.Game.CurrentPlayerName}, choose a column ; Enter 0 to exit", 0, Grid.COLUMNS) - 1;
+                col = ReadIntChoice($"\nEnter 0 to exit game\n\n{GameManager.Game.CurrentPlayerName} choose a column", 0, Grid.COLUMNS) - 1;
 
                 if (col == -1) return col;
 
                 if(BlockedColumnVerification(col))
                 {
                     System.Console.ForegroundColor = ConsoleColor.Magenta;
-                    System.Console.WriteLine($"Column {col + 1} is blocked by steam! Choose another one.");
+                    System.Console.WriteLine($"Column {col + 1} is blocked! Try another one.");
                     System.Console.ResetColor();
                 }
                 if (!GameManager.Game.Grid.IsColumnFull(col))
@@ -359,7 +350,7 @@ namespace RPower.Console
                     return col;
                 }
 
-                System.Console.WriteLine("This column is full! Try another one.");
+                System.Console.WriteLine($"Column {col + 1} is full! Try another one.");
             }
         }
 
@@ -392,7 +383,7 @@ namespace RPower.Console
 
         static void ShowCell(int x, int y)
         {
-            if (GameManager.Game == null) throw new NullReferenceException(nameof(Game));
+            if (GameManager.Game == null) throw new NullReferenceException(nameof(GameManager.Game));
 
             if (BlockedColumnVerification(x))
             {
@@ -408,7 +399,7 @@ namespace RPower.Console
                 {
                     if (GameManager.Game.Grid.ScarredPawns[x, y])
                     {
-                        System.Console.ForegroundColor = ConsoleColor.Magenta;
+                        System.Console.ForegroundColor = ConsoleColor.DarkBlue;
                         System.Console.Write(PION_SCARRED);
                         System.Console.ResetColor();
                     }
@@ -430,7 +421,7 @@ namespace RPower.Console
 
         static void ShowEnd(string message)
         {
-            if (GameManager.Game == null) throw new NullReferenceException(nameof(Game));
+            if (GameManager.Game == null) throw new NullReferenceException(nameof(GameManager.Game));
 
             System.Console.Clear();
             ShowGrid();
@@ -439,9 +430,9 @@ namespace RPower.Console
             System.Console.WriteLine(message);
             System.Console.WriteLine("==============================");
 
-            if (ReadBoolChoice("\nDo you want to see the moves history?"))
+            if (ReadBoolChoice("\nDo you want to see the replay"))
             {
-                ReplayGame(GameManager.Game.Moves);
+                ReplayGame();
                 System.Console.WriteLine("\nPress ENTER to continue...");
                 System.Console.ReadLine();
             }
@@ -449,7 +440,7 @@ namespace RPower.Console
 
         private static bool BlockedColumnVerification(int col)
         {
-            if (GameManager.Game == null) throw new NullReferenceException(nameof(Game));
+            if (GameManager.Game == null) throw new NullReferenceException(nameof(GameManager.Game));
 
             return GameManager.Game.BlockedColumns[col];
         }
@@ -510,8 +501,7 @@ namespace RPower.Console
             System.Console.WriteLine("- Events can affect the board, one player,");
             System.Console.WriteLine("  or both players for a single turn.\n");
 
-            System.Console.WriteLine("Environmental Events");
-            System.Console.WriteLine("==============================");
+            System.Console.WriteLine("=== Environmental Events ===");
             System.Console.WriteLine("Rat Passage        (Weight: 14)");
             System.Console.WriteLine("  A rat crosses the board and ejects");
             System.Console.WriteLine("  1 to 3 random pawns.\n");
@@ -527,8 +517,7 @@ namespace RPower.Console
             System.Console.WriteLine("Storm              (Weight: 4)");
             System.Console.WriteLine("  An entire column is emptied.\n");
 
-            System.Console.WriteLine("Player Events");
-            System.Console.WriteLine("==============================");
+            System.Console.WriteLine("=== Player Events ===");
             System.Console.WriteLine("Shaky Hand         (Weight: 8)");
             System.Console.WriteLine("  The active player's pawn may land");
             System.Console.WriteLine("  in a neighboring column instead.\n");
@@ -572,30 +561,30 @@ namespace RPower.Console
             System.Console.ReadLine();
         }
 
-        private static void ReplayGame(Move[] moves)
+        private static void ReplayGame()
         {
+            if (GameManager.Game == null) throw new NullReferenceException(nameof(GameManager.Game));
+
             System.Console.Clear();
 
-            if (moves.Length == 0)
+            if (GameManager.Game.Moves.Count == 0)
             {
                 System.Console.WriteLine("No moves recorded.");
                 return;
             }
 
-            System.Console.WriteLine("\n=== Replay ===");
-            for (int i = 0; i < moves.Length; i++)
+            System.Console.WriteLine("\n=== Replay ===\n");
+            for (int i = 0; i < GameManager.Game.Moves.Count; i++)
             {
-                if(moves[i] != null) System.Console.WriteLine($"Tour {i + 1} — {moves[i].PlayerName} : colonne {moves[i].YAxis + 1}");
+                if(GameManager.Game.Moves[i] != null) System.Console.WriteLine($"Turn {i + 1}\t\tPlayer: {GameManager.Game.Moves[i].PlayerName}\tColumn: {GameManager.Game.Moves[i].YAxis + 1}");
             }
-
-            System.Console.WriteLine("==============================");
         }
 
         private static int ReadIntChoice(string message, int min, int max)
         {
             while (true)
             {
-                System.Console.Write($"{message} ({min}-{max}) : ");
+                System.Console.Write($"{message} ({min}-{max}): ");
                 if (int.TryParse(System.Console.ReadLine(), out int input) && input >= min && input <= max)
                     return input;
                 System.Console.WriteLine("Invalid entry.");
@@ -604,10 +593,15 @@ namespace RPower.Console
 
         private static string ReadString(string message)
         {
-            System.Console.Write($"{message} : ");
+            System.Console.Write($"{message}: ");
             string? input = System.Console.ReadLine();
 
-            if (!string.IsNullOrWhiteSpace(input)) return input;
+            if (!string.IsNullOrWhiteSpace(input))
+            {
+                input = Regex.Replace(input, @"[^a-zA-Z0-9]+", " ");
+
+                return string.Concat(input.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(w => char.ToUpper(w[0], CultureInfo.InvariantCulture) + w.Substring(1).ToLower(CultureInfo.InvariantCulture)));
+            }
 
             System.Console.WriteLine("Invalid entry.");
             return ReadString(message);
@@ -615,7 +609,7 @@ namespace RPower.Console
 
         private static bool ReadBoolChoice(string message)
         {
-            System.Console.Write($"{message} (y/n) : ");
+            System.Console.Write($"{message} (y/n): ");
             string? input = System.Console.ReadLine()?.ToLower();
 
             if (input == "y" || input == "yes") return true;

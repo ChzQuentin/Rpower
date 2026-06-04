@@ -7,9 +7,15 @@ namespace RPower.Lib.EventArgs
     /// </summary>
     public class TurnChangedEventArgs
     {
-        // The current player whose turn it is.
+        /// <summary>
+        /// The current player whose turn it is.
+        /// </summary>
         public Player CurrentPlayer { get; }
+
+        /// <summary>
         /// Initializes a new instance of the TurnChangedEventArgs class with the specified current player.
+        /// </summary>
+        /// <param name="player"></param>
         public TurnChangedEventArgs(Player player)
         {
             CurrentPlayer = player;
