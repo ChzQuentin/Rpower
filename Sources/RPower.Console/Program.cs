@@ -21,8 +21,8 @@ namespace RPower.Console
         private const string PION_VIDE = " . ";
         private const string PION_SCARRED = " X ";
         private const string SEPARATEUR = "+---+---+---+---+---+---+---+";
-        private const string BOX_TOP = BOX_TOP;
-        private const string BOX_BOT = BOX_BOT;
+        private const string BOX_TOP = "╔══════════════════════════════╗";
+        private const string BOX_BOT = "╚══════════════════════════════╝\n";
 
         private static readonly GameManager GameManager = new GameManager();
         private static readonly ILoadManager LoadManager = new XmlLoadManager();
