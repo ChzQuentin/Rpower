@@ -49,32 +49,42 @@ namespace RPower.Lib.Managers
         private static int CountMax(Grid grid, Color color)
         {
             int maxCount = 0;
-            int[] dc = { 1, 0, 1, 1 };
-            int[] dr = { 0, 1, 1, -1 };
 
             for (int col = 0; col < Grid.COLUMNS; col++)
             {
                 for (int row = 0; row < Grid.ROWS; row++)
                 {
-                    for (int d = 0; d < 4; d++)
-                    {
-                        int count = 0;
-                        int c = col;
-                        int r = row;
-
-                        while (IsValidPosition(c, r))
-                        {
-                            Pawn? p = grid.Pawns[c, r];
-                            if (p != null && p.Color == color) count++;
-                            else break;
-
-                            c += dc[d];
-                            r += dr[d];
-                        }
-
-                        if (count > maxCount) maxCount = count;
-                    }
+                    maxCount = Math.Max(maxCount, CountFromCell(grid, color, col, row));
                 }
+            }
+
+            return maxCount;
+        }
+
+        private static int CountFromCell(Grid grid, Color color, int col, int row)
+        {
+            int maxCount = 0;
+
+            int[] dc = { 1, 0, 1, 1 };
+            int[] dr = { 0, 1, 1, -1 };
+
+            for (int d = 0; d < 4; d++)
+            {
+                int count = 0;
+                int c = col;
+                int r = row;
+
+                while (IsValidPosition(c, r))
+                {
+                    Pawn? p = grid.Pawns[c, r];
+                    if (p == null || p.Color != color) break;
+
+                    count++;
+                    c += dc[d];
+                    r += dr[d];
+                }
+
+                if (count > maxCount) maxCount = count;
             }
 
             return maxCount;
@@ -108,36 +118,31 @@ namespace RPower.Lib.Managers
 
             for (int d = 0; d < 4; d++)
             {
-                int count = 1;
-
-                // Check in the positive direction
-                int c = col + dc[d];
-                int r = row + dr[d];
-                while (IsValidPosition(c, r))
-                {
-                    Pawn? p = grid.Pawns[c, r];
-                    if (p != null && p.Color == color) count++;
-                    else break;
-                    c += dc[d];
-                    r += dr[d];
-                }
-
-                // Check in the negative direction
-                c = col - dc[d];
-                r = row - dr[d];
-                while (IsValidPosition(c, r))
-                {
-                    Pawn? p = grid.Pawns[c, r];
-                    if (p != null && p.Color == color) count++;
-                    else break;
-                    c -= dc[d];
-                    r -= dr[d];
-                }
+                int count = 1 + CountDirection(grid, col, row, dc[d], dr[d], color) + CountDirection(grid, col, row, -dc[d], -dr[d], color);
 
                 if (count >= required) return true;
             }
 
             return false;
+        }
+
+        private static int CountDirection(Grid grid, int col, int row, int dc, int dr, Color color)
+        {
+            int count = 0;
+            int c = col + dc;
+            int r = row + dr;
+
+            while (IsValidPosition(c, r))
+            {
+                Pawn? p = grid.Pawns[c, r];
+                if (p == null || p.Color != color) break;
+
+                count++;
+                c += dc;
+                r += dr;
+            }
+
+            return count;
         }
     }
 }

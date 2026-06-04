@@ -27,16 +27,27 @@ namespace RPower.Lib.Managers
             {
                 for (int row = 0; row < Grid.ROWS; row++)
                 {
-                    Pawn? pawn = game.Grid.Pawns[col, row];
-                    if (pawn == null) continue;
-                    if (CheckAlignment(game.Grid, col, row, 4, pawn.Color))
-                    {
-                        foreach (Player player in game.Players)
-                            if (player.Color == pawn.Color) return player.Name;
-                    }
+                    string? winner = TryAtPosition(game, col, row);
+                    if (!string.IsNullOrEmpty(winner)) return winner;
                 }
             }
+
             return string.Empty;
+        }
+
+        private string? TryAtPosition(Game game, int col, int row)
+        {
+            Pawn? pawn = game.Grid.Pawns[col, row];
+            if (pawn == null) return null;
+
+            if (!CheckAlignment(game.Grid, col, row, 4, pawn.Color)) return null;
+
+            foreach (Player player in game.Players)
+            {
+                if (player.Color == pawn.Color) return player.Name;
+            }
+
+            return null;
         }
 
         private static bool CheckAlignment(Grid grid, int col, int row, int required, Color color)

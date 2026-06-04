@@ -13,10 +13,7 @@ namespace RPower.Lib.Models
 
             for (int row = 0; row < Grid.ROWS; row++)
             {
-                if (game.Grid.Pawns[targetColumn, row] != null)
-                {
-                    game.Grid.Pawns[targetColumn, row] = null;
-                }
+                game.Grid.Pawns[targetColumn, row] = null;
             }
         }
     }

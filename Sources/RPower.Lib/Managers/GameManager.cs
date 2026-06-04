@@ -29,49 +29,48 @@ namespace RPower.Lib.Managers
         public readonly IEventManager EventManager = new EventManager();
 
         /// <summary>
-        /// The main game.
+        /// The real main game, contains all the game data.
         /// </summary>
-        public Game? Game;
+        private Game? game;
 
         /// <summary>
-        /// Events for notifying subscribers about game state changes, such as game start, turn changes, moves made, and game end.
+        /// The public main game.
         /// </summary>
-        public event EventHandler<GameStartedEventArgs>? GameStarted;
+        public Game? Game
+        {
+            get
+            {
+                return game;
+            }
+            set
+            {
+                if(value != null) game = value;
+            }
+        }
 
         /// <summary>
         /// Event triggered when the turn changes, providing details about the new current player.
         /// </summary>
         public event EventHandler<TurnChangedEventArgs>? TurnChanged;
 
-        /// <summary>
-        /// Event triggered when a move is made, providing details about the move that was made.
-        /// </summary>
-        public event EventHandler<MoveMadeEventArgs>? MoveMade;
-
-        public void StartGame(string[] playerNames, bool isBot)
+        public void StartGame(Game newGame)
         {
-            Game = new Game(playerNames, isBot);
-
-            GameStarted?.Invoke(this, new GameStartedEventArgs(Game));
-            TurnChanged?.Invoke(this, new TurnChangedEventArgs(Game.Players[0]));
+           game = newGame;
         }
 
-        public void StartGame(Game game)
+        public void NewGame(string[] playerNames, bool isBot)
         {
-            Game = game;
-
-            GameStarted?.Invoke(this, new GameStartedEventArgs(Game));
-            TurnChanged?.Invoke(this, new TurnChangedEventArgs(Game.Players[0]));
+            game = new Game(playerNames, isBot);
         }
 
         /// <summary>
         /// Method to process a player's turn by placing a pawn in the chosen column, checking for win conditions, handling random events, and updating the game state accordingly.
         /// </summary>
         /// <param name="playerChoiceColumn"></param>
-        /// <exception cref="NullReferenceException"></exception>
+        /// <exception cref="ArgumentNullException"></exception>
         public void PlayTurn(int playerChoiceColumn)
         {
-            if (Game == null) throw new NullReferenceException(nameof(Game));
+            if (Game == null) throw new ArgumentNullException(nameof(Game));
 
             Player currentPlayer = (Game.Players[0].Name == Game.CurrentPlayerName) ? Game.Players[0] : Game.Players[1];
 
@@ -84,8 +83,6 @@ namespace RPower.Lib.Managers
             Game.Turn++;
             Move move = new Move(currentPlayer.Name, playerChoiceColumn);
             Game.AddMove(move);
-
-            MoveMade?.Invoke(this, new MoveMadeEventArgs(move));
 
             // If win, we exit
             if (IsGameOver()) return;
@@ -102,10 +99,10 @@ namespace RPower.Lib.Managers
         /// Method to check if the game is over by determining if there is a winner or if the grid is full (resulting in a draw).
         /// </summary>
         /// <returns></returns>
-        /// <exception cref="NullReferenceException"></exception>
+        /// <exception cref="ArgumentNullException"></exception>
         public bool IsGameOver()
         {
-            if (Game == null) throw new NullReferenceException(nameof(Game));
+            if (Game == null) throw new ArgumentNullException(nameof(Game));
             return WinManager.IsWinner(Game.Grid) || Game.Grid.IsGridFull();
         }
     }

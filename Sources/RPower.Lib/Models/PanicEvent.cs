@@ -41,7 +41,7 @@ namespace RPower.Lib.Models
                 while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null) destinationRow++;
 
                 game.Grid.Pawns[targetColumn, destinationRow] = pawn;
-                game.ChangeLastMove(new Move(game.Moves.Last().PlayerName, targetColumn));
+                game.ChangeLastMove(new Move(game.Moves[^1].PlayerName, targetColumn));
                 return;
             }
         }

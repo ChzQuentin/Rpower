@@ -5,7 +5,7 @@ namespace RPower.Stub
 {
     public class StubLoadManager : ILoadManager
     {
-        private Game[] games;
+        private readonly Game[] games;
 
         public Game? LoadGame(int slot)
         {

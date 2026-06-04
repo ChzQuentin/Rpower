@@ -10,6 +10,6 @@ namespace RPower.Lib.Persistence
     {
         void SaveGame(int slot, Game game);
 
-        void SaveHistory(GameHistory[] gameHistory);
+        void SaveHistory(GameHistory[] gameHistories);
     }
 }
