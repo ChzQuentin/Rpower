@@ -31,16 +31,43 @@ namespace RPower.Lib.Models
         public Player[] Players { get; private set; }
 
         [DataMember(Name = "moves", Order = 6)]
-        public Move[] Moves { get; private set; }
+        private List<Move> moves = new List<Move>();
+
+        public IReadOnlyList<Move> Moves { get { return moves; } }
 
         [DataMember(Name = "blockedColumns", Order = 7)]
         public Dictionary<int, bool> BlockedColumns { get; private set; }
 
+        public void AddMove(Move move) => moves.Add(move);
+
+        public void RemoveMove(Move move) => moves.Remove(move);
+
+        public void ChangeLastMove(Move move)
+        {
+            if (moves.Count > 0)
+            {
+                moves[moves.Count - 1] = move;
+            }
+        }
+
+        public void SetMoves(IEnumerable<Move> newMoves)
+        {
+            moves.Clear();
+            moves.AddRange(newMoves);
+        }
+
+        public void ResetBlockedColumns()
+        {
+            BlockedColumns = new Dictionary<int, bool>();
+            for (int i = 0; i < Grid.COLUMNS; i++)
+            {
+                BlockedColumns[i] = false;
+            }
+        }
+
         public Game(string[] playerNames, bool isBot)
         {
             Grid = new Grid();
-
-            Moves = new Move[Grid.ROWS * Grid.COLUMNS];
 
             BlockedColumns = new Dictionary<int, bool>();
             for(int i = 0; i < Grid.COLUMNS; i++)

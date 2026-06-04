@@ -31,7 +31,9 @@ namespace RPower.Lib.Models
         public bool IsGridFull()
         {
             for (int col = 0; col < COLUMNS; col++)
+            {
                 if (!IsColumnFull(col)) return false;
+            }
             return true;
         }
     }

@@ -7,9 +7,15 @@ namespace RPower.Lib.EventArgs
     /// </summary>
     public class MoveMadeEventArgs
     {
-        // The move that was made.
+        /// <summary>
+        /// The move that was made.
+        /// </summary>
         public Move Move { get; }
+
+        /// <summary>
         /// Initializes a new instance of the MoveMadeEventArgs class with the specified move.
+        /// </summary>
+        /// <param name="move"></param>
         public MoveMadeEventArgs(Move move)
         {
             Move = move;

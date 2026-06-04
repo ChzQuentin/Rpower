@@ -16,7 +16,6 @@ namespace RPower.Lib.Models
                 if (game.Grid.Pawns[targetColumn, row] != null)
                 {
                     game.Grid.Pawns[targetColumn, row] = null;
-                    game.Grid.ScarredPawns[targetColumn, row] = true;
                 }
             }
         }

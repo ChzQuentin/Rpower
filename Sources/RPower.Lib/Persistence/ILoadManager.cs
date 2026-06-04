@@ -11,8 +11,8 @@ namespace RPower.Lib.Persistence
     {
         Game? LoadGame(int slot);
 
-        public  Game[]  ListGames();
+        public  Game[]?  ListGames();
 
-        public GameHistory[] LoadHistory();
+        public GameHistory[]? LoadHistory();
     }
 }

@@ -1,3 +1,5 @@
+using RPower.Lib.Managers;
+
 namespace RPower.Lib.Models
 {
     public class SteamLeakEvent : GameEvent
@@ -10,6 +12,8 @@ namespace RPower.Lib.Models
         public override void Execute(Game game)
         {
             int startColumn = Random.Shared.Next(0, Grid.COLUMNS);
+
+            game.ResetBlockedColumns();
 
             for (int offset = 0; offset < 3; offset++)
             {

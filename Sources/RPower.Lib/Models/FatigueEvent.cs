@@ -10,9 +10,7 @@ namespace RPower.Lib.Models
 
         public override void Execute(Game game)
         {
-            if (game.Turn < 0 || game.Turn >= game.Moves.Length) return;
-
-            int col = game.Moves[game.Turn].YAxis;
+            int col = game.Moves[game.Turn - 1].YAxis;
 
             if (col < 0 || col >= Grid.COLUMNS) return;
 
@@ -22,7 +20,7 @@ namespace RPower.Lib.Models
                 if (game.Grid.Pawns[col, row] != null)
                 {
                     game.Grid.Pawns[col, row] = null;
-                    game.Moves[game.Turn] = new Move(game.Moves[game.Turn].PlayerName, -1);
+                    game.RemoveMove(game.Moves.Last());
                     return;
                 }
             }
