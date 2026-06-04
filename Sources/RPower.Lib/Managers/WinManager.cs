@@ -9,6 +9,8 @@ namespace RPower.Lib.Managers
     {
         public bool IsWinner(Grid grid)
         {
+            if (grid == null) return false;
+
             for (int col = 0; col < Grid.COLUMNS; col++)
             {
                 for (int row = 0; row < Grid.ROWS; row++)
@@ -23,6 +25,8 @@ namespace RPower.Lib.Managers
 
         public string GetWinnerName(Game game)
         {
+            if (game == null) throw new ArgumentNullException(nameof(game));
+
             for (int col = 0; col < Grid.COLUMNS; col++)
             {
                 for (int row = 0; row < Grid.ROWS; row++)
@@ -32,7 +36,9 @@ namespace RPower.Lib.Managers
                     if (CheckAlignment(game.Grid, col, row, 4, pawn.Color))
                     {
                         foreach (Player player in game.Players)
+                        {
                             if (player.Color == pawn.Color) return player.Name;
+                        }
                     }
                 }
             }
@@ -41,7 +47,7 @@ namespace RPower.Lib.Managers
 
         private static bool CheckAlignment(Grid grid, int col, int row, int required, Color color)
         {
-            int[] dc = { 1, 0, 1,  1 };
+            int[] dc = { 1, 0, 1, 1 };
             int[] dr = { 0, 1, 1, -1 };
 
             for (int d = 0; d < 4; d++)

@@ -5,7 +5,7 @@ namespace RPower.Lib.Models
         /// <summary>
         /// Event that causes the player to panic, forcing them to move their last placed pawn from the central column to a random non-central column if they placed it in the central column. This event adds an element of unpredictability and can disrupt the player's strategy if they rely on controlling the central column.
         /// </summary>
-        public PanicEvent() : base("Panic", 10) {}
+        public PanicEvent() : base("Panic", 10) { }
 
         private static readonly int CENTRAL = 3;
 
@@ -41,7 +41,7 @@ namespace RPower.Lib.Models
                 while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null) destinationRow++;
 
                 game.Grid.Pawns[targetColumn, destinationRow] = pawn;
-                game.ChangeLastMove(new Move(game.Moves.Last().PlayerName, targetColumn));
+                game.ChangeLastMove(new Move(game.Moves[^1].PlayerName, targetColumn));
                 return;
             }
         }
