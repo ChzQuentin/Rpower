@@ -1,4 +1,5 @@
-using RPower.Lib.Models;
+﻿using RPower.Lib.Models;
+using System.Linq;
 
 namespace RPower.Lib.Managers
 {
@@ -25,24 +26,26 @@ namespace RPower.Lib.Managers
 
         public string GetWinnerName(Game game)
         {
-            if (game == null) throw new ArgumentNullException(nameof(game));
+            ArgumentNullException.ThrowIfNull(game);
 
+            Color? winColor = GetWinningColor(game.Grid);
+            if (winColor == null) return string.Empty;
+
+            return game.Players.FirstOrDefault(p => p.Color == winColor)?.Name ?? string.Empty;
+        }
+
+        private static Color? GetWinningColor(Grid grid)
+        {
             for (int col = 0; col < Grid.COLUMNS; col++)
             {
                 for (int row = 0; row < Grid.ROWS; row++)
                 {
-                    Pawn? pawn = game.Grid.Pawns[col, row];
-                    if (pawn == null) continue;
-                    if (CheckAlignment(game.Grid, col, row, 4, pawn.Color))
-                    {
-                        foreach (Player player in game.Players)
-                        {
-                            if (player.Color == pawn.Color) return player.Name;
-                        }
-                    }
+                    Pawn? pawn = grid.Pawns[col, row];
+                    if (pawn != null && CheckAlignment(grid, col, row, 4, pawn.Color))
+                        return pawn.Color;
                 }
             }
-            return string.Empty;
+            return null;
         }
 
         private static bool CheckAlignment(Grid grid, int col, int row, int required, Color color)
