@@ -7,11 +7,12 @@ namespace RPower.Stub
     {
         public void SaveGame(int slot, Game game)
         {
-            return;
+            // Stub method - intentionally empty
         }
+
         public void SaveHistory(GameHistory[] gameHistory)
         {
-            return;
+            // Stub method - intentionally empty
         }
     }
 }
