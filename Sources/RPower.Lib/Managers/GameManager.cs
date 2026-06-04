@@ -1,4 +1,4 @@
-using RPower.Lib.EventArgs;
+﻿using RPower.Lib.EventArgs;
 using RPower.Lib.Models;
 
 namespace RPower.Lib.Managers
@@ -31,7 +31,16 @@ namespace RPower.Lib.Managers
         /// <summary>
         /// The main game.
         /// </summary>
-        public Game? Game;
+        private Game? _game;
+
+        /// <summary>
+        /// The main game.
+        /// </summary>
+        public Game? Game
+        {
+            get => _game;
+            private set => _game = value;
+        }
 
         /// <summary>
         /// Events for notifying subscribers about game state changes, such as game start, turn changes, moves made, and game end.
@@ -68,10 +77,10 @@ namespace RPower.Lib.Managers
         /// Method to process a player's turn by placing a pawn in the chosen column, checking for win conditions, handling random events, and updating the game state accordingly.
         /// </summary>
         /// <param name="playerChoiceColumn"></param>
-        /// <exception cref="NullReferenceException"></exception>
+        /// <exception cref="ArgumentNullException"></exception>
         public void PlayTurn(int playerChoiceColumn)
         {
-            if (Game == null) throw new NullReferenceException(nameof(Game));
+            ArgumentNullException.ThrowIfNull(Game);
 
             Player currentPlayer = (Game.Players[0].Name == Game.CurrentPlayerName) ? Game.Players[0] : Game.Players[1];
 
@@ -102,10 +111,10 @@ namespace RPower.Lib.Managers
         /// Method to check if the game is over by determining if there is a winner or if the grid is full (resulting in a draw).
         /// </summary>
         /// <returns></returns>
-        /// <exception cref="NullReferenceException"></exception>
+        /// <exception cref="ArgumentNullException"></exception>
         public bool IsGameOver()
         {
-            if (Game == null) throw new NullReferenceException(nameof(Game));
+            ArgumentNullException.ThrowIfNull(Game);
             return WinManager.IsWinner(Game.Grid) || Game.Grid.IsGridFull();
         }
     }
