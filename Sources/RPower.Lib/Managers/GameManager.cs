@@ -29,48 +29,33 @@ namespace RPower.Lib.Managers
         public readonly IEventManager EventManager = new EventManager();
 
         /// <summary>
-        /// The main game.
+        /// The real main game, contains all the game data.
         /// </summary>
-        private Game? _game;
+        private Game? game;
 
         /// <summary>
-        /// The main game.
+        /// The public main game.
         /// </summary>
         public Game? Game
         {
-            get => _game;
-            private set => _game = value;
-        }
+            get { return game; }
 
-        /// <summary>
-        /// Events for notifying subscribers about game state changes, such as game start, turn changes, moves made, and game end.
-        /// </summary>
-        public event EventHandler<GameStartedEventArgs>? GameStarted;
+            set { if(value != null) game = value; }
+        }
 
         /// <summary>
         /// Event triggered when the turn changes, providing details about the new current player.
         /// </summary>
         public event EventHandler<TurnChangedEventArgs>? TurnChanged;
 
-        /// <summary>
-        /// Event triggered when a move is made, providing details about the move that was made.
-        /// </summary>
-        public event EventHandler<MoveMadeEventArgs>? MoveMade;
-
-        public void StartGame(string[] playerNames, bool isBot)
+        public void StartGame(Game newGame)
         {
-            Game = new Game(playerNames, isBot);
-
-            GameStarted?.Invoke(this, new GameStartedEventArgs(Game));
-            TurnChanged?.Invoke(this, new TurnChangedEventArgs(Game.Players[0]));
+           game = newGame;
         }
 
-        public void StartGame(Game game)
+        public void NewGame(string[] playerNames, bool isBot)
         {
-            Game = game;
-
-            GameStarted?.Invoke(this, new GameStartedEventArgs(Game));
-            TurnChanged?.Invoke(this, new TurnChangedEventArgs(Game.Players[0]));
+            game = new Game(playerNames, isBot);
         }
 
         /// <summary>
@@ -94,8 +79,6 @@ namespace RPower.Lib.Managers
             Move move = new Move(currentPlayer.Name, playerChoiceColumn);
             Game.AddMove(move);
 
-            MoveMade?.Invoke(this, new MoveMadeEventArgs(move));
-
             // If win, we exit
             if (IsGameOver()) return;
 
@@ -115,6 +98,7 @@ namespace RPower.Lib.Managers
         public bool IsGameOver()
         {
             ArgumentNullException.ThrowIfNull(Game);
+
             return WinManager.IsWinner(Game.Grid) || Game.Grid.IsGridFull();
         }
     }
