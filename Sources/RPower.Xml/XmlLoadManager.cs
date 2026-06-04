@@ -18,7 +18,7 @@ namespace RPower.Xml
             return surrogate?.ToGame();
         }
 
-        public Game[] ListGames()
+        public Game[]? ListGames()
         {
             if (!Directory.Exists(XmlSaveManager.SaveDirectory)) return Array.Empty<Game>();
 
@@ -27,13 +27,13 @@ namespace RPower.Xml
             return games.OrderBy(game => game.Slot).ToArray();
         }
 
-        public GameHistory[] LoadHistory()
+        public GameHistory[]? LoadHistory()
         {
             var path = XmlSaveManager.GetHistoryPath();
-            if (!File.Exists(path)) return Array.Empty<GameHistory>();
+            if (!File.Exists(path)) return null;
 
             var surrogate = DeserializeFromFile<GameHistorySurrogate>(path);
-            return surrogate?.Entries ?? Array.Empty<GameHistory>();
+            return surrogate?.Entries;
         }
 
         private static T? DeserializeFromFile<T>(string path)

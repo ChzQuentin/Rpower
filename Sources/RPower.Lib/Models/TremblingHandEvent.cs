@@ -9,9 +9,7 @@ namespace RPower.Lib.Models
 
         public override void Execute(Game game)
         {
-            if (game.Turn < 0 || game.Turn >= game.Moves.Length) return;
-
-            int col = game.Moves[game.Turn].YAxis;
+            int col = game.Moves[game.Turn - 1].YAxis;
 
             // Highest occupied row in the original column
             int currentRow = -1;
@@ -51,11 +49,10 @@ namespace RPower.Lib.Models
             game.Grid.Pawns[col, currentRow] = null; // Remove the pawn from its original position
 
             int destinationRow = 0;
-            while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null) // Find the first empty row in the target column
-                destinationRow++;
+            while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null) destinationRow++;
 
             game.Grid.Pawns[targetColumn, destinationRow] = pawn; // Place the pawn in the new column
-            game.Moves[game.Turn] = new Move(game.Moves[game.Turn].PlayerName, targetColumn); // Update the move played to reflect the new column
+            game.ChangeLastMove(new Move(game.Moves[game.Turn - 1].PlayerName, targetColumn)); // Update the last move played to reflect the new column
         }
     }
 }

@@ -7,17 +7,17 @@ namespace RPower.Stub
     {
         private Game[] games;
 
-        public Game LoadGame(int slot)
+        public Game? LoadGame(int slot)
         {
             return games[slot];
         }
 
-        public Game[] ListGames()
+        public Game[]? ListGames()
         {
             return games;
         }
 
-        public GameHistory[] LoadHistory()
+        public GameHistory[]? LoadHistory()
         {
             GameHistory[] histories = new GameHistory[GameHistory.HISTORY_SIZE];
 
