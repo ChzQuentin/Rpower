@@ -11,7 +11,7 @@ namespace RPower.Lib.Managers
         /// <summary>
         /// Probability of a random event occurring after a move is made (30% chance).
         /// </summary>
-        public const float EVENT_PROBABILITY = 0.30f;
+        public const double EVENT_PROBABILITY = 0.2;
 
         /// <summary>
         /// Managers for handling different aspects of the game.
@@ -56,9 +56,9 @@ namespace RPower.Lib.Managers
             TurnChanged?.Invoke(this, new TurnChangedEventArgs(Game.Players[0]));
         }
 
-        public void StartGame()
+        public void StartGame(Game game)
         {
-            if (Game == null) throw new NullReferenceException(nameof(Game));
+            Game = game;
 
             GameStarted?.Invoke(this, new GameStartedEventArgs(Game));
             TurnChanged?.Invoke(this, new TurnChangedEventArgs(Game.Players[0]));
@@ -81,8 +81,9 @@ namespace RPower.Lib.Managers
 
             Game.Grid.Pawns[playerChoiceColumn, destinationRow] = new Pawn(currentPlayer.Color);
 
+            Game.Turn++;
             Move move = new Move(currentPlayer.Name, playerChoiceColumn);
-            Game.Moves[Game.Turn] = move;
+            Game.AddMove(move);
 
             MoveMade?.Invoke(this, new MoveMadeEventArgs(move));
 
@@ -92,7 +93,6 @@ namespace RPower.Lib.Managers
             // Événement aléatoire
             if (Random.Shared.NextDouble() < EVENT_PROBABILITY) EventManager.TryEvent(Game);
 
-            Game.Turn++;
             Player next = Game.Players[Game.Turn % 2];
             Game.CurrentPlayerName = next.Name;
             TurnChanged?.Invoke(this, new TurnChangedEventArgs(next));
