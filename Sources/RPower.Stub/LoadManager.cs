@@ -24,7 +24,7 @@ namespace RPower.Stub
             histories[0] = new GameHistory(0, "M. Battache", "Bot");
             histories[1] = new GameHistory(1, "Bot", "M. Battache");
             histories[2] = new GameHistory(2, "Bot", "M. Battache");
-           
+
             return histories;
         }
 

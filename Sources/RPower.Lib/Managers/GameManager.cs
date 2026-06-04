@@ -1,4 +1,4 @@
-using RPower.Lib.EventArgs;
+﻿using RPower.Lib.EventArgs;
 using RPower.Lib.Models;
 
 namespace RPower.Lib.Managers
@@ -38,14 +38,9 @@ namespace RPower.Lib.Managers
         /// </summary>
         public Game? Game
         {
-            get
-            {
-                return game;
-            }
-            set
-            {
-                if(value != null) game = value;
-            }
+            get { return game; }
+
+            set { if(value != null) game = value; }
         }
 
         /// <summary>
@@ -70,13 +65,13 @@ namespace RPower.Lib.Managers
         /// <exception cref="ArgumentNullException"></exception>
         public void PlayTurn(int playerChoiceColumn)
         {
-            if (Game == null) throw new ArgumentNullException(nameof(Game));
+            ArgumentNullException.ThrowIfNull(Game);
 
             Player currentPlayer = (Game.Players[0].Name == Game.CurrentPlayerName) ? Game.Players[0] : Game.Players[1];
 
             // Pawn placement
             int destinationRow = 0;
-            while(destinationRow < Grid.ROWS && Game.Grid.Pawns[playerChoiceColumn, destinationRow] != null) destinationRow++;
+            while (destinationRow < Grid.ROWS && Game.Grid.Pawns[playerChoiceColumn, destinationRow] != null) destinationRow++;
 
             Game.Grid.Pawns[playerChoiceColumn, destinationRow] = new Pawn(currentPlayer.Color);
 
@@ -102,7 +97,8 @@ namespace RPower.Lib.Managers
         /// <exception cref="ArgumentNullException"></exception>
         public bool IsGameOver()
         {
-            if (Game == null) throw new ArgumentNullException(nameof(Game));
+            ArgumentNullException.ThrowIfNull(Game);
+
             return WinManager.IsWinner(Game.Grid) || Game.Grid.IsGridFull();
         }
     }

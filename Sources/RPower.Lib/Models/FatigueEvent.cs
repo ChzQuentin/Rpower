@@ -6,7 +6,7 @@ namespace RPower.Lib.Models
     /// </summary>
     public class FatigueEvent : GameEvent
     {
-        public FatigueEvent() : base("Fatigue", 10) {}
+        public FatigueEvent() : base("Fatigue", 10) { }
 
         public override void Execute(Game game)
         {

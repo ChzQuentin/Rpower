@@ -8,6 +8,7 @@ namespace RPower.Stub
         public void SaveGame(int slot, Game game)
         {
         }
+
         public void SaveHistory(GameHistory[] gameHistories)
         {
         }

@@ -1,4 +1,5 @@
-using RPower.Lib.Models;
+﻿using RPower.Lib.Models;
+using System.Linq;
 
 namespace RPower.Lib.Managers
 {
@@ -9,6 +10,8 @@ namespace RPower.Lib.Managers
     {
         public bool IsWinner(Grid grid)
         {
+            if (grid == null) return false;
+
             for (int col = 0; col < Grid.COLUMNS; col++)
             {
                 for (int row = 0; row < Grid.ROWS; row++)
@@ -23,36 +26,30 @@ namespace RPower.Lib.Managers
 
         public string GetWinnerName(Game game)
         {
+            ArgumentNullException.ThrowIfNull(game);
+
+            Color? winColor = GetWinningColor(game.Grid);
+            if (winColor == null) return string.Empty;
+
+            return game.Players.FirstOrDefault(p => p.Color == winColor)?.Name ?? string.Empty;
+        }
+
+        private static Color? GetWinningColor(Grid grid)
+        {
             for (int col = 0; col < Grid.COLUMNS; col++)
             {
                 for (int row = 0; row < Grid.ROWS; row++)
                 {
-                    string? winner = TryAtPosition(game, col, row);
-                    if (!string.IsNullOrEmpty(winner)) return winner;
+                    Pawn? pawn = grid.Pawns[col, row];
+                    if (pawn != null && CheckAlignment(grid, col, row, 4, pawn.Color)) return pawn.Color;
                 }
             }
-
-            return string.Empty;
-        }
-
-        private string? TryAtPosition(Game game, int col, int row)
-        {
-            Pawn? pawn = game.Grid.Pawns[col, row];
-            if (pawn == null) return null;
-
-            if (!CheckAlignment(game.Grid, col, row, 4, pawn.Color)) return null;
-
-            foreach (Player player in game.Players)
-            {
-                if (player.Color == pawn.Color) return player.Name;
-            }
-
             return null;
         }
 
         private static bool CheckAlignment(Grid grid, int col, int row, int required, Color color)
         {
-            int[] dc = { 1, 0, 1,  1 };
+            int[] dc = { 1, 0, 1, 1 };
             int[] dr = { 0, 1, 1, -1 };
 
             for (int d = 0; d < 4; d++)
