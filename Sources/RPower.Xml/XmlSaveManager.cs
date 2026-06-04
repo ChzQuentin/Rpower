@@ -30,10 +30,10 @@ namespace RPower.Xml
             SerializeToFile(surrogate, path);
         }
 
-        public void SaveHistory(GameHistory[] gameHistory)
+        public void SaveHistory(GameHistory[] gameHistories)
         {
             var path = GetHistoryPath();
-            var surrogate = new GameHistorySurrogate { Entries = gameHistory };
+            var surrogate = new GameHistorySurrogate { Entries = gameHistories };
             SerializeToFile(surrogate, path);
         }
 
