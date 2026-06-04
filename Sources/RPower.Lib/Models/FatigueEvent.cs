@@ -6,7 +6,7 @@ namespace RPower.Lib.Models
     /// </summary>
     public class FatigueEvent : GameEvent
     {
-        public FatigueEvent() : base("Fatigue", 10) {}
+        public FatigueEvent() : base("Fatigue", 10) { }
 
         public override void Execute(Game game)
         {
@@ -20,7 +20,7 @@ namespace RPower.Lib.Models
                 if (game.Grid.Pawns[col, row] != null)
                 {
                     game.Grid.Pawns[col, row] = null;
-                    game.RemoveMove(game.Moves.Last());
+                    game.RemoveMove(game.Moves[^1]);
                     return;
                 }
             }
