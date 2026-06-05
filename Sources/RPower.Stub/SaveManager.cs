@@ -7,11 +7,10 @@ namespace RPower.Stub
     {
         public void SaveGame(int slot, Game game)
         {
-            return;
         }
-        public void SaveHistory(GameHistory[] gameHistory)
+
+        public void SaveHistory(GameHistory[] gameHistories)
         {
-            return;
         }
     }
 }

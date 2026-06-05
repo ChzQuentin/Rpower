@@ -5,17 +5,15 @@ namespace RPower.Lib.Models
         /// <summary>
         /// Event that causes the player to panic, forcing them to move their last placed pawn from the central column to a random non-central column if they placed it in the central column. This event adds an element of unpredictability and can disrupt the player's strategy if they rely on controlling the central column.
         /// </summary>
-        public PanicEvent() : base("Panic", 10) {}
+        public PanicEvent() : base("Panic", 10) { }
+
+        private static readonly int CENTRAL = 3;
 
         public override void Execute(Game game)
         {
-            if (game.Turn < 0 || game.Turn >= game.Moves.Length) return;
+            int col = game.Moves[game.Turn - 1].YAxis;
 
-            int col = game.Moves[game.Turn].YAxis;
-
-            const int centralColumn = 3;
-
-            if (col != centralColumn) return;
+            if (col != CENTRAL) return;
 
             // Find the highest occupied row in the center column
             int currentRow = -1;
@@ -34,17 +32,16 @@ namespace RPower.Lib.Models
 
             for (int targetColumn = 0; targetColumn < Grid.COLUMNS; targetColumn++)
             {
-                if (targetColumn == centralColumn) continue;
+                if (targetColumn == CENTRAL) continue;
                 if (game.Grid.IsColumnFull(targetColumn)) continue;
 
                 game.Grid.Pawns[col, currentRow] = null;
 
                 int destinationRow = 0;
-                while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null)
-                    destinationRow++;
+                while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null) destinationRow++;
 
                 game.Grid.Pawns[targetColumn, destinationRow] = pawn;
-                game.Moves[game.Turn] = new Move(game.Moves[game.Turn].PlayerName, targetColumn);
+                game.ChangeLastMove(new Move(game.Moves[^1].PlayerName, targetColumn));
                 return;
             }
         }

@@ -5,26 +5,26 @@ namespace RPower.Stub
 {
     public class StubLoadManager : ILoadManager
     {
-        private Game[] games;
+        private readonly Game[] games;
 
-        public Game LoadGame(int slot)
+        public Game? LoadGame(int slot)
         {
             return games[slot];
         }
 
-        public Game[] ListGames()
+        public Game[]? ListGames()
         {
             return games;
         }
 
-        public GameHistory[] LoadHistory()
+        public GameHistory[]? LoadHistory()
         {
             GameHistory[] histories = new GameHistory[GameHistory.HISTORY_SIZE];
 
             histories[0] = new GameHistory(0, "M. Battache", "Bot");
             histories[1] = new GameHistory(1, "Bot", "M. Battache");
             histories[2] = new GameHistory(2, "Bot", "M. Battache");
-           
+
             return histories;
         }
 

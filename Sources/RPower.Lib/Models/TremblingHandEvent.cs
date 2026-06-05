@@ -5,13 +5,11 @@ namespace RPower.Lib.Models
         /// <summary>
         /// Random instance used to determine the direction of the trembling hand effect, which can cause a player's last move to shift left or right on the grid, potentially altering the game state and strategy.
         /// </summary>
-        public TremblingHandEvent() : base("Trembling Hand", 15) {}
+        public TremblingHandEvent() : base("Trembling Hand", 15) { }
 
         public override void Execute(Game game)
         {
-            if (game.Turn < 0 || game.Turn >= game.Moves.Length) return;
-
-            int col = game.Moves[game.Turn].YAxis;
+            int col = game.Moves[game.Turn - 1].YAxis;
 
             // Highest occupied row in the original column
             int currentRow = -1;
@@ -23,11 +21,17 @@ namespace RPower.Lib.Models
                     break;
                 }
             }
+
             if (currentRow < 0) return;
 
-            Pawn? pawn = game.Grid.Pawns[col, currentRow]; // The pawn that was played
+            Pawn? pawn = game.Grid.Pawns[col, currentRow];
             if (pawn == null) return;
 
+            ReplacePawn(game, col, currentRow, pawn);
+        }
+
+        private static void ReplacePawn(Game game, int col, int currentRow, Pawn pawn)
+        {
             int offset = Random.Shared.Next(0, 2) == 0 ? -1 : 1;
             int targetColumn = col + offset;
 
@@ -35,6 +39,7 @@ namespace RPower.Lib.Models
             {
                 int startIndex = Random.Shared.Next(0, Grid.COLUMNS);
                 bool found = false;
+
                 for (int i = 0; i < Grid.COLUMNS; i++)
                 {
                     int candidate = (startIndex + i) % Grid.COLUMNS;
@@ -45,17 +50,20 @@ namespace RPower.Lib.Models
                         break;
                     }
                 }
-                if (!found) return; // If no valid column is found, nothing is done
+
+                if (!found) return;
             }
 
-            game.Grid.Pawns[col, currentRow] = null; // Remove the pawn from its original position
+            game.Grid.Pawns[col, currentRow] = null;
 
             int destinationRow = 0;
-            while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null) // Find the first empty row in the target column
+            while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null)
                 destinationRow++;
 
-            game.Grid.Pawns[targetColumn, destinationRow] = pawn; // Place the pawn in the new column
-            game.Moves[game.Turn] = new Move(game.Moves[game.Turn].PlayerName, targetColumn); // Update the move played to reflect the new column
+            game.Grid.Pawns[targetColumn, destinationRow] = pawn;
+
+            game.ChangeLastMove(new Move(game.Moves[game.Turn - 1].PlayerName, targetColumn)
+            );
         }
     }
 }
