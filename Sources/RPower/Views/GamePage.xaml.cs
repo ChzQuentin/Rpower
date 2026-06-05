@@ -1,10 +1,11 @@
+using Microsoft.Maui.Controls.Shapes;
 using RPower.Lib.Events;
 using RPower.Lib.Manager;
-using RPower.Lib.Model;
+using RPower.Lib.Managers;
+using RPower.Lib.Models;
 using System.Windows.Input;
-using Microsoft.Maui.Controls.Shapes;
-using GameGrid = RPower.Lib.Model.Grid;
-using ModelColor = RPower.Lib.Model.Color;
+using GameGrid = RPower.Lib.Models.Grid;
+using ModelColor = RPower.Lib.Models.Color;
 
 namespace RPower.Views;
 
