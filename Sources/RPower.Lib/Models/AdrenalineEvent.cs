@@ -15,9 +15,7 @@ namespace RPower.Lib.Models
 
             // Find the lowest empty row in the column of the last move
             int emptyRow = 0;
-            while (emptyRow < Grid.ROWS && game.Grid.Pawns[col, emptyRow] != null) emptyRow++;
-
-            if (emptyRow >= Grid.ROWS) return;
+            while (emptyRow < Grid.ROWS -1 && game.Grid.Pawns[col, emptyRow] != null) emptyRow++;
 
             // Current player is the one who made the last move, so we need to find them in the list of players
             foreach (Player p in game.Players)

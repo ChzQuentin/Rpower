@@ -7,14 +7,15 @@ namespace RPower.Lib.Models
         /// </summary>
         public RatPassageEvent() : base("Rat Passage", 14) {}
 
+        private static readonly int MAX = 20;
+
         public override void Execute(Game game)
         {
-            int pawnsToEat = Random.Shared.Next(1, 4);
+            int pawnsToEat = Random.Shared.Next(1, 3);
             int pawnsEaten = 0;
-            int maxAttempts = 30;
             int attempts = 0;
 
-            while (pawnsEaten < pawnsToEat && attempts < maxAttempts)
+            while (pawnsEaten < pawnsToEat && attempts < MAX)
             {
                 int col = Random.Shared.Next(0, Grid.COLUMNS);
                 int row = Random.Shared.Next(0, Grid.ROWS);

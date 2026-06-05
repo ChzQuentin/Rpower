@@ -13,12 +13,12 @@ namespace RPower.Lib.Models
         {
             int startColumn = Random.Shared.Next(0, Grid.COLUMNS);
 
-            game.ResetBlockedColumns();
+            game.Grid.ResetBlockedColumns();
 
             for (int offset = 0; offset < 3; offset++)
             {
                 int blockedColumn = (startColumn + offset) % Grid.COLUMNS;
-                game.BlockedColumns[blockedColumn] = true;
+                game.Grid.BlockColumn(blockedColumn);
             }
         }
     }

@@ -44,7 +44,7 @@ namespace RPower.Xml
                 CurrentPlayerName = game.CurrentPlayerName,
                 Players = game.Players,
                 Moves = game.Moves.ToArray(),
-                BlockedColumns = game.BlockedColumns.Select(kv => new BlockedColumnEntry { Key = kv.Key, Value = kv.Value }).ToList()
+                BlockedColumns = game.Grid.SaveBlockedColumns().Select(kv => new BlockedColumnEntry { Key = kv.Key, Value = kv.Value }).ToList()
             };
 
             // Flatten 2D arrays
@@ -83,7 +83,7 @@ namespace RPower.Xml
             SetProp(game, nameof(Game.CurrentPlayerName), CurrentPlayerName);
             SetProp(game, nameof(Game.Grid), grid);
             SetProp(game, nameof(Game.Players), Players);
-            SetProp(game, nameof(Game.BlockedColumns), blockedColumns);
+            game.Grid.RestoreBlockedColumns(blockedColumns);
             game.SetMoves(Moves);
 
             return game;

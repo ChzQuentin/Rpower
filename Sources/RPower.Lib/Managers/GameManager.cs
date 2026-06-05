@@ -9,9 +9,9 @@ namespace RPower.Lib.Managers
     public class GameManager
     {
         /// <summary>
-        /// Probability of a random event occurring after a move is made (30% chance).
+        /// Probability of a random event occurring after a move is made (20% chance).
         /// </summary>
-        public const double EVENT_PROBABILITY = 0.2;
+        private static readonly double EVENT_PROBABILITY = 0.2;
 
         /// <summary>
         /// Managers for handling different aspects of the game.
@@ -42,6 +42,28 @@ namespace RPower.Lib.Managers
 
             set { if(value != null) game = value; }
         }
+
+        /// <summary>
+        /// List of possible environmental events that can occur in the game.
+        /// </summary>
+        private static readonly GameEvent[] environmentalEvents =
+        [
+            new StormEvent(),
+            new SteamLeakEvent(),
+            new UnstableFloorEvent(),
+            new RatPassageEvent()
+        ];
+
+        /// <summary>
+        /// List of possible player events that can affect the current player in the game.
+        /// </summary>
+        private static readonly GameEvent[] playerEvents =
+        [
+            new PanicEvent(),
+            new AdrenalineEvent(),
+            new TremblingHandEvent(),
+            new FatigueEvent()
+        ];
 
         /// <summary>
         /// Event triggered when the turn changes, providing details about the new current player.
@@ -83,7 +105,7 @@ namespace RPower.Lib.Managers
             if (IsGameOver()) return;
 
             // Événement aléatoire
-            if (Random.Shared.NextDouble() < EVENT_PROBABILITY) EventManager.TryEvent(Game);
+            if (Random.Shared.NextDouble() < EVENT_PROBABILITY) EventManager.LaunchEvent(Game, environmentalEvents, playerEvents);
 
             Player next = Game.Players[Game.Turn % 2];
             Game.CurrentPlayerName = next.Name;
