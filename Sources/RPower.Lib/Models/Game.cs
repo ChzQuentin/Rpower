@@ -35,9 +35,6 @@ namespace RPower.Lib.Models
 
         public IReadOnlyList<Move> Moves { get { return moves; } }
 
-        [DataMember(Name = "blockedColumns", Order = 7)]
-        public Dictionary<int, bool> BlockedColumns { get; private set; }
-
         public void AddMove(Move move) => moves.Add(move);
 
         public void RemoveMove(Move move) => moves.Remove(move);
@@ -56,24 +53,9 @@ namespace RPower.Lib.Models
             moves.AddRange(newMoves);
         }
 
-        public void ResetBlockedColumns()
-        {
-            BlockedColumns = new Dictionary<int, bool>();
-            for (int i = 0; i < Grid.COLUMNS; i++)
-            {
-                BlockedColumns[i] = false;
-            }
-        }
-
         public Game(string[] playerNames, bool isBot)
         {
             Grid = new Grid();
-
-            BlockedColumns = new Dictionary<int, bool>();
-            for(int i = 0; i < Grid.COLUMNS; i++)
-            {
-                BlockedColumns[i] = false;
-            }
 
             Players = new Player[2];
 

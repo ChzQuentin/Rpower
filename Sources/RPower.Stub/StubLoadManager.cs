@@ -6,6 +6,7 @@ namespace RPower.Stub
     public class StubLoadManager : ILoadManager
     {
         private readonly Game[] games;
+        private readonly GameHistory[] gameHistories = new GameHistory[GameHistory.HISTORY_SIZE];
 
         public Game? LoadGame(int slot)
         {
@@ -19,13 +20,7 @@ namespace RPower.Stub
 
         public GameHistory[]? LoadHistory()
         {
-            GameHistory[] histories = new GameHistory[GameHistory.HISTORY_SIZE];
-
-            histories[0] = new GameHistory(0, "M. Battache", "Bot");
-            histories[1] = new GameHistory(1, "Bot", "M. Battache");
-            histories[2] = new GameHistory(2, "Bot", "M. Battache");
-
-            return histories;
+            return gameHistories;
         }
 
         public StubLoadManager()
@@ -47,6 +42,10 @@ namespace RPower.Stub
             game2.Slot = 1;
 
             games[1] = game2;
+
+            gameHistories[0] = new GameHistory(0, "M. Battache", "Bot", false);
+            gameHistories[1] = new GameHistory(1, "Bot", "M. Battache", true);
+            gameHistories[2] = new GameHistory(2, "M.Battache", "Bot", true);
         }
     }
 }
