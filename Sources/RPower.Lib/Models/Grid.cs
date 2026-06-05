@@ -17,24 +17,63 @@ namespace RPower.Lib.Models
         [DataMember(Name = "scarredPawns", Order = 1)]
         public bool[,] ScarredPawns { get; set; }
 
-        public Grid()
-        {
-            Pawns = new Pawn?[COLUMNS, ROWS];
-            ScarredPawns = new bool[COLUMNS, ROWS];
-        }
+        [DataMember(Name = "blockedColumns", Order = 2)]
+        private Dictionary<int, bool> blockedColumns;
 
         public bool IsColumnFull(int col)
         {
             return Pawns[col, ROWS - 1] != null;
         }
 
+        public bool IsColumnBlocked(int col)
+        {
+            return blockedColumns[col];
+        }
+
         public bool IsGridFull()
         {
             for (int col = 0; col < COLUMNS; col++)
             {
-                if (!IsColumnFull(col)) return false;
+                if (!IsColumnFull(col) && !IsColumnBlocked(col)) return false;
             }
             return true;
+        }
+
+        public void BlockColumn(int col)
+        {
+            blockedColumns[col] = true;
+        }
+
+        public void ResetBlockedColumns()
+        {
+            blockedColumns = new Dictionary<int, bool>();
+            for (int i = 0; i < Grid.COLUMNS; i++)
+            {
+                blockedColumns[i] = false;
+            }
+        }
+
+        public void RestoreBlockedColumns(Dictionary<int, bool> restoredBlockedColumns)
+        {
+            blockedColumns = restoredBlockedColumns;
+        }
+
+        public Dictionary<int, bool> SaveBlockedColumns()
+        {
+            return blockedColumns;
+        }
+
+        public Grid()
+        {
+            Pawns = new Pawn?[COLUMNS, ROWS];
+
+            ScarredPawns = new bool[COLUMNS, ROWS];
+
+            blockedColumns = new Dictionary<int, bool>();
+            for (int i = 0; i < Grid.COLUMNS; i++)
+            {
+                blockedColumns[i] = false;
+            }
         }
     }
 }
