@@ -17,7 +17,6 @@ namespace RPower.Lib.Managers
         /// Used to attempt to trigger a random event in the game, based on certain conditions or probabilities. Returns true if an event was raised, otherwise false.
         /// </summary>
         /// <param name="game"></param>
-        /// <returns></returns>
-        bool TryEvent(Game game);
+        void LaunchEvent(Game game, GameEvent[] environmentalEvents, GameEvent[] playerEvents);
     }
 }

@@ -19,11 +19,15 @@ namespace RPower.Lib.Models
         [DataMember(Name = "loserName", Order = 2)]
         public string LoserName { get; private set; }
 
-        public GameHistory(int id, string winner, string loser)
+        [DataMember(Name = "isWin", Order = 2)]
+        public bool IsWin {  get; private set; }
+
+        public GameHistory(int id, string winner, string loser, bool isWin)
         {
             Id = id;
             WinnerName = winner;
             LoserName = loser;
+            IsWin = isWin;
         }
     }
 }

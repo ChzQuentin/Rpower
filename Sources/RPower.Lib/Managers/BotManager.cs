@@ -39,8 +39,7 @@ namespace RPower.Lib.Managers
 
             // Random column available
             List<int> available = new List<int>();
-            for (int col = 0; col < Grid.COLUMNS; col++)
-                if (!grid.IsColumnFull(col)) available.Add(col);
+            for (int col = 0; col < Grid.COLUMNS; col++) if (!grid.IsColumnFull(col) && !grid.IsColumnBlocked(col)) available.Add(col);
 
             if (available.Count == 0) return 0;
             return available[Random.Shared.Next(available.Count)];
@@ -94,7 +93,7 @@ namespace RPower.Lib.Managers
         {
             for (int col = 0; col < Grid.COLUMNS; col++)
             {
-                if (grid.IsColumnFull(col)) continue;
+                if (grid.IsColumnFull(col) || grid.IsColumnBlocked(col)) continue;
 
                 int row = 0;
                 while (row < Grid.ROWS && grid.Pawns[col, row] != null) row++;

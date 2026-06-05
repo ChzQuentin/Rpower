@@ -5,7 +5,7 @@ namespace RPower.Lib.Models
         /// <summary>
         /// Random instance used to determine the direction of the trembling hand effect, which can cause a player's last move to shift left or right on the grid, potentially altering the game state and strategy.
         /// </summary>
-        public TremblingHandEvent() : base("Trembling Hand", 15) { }
+        public TremblingHandEvent() : base("Trembling Hand", 15) {}
 
         public override void Execute(Game game)
         {
@@ -35,7 +35,7 @@ namespace RPower.Lib.Models
             int offset = Random.Shared.Next(0, 2) == 0 ? -1 : 1;
             int targetColumn = col + offset;
 
-            if (targetColumn < 0 || targetColumn >= Grid.COLUMNS || game.Grid.IsColumnFull(targetColumn))
+            if (targetColumn < 0 || targetColumn >= Grid.COLUMNS || game.Grid.IsColumnFull(targetColumn) || game.Grid.IsColumnBlocked(targetColumn))
             {
                 int startIndex = Random.Shared.Next(0, Grid.COLUMNS);
                 bool found = false;
@@ -43,7 +43,7 @@ namespace RPower.Lib.Models
                 for (int i = 0; i < Grid.COLUMNS; i++)
                 {
                     int candidate = (startIndex + i) % Grid.COLUMNS;
-                    if (candidate != col && !game.Grid.IsColumnFull(candidate))
+                    if (candidate != col && !game.Grid.IsColumnFull(candidate) && !game.Grid.IsColumnBlocked(candidate))
                     {
                         targetColumn = candidate;
                         found = true;
@@ -57,13 +57,11 @@ namespace RPower.Lib.Models
             game.Grid.Pawns[col, currentRow] = null;
 
             int destinationRow = 0;
-            while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null)
-                destinationRow++;
+            while (destinationRow < Grid.ROWS && game.Grid.Pawns[targetColumn, destinationRow] != null) destinationRow++;
 
             game.Grid.Pawns[targetColumn, destinationRow] = pawn;
 
-            game.ChangeLastMove(new Move(game.Moves[game.Turn - 1].PlayerName, targetColumn)
-            );
+            game.ChangeLastMove(new Move(game.Moves[game.Turn - 1].PlayerName, targetColumn));
         }
     }
 }

@@ -16,10 +16,10 @@ namespace RPower.Console
     [ExcludeFromCodeCoverage]
     internal static partial class Program
     {
-        private const string PION_ROUGE = " R ";
-        private const string PION_JAUNE = " Y ";
-        private const string PION_VIDE = " . ";
-        private const string PION_SCARRED = " X ";
+        private const string RED_PAWN = " R ";
+        private const string YELLOW_PAWN = " Y ";
+        private const string EMPTY_PAWN = " . ";
+        private const string SCARRED_PAWN = " X ";
         private const string SEPARATOR = "+---+---+---+---+---+---+---+";
         private const string BOX_TOP = "╔══════════════════════════════╗";
         private const string BOX_BOT = "╚══════════════════════════════╝\n";
@@ -43,9 +43,9 @@ namespace RPower.Console
 
         private static void PlayGame()
         {
-            int col = -1;
-
             ArgumentNullException.ThrowIfNull(gameManager.Game);
+
+            int col;
 
             System.Console.Clear();
             System.Console.WriteLine("Game Started!");
@@ -68,19 +68,23 @@ namespace RPower.Console
 
                 if (gameManager.IsGameOver())
                 {
-                    string loserName = string.Empty;
-                    string winnerName = gameManager.WinManager.GetWinnerName(gameManager.Game) ?? "";
-
-                    if (gameManager.WinManager.IsWinner(gameManager.Game.Grid))
-                    {
-                        foreach (Player p in gameManager.Game.Players) if (p.Name != winnerName) { loserName = p.Name; break; }
-                        SaveHistory(winnerName, loserName);
-                    }
-
-                    string message = string.IsNullOrEmpty(winnerName) ? "No winner, it's a draw!" : $"{winnerName} Wins!\nAnd {loserName} loses...";
-                    ShowEnd(message);
+                    GameOver();
                 }
             }
+        }
+
+        private static void GameOver()
+        {
+            ArgumentNullException.ThrowIfNull(gameManager.Game);
+
+            string winnerName = gameManager.WinManager.GetWinnerName(gameManager.Game) ?? gameManager.Game.Players[0].Name;
+            string loserName = gameManager.Game.Players.Single(p => p.Name != winnerName).Name;
+            bool isWin = gameManager.WinManager.IsWinner(gameManager.Game.Grid);
+
+            SaveHistory(winnerName, loserName, isWin);
+
+            string message = isWin ? $"{winnerName} Wins!\nAnd {loserName} loses..." : "No winner, it's a draw!";
+            ShowEnd(message);
         }
 
         private static void Menu()
@@ -127,7 +131,7 @@ namespace RPower.Console
         private static (string name, string effet) GetEventInfo(string eventName) => eventName switch
         {
             nameof(RatPassageEvent) => ("Rat Passage", "A rat crosses the grid and ejects 1 to 3 random pawns."),
-            nameof(SteamLeakEvent) => ("Steam Leak", "3 consecutive columns become invisible."),
+            nameof(SteamLeakEvent) => ("Steam Leak", "3 consecutive columns are blocked and not visibles."),
             nameof(UnstableFloorEvent) => ("Unstable Floor", "A random column shakes: all its pawns move down one space (the bottom one is ejected)."),
             nameof(StormEvent) => ("Storm", "An entire column is cleared."),
             nameof(TremblingHandEvent) => ("Trembling Hand", "The active player might drop their pawn in a column adjacent to the intended one."),
@@ -148,11 +152,7 @@ namespace RPower.Console
             System.Console.WriteLine("4. Exit\n");
 
             int choice = ReadIntChoice("Your choice", 1, 4);
-            return HandleMainMenuChoice(choice);
-        }
 
-        static bool HandleMainMenuChoice(int choice)
-        {
             switch (choice)
             {
                 case 1:
@@ -186,23 +186,22 @@ namespace RPower.Console
             }
         }
 
-        private static void SaveHistory(string winner, string loser)
+        private static void SaveHistory(string winner, string loser, bool isWin)
         {
             int id = 0;
             GameHistory[]? gameHistories = loadManager.LoadHistory();
 
-            if (! (gameHistories == null || gameHistories.Length == 0))
-            {
-                id = gameHistories.Length;
-                gameHistories[id % GameHistory.HISTORY_SIZE] = new GameHistory(id, winner, loser);
-                saveManager.SaveHistory(gameHistories);
-            }
-            else
+            if (gameHistories == null || gameHistories.Length == 0)
             {
                 gameHistories = new GameHistory[GameHistory.HISTORY_SIZE];
-                gameHistories[0] = new GameHistory(id, winner, loser);
+                gameHistories[0] = new GameHistory(0, winner, loser, isWin);
                 saveManager.SaveHistory(gameHistories);
+                return;
             }
+
+            foreach (GameHistory gameHistory in gameHistories) if (gameHistory != null) id++;
+            gameHistories[id % GameHistory.HISTORY_SIZE] = new GameHistory(id, winner, loser, isWin);
+            saveManager.SaveHistory(gameHistories);
         }
 
         private static void ShowHistory()
@@ -222,9 +221,10 @@ namespace RPower.Console
 
             foreach (GameHistory history in gameHistories)
             {
-                if(history != null)
+                if(history != null && history.IsWin)
                 {
-                    System.Console.WriteLine($"Game #{history.Id + 1}:\t\tWinner: {history.WinnerName}\tLoser: {history.LoserName}");
+                    if (history.IsWin) System.Console.WriteLine($"Game #{history.Id + 1}:\t\tWinner: {history.WinnerName}\tLoser: {history.LoserName}");
+                    else System.Console.WriteLine($"Game #{history.Id + 1}:\tDraw\t{history.WinnerName} vs {history.LoserName}");
                 }
             }
 
@@ -316,17 +316,6 @@ namespace RPower.Console
 
             int col = gameManager.BotManager.ChooseColumn(gameManager.Game.Grid, gameManager.Game.Players[1].Color);
 
-            if (BlockedColumnVerification(col))
-            {
-                for (int i = 0; i < Grid.COLUMNS; i++)
-                {
-                    if (!BlockedColumnVerification(i) && !gameManager.Game.Grid.IsColumnFull(i))
-                    {
-                        col = i;
-                        break;
-                    }
-                }
-            }
             System.Console.WriteLine($"\n{gameManager.Game.Players[1].Name} chooses column {col + 1}.");
             Thread.Sleep(1250);
             return col;
@@ -351,7 +340,7 @@ namespace RPower.Console
 
                 if (col == -1) return col;
 
-                if (BlockedColumnVerification(col))
+                if (gameManager.Game.Grid.IsColumnBlocked(col))
                 {
                     System.Console.ForegroundColor = ConsoleColor.Magenta;
                     System.Console.WriteLine($"Column {col + 1} is blocked! Try another one.");
@@ -366,11 +355,13 @@ namespace RPower.Console
 
         private static void ShowGrid()
         {
+            ArgumentNullException.ThrowIfNull(gameManager.Game);
+
             System.Console.WriteLine();
 
             for(int x = 0; x < Grid.COLUMNS; x++)
             {
-                if(BlockedColumnVerification(x))
+                if(gameManager.Game.Grid.IsColumnBlocked(x))
                 {
                     System.Console.ForegroundColor = ConsoleColor.Magenta;
                     System.Console.Write($"  {x + 1} ");
@@ -395,7 +386,7 @@ namespace RPower.Console
         {
             ArgumentNullException.ThrowIfNull(gameManager.Game);
 
-            if (BlockedColumnVerification(x))
+            if (gameManager.Game.Grid.IsColumnBlocked(x))
             {
                 ShowBlockedCell();
                 return;
@@ -406,20 +397,18 @@ namespace RPower.Console
 
         private static void ShowPawnCell(int x, int y)
         {
-            Pawn? pion = gameManager.Game!.Grid.Pawns[x, y];
+            Pawn? pawn = gameManager.Game?.Grid.Pawns[x, y];
 
-            if (pion == null)
+            if (pawn == null)
             {
                 ShowScarredCell(x, y);
                 System.Console.Write("|");
                 return;
             }
 
-            System.Console.ForegroundColor = pion.Color == Color.RED ? ConsoleColor.Red : ConsoleColor.Yellow;
+            System.Console.ForegroundColor = pawn.Color == Color.RED ? ConsoleColor.Red : ConsoleColor.Yellow;
 
-            System.Console.Write(
-                pion.Color == Color.RED ? PION_ROUGE : PION_JAUNE
-            );
+            System.Console.Write(pawn.Color == Color.RED ? RED_PAWN : YELLOW_PAWN);
 
             System.Console.ResetColor();
             System.Console.Write("|");
@@ -428,22 +417,24 @@ namespace RPower.Console
         private static void ShowBlockedCell()
         {
             System.Console.ForegroundColor = ConsoleColor.Magenta;
-            System.Console.Write(" X ");
+            System.Console.Write(SCARRED_PAWN);
             System.Console.ResetColor();
             System.Console.Write("|");
         }
 
         private static void ShowScarredCell(int x, int y)
         {
-            if (gameManager.Game!.Grid.ScarredPawns[x, y])
+            ArgumentNullException.ThrowIfNull(gameManager.Game);
+
+            if (gameManager.Game.Grid.ScarredPawns[x, y])
             {
                 System.Console.ForegroundColor = ConsoleColor.DarkBlue;
-                System.Console.Write(PION_SCARRED);
+                System.Console.Write(SCARRED_PAWN);
                 System.Console.ResetColor();
             }
             else
             {
-                System.Console.Write(PION_VIDE);
+                System.Console.Write(EMPTY_PAWN);
             }
         }
 
@@ -464,13 +455,6 @@ namespace RPower.Console
                 System.Console.WriteLine(CONTINU);
                 System.Console.ReadLine();
             }
-        }
-
-        private static bool BlockedColumnVerification(int col)
-        {
-            ArgumentNullException.ThrowIfNull(gameManager.Game);
-
-            return gameManager.Game.BlockedColumns[col];
         }
 
         private static void ShowTitle()
@@ -614,8 +598,7 @@ namespace RPower.Console
             while (true)
             {
                 System.Console.Write($"{message} ({min}-{max}): ");
-                if (int.TryParse(System.Console.ReadLine(), out int input) && input >= min && input <= max)
-                    return input;
+                if (int.TryParse(System.Console.ReadLine(), out int input) && input >= min && input <= max) return input;
                 System.Console.WriteLine("Invalid entry.");
             }
         }
