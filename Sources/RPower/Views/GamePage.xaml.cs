@@ -1,10 +1,11 @@
-using RPower.Lib.Events;
-using RPower.Lib.Manager;
-using RPower.Lib.Model;
-using System.Windows.Input;
 using Microsoft.Maui.Controls.Shapes;
-using GameGrid = RPower.Lib.Model.Grid;
-using ModelColor = RPower.Lib.Model.Color;
+using RPower.Lib.EventArgs;
+using RPower.Lib.Managers;
+using RPower.Lib.Models;
+using RPower.Lib.Persistence;
+using System.Windows.Input;
+using GameGrid = RPower.Lib.Models.Grid;
+using ModelColor = RPower.Lib.Models.Color;
 
 namespace RPower.Views;
 
@@ -13,8 +14,8 @@ public partial class GamePage : ContentPage
 {
     public string Mode { get; set; } = "HvH";
 
-    private readonly GameManager _gameMgr = new GameManager();
-    private readonly PersistenceManager _persistence = new PersistenceManager();
+    private readonly GameManager _gameMgr;
+    private readonly ISaveManager _saveManager;
     private Game? _currentGame;
 
     private bool _currentPlayerIsBot = false;
@@ -148,9 +149,13 @@ public partial class GamePage : ContentPage
 
     // ── Constructeur ─────────────────────────────────────────────────────────
 
-    public GamePage()
+    public GamePage(GameManager gameManager, ISaveManager saveManager)
     {
         InitializeComponent();
+
+        _gameMgr = gameManager;
+        _saveManager = saveManager;
+
         BindingContext = this;
 
         DropCommand = new Command<string>(OnDrop);
@@ -168,70 +173,80 @@ public partial class GamePage : ContentPage
                 _previousColors[r, c] = "#0D2B6E";
     }
 
-    // ── Abonnements aux événements ───────────────────────────────────────────
+    // ── Abonnements aux événements (vrais événements du backend) ──────────────
 
     private void AbonnerEvenements()
     {
-        _gameMgr.GameStarted += OnGameStarted;
         _gameMgr.TurnChanged += OnTurnChanged;
-        _gameMgr.MoveMade += OnMoveMade;
-        _gameMgr.GameEnded += OnGameEnded;
-        _gameMgr.EventManager.GameEventTriggered += OnGameEventTriggered;
+        _gameMgr.EventManager.GameEventPlayed += OnGameEventPlayed;
     }
 
     // ── Handlers ────────────────────────────────────────────────────────────
-
-    private void OnGameStarted(object? sender, GameStartedEventArgs e)
-    {
-        Player1Name = e.PlayerNames[0].ToUpper();
-        Player2Name = e.PlayerNames.Length > 1 ? e.PlayerNames[1].ToUpper() : "PLAYER 2";
-    }
 
     private void OnTurnChanged(object? sender, TurnChangedEventArgs e)
     {
         _currentPlayerIsBot = e.CurrentPlayer.IsBot;
         if (e.CurrentPlayer.IsBot)
             _botColor = e.CurrentPlayer.Color;
+
         CurrentTurnLabel = e.CurrentPlayer.Name.ToUpper();
-        AppliquerColonnesBloquees();
-        TriggerBotSiNecessaire();
-    }
 
-    private void OnMoveMade(object? sender, MoveMadeEventArgs e)
-    {
+        // Rafraîchir l'affichage visuel du plateau à chaque changement de tour
         SyncGrille();
+        SyncColonnesBloquees();
+
+        // Vérification de fin de partie via le WinManager du moteur de jeu
+        VerifierFinDePartie();
+
+        if (!_partieTerminee)
+        {
+            _ = TriggerBotSiNecessaire();
+        }
     }
 
-    private void OnGameEnded(object? sender, GameEndedEventArgs e)
+    private void OnGameEventPlayed(object? sender, GameEventPlayedEventArgs e)
     {
-        _partieTerminee = true;
-        GameOverMessage = string.IsNullOrEmpty(e.Winner)
-            ? "No winner (Draw)!"
-            : $"{e.Winner} Wins!";
-        SyncGrille();
-        IsGameOverVisible = true;
-    }
-
-    private void OnGameEventTriggered(object? sender, GameEventTriggeredEventArgs e)
-    {
-        (string nom, string effet) = GetEventInfo(e.EventName);
+        (string nom, string effet) = GetEventInfo(e.Name);
         EventName = nom;
         EventDescription = e.Player != null
             ? $"{effet}\nAffected: {e.Player.Name}"
             : effet;
+
         SyncGrille();
         SyncColonnesBloquees();
         IsEventOverlayVisible = true;
+    }
+
+    private void VerifierFinDePartie()
+    {
+        if (_gameMgr.Game == null) return;
+
+        if (_gameMgr.IsGameOver())
+        {
+            _partieTerminee = true;
+
+            string? winnerName = _gameMgr.WinManager.GetWinnerName(_gameMgr.Game);
+            bool isWin = _gameMgr.WinManager.IsWinner(_gameMgr.Game.Grid);
+
+            if (isWin && !string.IsNullOrEmpty(winnerName))
+            {
+                GameOverMessage = $"{winnerName.ToUpper()} WINS!";
+            }
+            else
+            {
+                GameOverMessage = "NO WINNER (DRAW)!";
+            }
+
+            IsGameOverVisible = true;
+        }
     }
 
     // ── Synchronisation visuelle & Animation de chute ────────────────────────
 
     private void SyncGrille()
     {
-        if (_currentGame == null) return;
+        if (_gameMgr.Game == null) return;
 
-        // Pour les événements globaux (comme le rat ou la tempête), on nettoie les anciens pions animés restants
-        // afin de reconstruire la grille proprement selon l'état réel du moteur de jeu
         var elementsAEnlever = BoardGrid.Children.OfType<Border>().ToList();
         foreach (var item in elementsAEnlever)
         {
@@ -242,21 +257,21 @@ public partial class GamePage : ContentPage
         {
             for (int row = 0; row < GameGrid.ROWS; row++)
             {
-                Pawn? pawn = _currentGame.Grid.Get(col, row);
+                // Correction : Utilisation des tableaux directs .Pawns et .ScarredPawns du backend
+                Pawn? pawn = _gameMgr.Game.Grid.Pawns[col, row];
                 string couleur;
+
                 if (pawn == null)
-                    couleur = _currentGame.Grid.IsScarred(col, row) ? "#660066" : "#0D2B6E";
+                    couleur = _gameMgr.Game.Grid.ScarredPawns[col, row] ? "#660066" : "#0D2B6E";
                 else
                     couleur = pawn.Color == ModelColor.RED ? "#CC0000" : "#DDAA00";
 
                 int ligneVisuelle = (GameGrid.ROWS - 1) - row;
 
-                // Cas 1 : La case vient d'être jouée à l'instant -> On lance l'animation de chute
                 if (_previousColors[ligneVisuelle, col] == "#0D2B6E" && (couleur == "#CC0000" || couleur == "#DDAA00"))
                 {
                     AnimerChutePion(ligneVisuelle, col, couleur);
                 }
-                // Cas 2 : La case contient déjà un pion fixe (chargement, événement, etc.)
                 else if (couleur != "#0D2B6E")
                 {
                     CreerPionFixeImmediat(ligneVisuelle, col, couleur);
@@ -279,29 +294,21 @@ public partial class GamePage : ContentPage
     {
         var fallingPawn = GenereVisuelPion(colorHex);
 
-        // Positionnement initial en haut de la grille (Ligne 0, Colonne cible)
         Microsoft.Maui.Controls.Grid.SetRow(fallingPawn, 0);
         Microsoft.Maui.Controls.Grid.SetColumn(fallingPawn, col);
 
-        // Hors-champ au-dessus du plateau
         fallingPawn.TranslationY = -400;
-
-        // Ajout dans la grille (passe automatiquement devant les boutons transparents du XAML)
         BoardGrid.Children.Add(fallingPawn);
 
-        // Calcul exact de la distance de chute (50px par cellule + RowSpacing de 6px)
         double distanceParLigne = 50 + BoardGrid.RowSpacing;
         double targetTranslationY = row * distanceParLigne;
 
-        // Lancement de la chute fluide avec un rebond réaliste en bas
         await fallingPawn.TranslateTo(0, targetTranslationY, 400, Easing.BounceOut);
 
-        // MODIFICATION CRUCIALE : On change sa position Grid définitive au lieu de le détruire !
-        fallingPawn.TranslationY = 0; // On réinitialise la translation
-        Microsoft.Maui.Controls.Grid.SetRow(fallingPawn, row); // Et on le fixe sur sa ligne d'arrivée définitive
+        fallingPawn.TranslationY = 0;
+        Microsoft.Maui.Controls.Grid.SetRow(fallingPawn, row);
     }
 
-    // Helper pour générer le visuel parfait d'un pion circulaire
     private Border GenereVisuelPion(string colorHex)
     {
         return new Border
@@ -312,7 +319,7 @@ public partial class GamePage : ContentPage
             Stroke = Microsoft.Maui.Graphics.Color.FromArgb("#1E5FCC"),
             StrokeThickness = 2,
             StrokeShape = new RoundRectangle { CornerRadius = 30 },
-            InputTransparent = true, // Permet de cliquer à travers pour continuer à jouer
+            InputTransparent = true,
             HorizontalOptions = LayoutOptions.Center,
             VerticalOptions = LayoutOptions.Center
         };
@@ -320,9 +327,12 @@ public partial class GamePage : ContentPage
 
     private void SyncColonnesBloquees()
     {
-        if (_currentGame == null) return;
+        if (_gameMgr.Game == null) return;
+
+        // Correction : Le moteur vérifie si la colonne est bloquée via IsColumnBlocked(i)
         for (int i = 0; i < GameGrid.COLUMNS; i++)
-            _localBlocked[i] = _currentGame.BlockedColumns.ContainsKey(i);
+            _localBlocked[i] = _gameMgr.Game.Grid.IsColumnBlocked(i);
+
         AppliquerColonnesBloquees();
     }
 
@@ -336,17 +346,19 @@ public partial class GamePage : ContentPage
 
     private void OnDrop(string colStr)
     {
-        if (_currentGame == null || _partieTerminee) return;
+        if (_gameMgr.Game == null || _partieTerminee) return;
         if (IsEventOverlayVisible) return;
         if (_currentPlayerIsBot) return;
         if (!int.TryParse(colStr, out int col)) return;
-        _gameMgr.PlayTurn(_currentGame, col);
+
+        // Correction : PlayTurn ne prend que l'index de la colonne dans ton GameManager
+        _gameMgr.PlayTurn(col);
     }
 
     private void OnDismissEvent()
     {
         IsEventOverlayVisible = false;
-        TriggerBotSiNecessaire();
+        _ = TriggerBotSiNecessaire();
     }
 
     private void OnDismissGameOver()
@@ -356,7 +368,7 @@ public partial class GamePage : ContentPage
 
     private async Task TriggerBotSiNecessaire()
     {
-        if (_currentGame == null || _partieTerminee) return;
+        if (_gameMgr.Game == null || _partieTerminee) return;
         if (IsEventOverlayVisible) return;
         if (!_currentPlayerIsBot) return;
         if (_botPlaying) return;
@@ -365,7 +377,7 @@ public partial class GamePage : ContentPage
         try
         {
             await Task.Delay(1500);
-            int col = _gameMgr.BotManager.ChooseColumn(_currentGame.Grid, _botColor);
+            int col = _gameMgr.BotManager.ChooseColumn(_gameMgr.Game.Grid, _botColor);
 
             if (_localBlocked[col])
             {
@@ -376,7 +388,9 @@ public partial class GamePage : ContentPage
                 }
                 if (col == -1) return;
             }
-            _gameMgr.PlayTurn(_currentGame, col);
+
+            // Correction : Appel conforme à ton GameManager d'origine
+            _gameMgr.PlayTurn(col);
         }
         finally
         {
@@ -384,11 +398,11 @@ public partial class GamePage : ContentPage
         }
     }
 
-    // ── Quitter et sauvegarder ───────────────────────────────────────────────
+    // ── Quitter et sauvegarder avec ISaveManager injecté ──────────────────────
 
     private async void OnQuitClicked(object sender, EventArgs e)
     {
-        if (_currentGame == null || _partieTerminee)
+        if (_gameMgr.Game == null || _partieTerminee)
         {
             await Shell.Current.GoToAsync("//MainPage");
             return;
@@ -404,17 +418,17 @@ public partial class GamePage : ContentPage
 
         int slot = action switch
         {
-            "Slot 1" => 1,
-            "Slot 2" => 2,
-            "Slot 3" => 3,
-            "Slot 4" => 4,
-            "Slot 5" => 5,
+            "Slot 1" => 0, // Les index commencent généralement à 0 dans ton XmlSaveManager (Slot 1 = index 0)
+            "Slot 2" => 1,
+            "Slot 3" => 2,
+            "Slot 4" => 3,
+            "Slot 5" => 4,
             _ => -1
         };
 
         if (slot == -1) return;
 
-        _persistence.SaveGame(slot, _currentGame);
+        _saveManager.SaveGame(slot, _gameMgr.Game);
         await Shell.Current.GoToAsync("//MainPage");
     }
 
@@ -427,6 +441,17 @@ public partial class GamePage : ContentPage
         Player2Label.Text = isBotMode ? "Player 2 (BOT - YELLOW)" : "Player 2 (YELLOW)";
         Player2NameEntry.Text = isBotMode ? "BOT" : "Player 2";
         Player2NameEntry.IsEnabled = !isBotMode;
+
+        // Si une partie est déjà pré-chargée (via le menu charger), on synchronise immédiatement
+        if (_gameMgr.Game != null)
+        {
+            _partieTerminee = _gameMgr.IsGameOver();
+            Player1Name = _gameMgr.Game.Players[0].Name.ToUpper();
+            Player2Name = _gameMgr.Game.Players[1].Name.ToUpper();
+            NameInputOverlay.IsVisible = false;
+            SyncGrille();
+            SyncColonnesBloquees();
+        }
     }
 
     private void OnStartGameClicked(object sender, EventArgs e)
@@ -442,7 +467,6 @@ public partial class GamePage : ContentPage
 
         InitializePreviousColors();
 
-        // On nettoie complètement la grille des anciens pions Borders graphiques
         var elementsAEnlever = BoardGrid.Children.OfType<Border>().ToList();
         foreach (var item in elementsAEnlever)
         {
@@ -455,8 +479,14 @@ public partial class GamePage : ContentPage
             SetValue(_blockedProperties[i], false);
         }
 
-        _currentGame = new Game(new[] { p1, p2 }, Mode == "BvH");
-        _gameMgr.StartGame(_currentGame);
+        string[] players = { p1, p2 };
+        bool isBot = Mode == "BvH";
+
+        // Alignement exact avec la méthode NewGame(string[] players, bool isBot) de ton GameManager console
+        _gameMgr.NewGame(players, isBot);
+
+        Player1Name = p1.ToUpper();
+        Player2Name = p2.ToUpper();
         NameInputOverlay.IsVisible = false;
     }
 
@@ -472,7 +502,6 @@ public partial class GamePage : ContentPage
         nameof(RatPassageEvent) => ("Rat Scurry", "A rat crosses the grid and ejects 1 to 3 random pawns."),
         nameof(SteamLeakEvent) => ("Steam Leak", "3 consecutive columns become inaccessible."),
         nameof(UnstableFloorEvent) => ("Unstable Floor", "A random column shakes: all its pawns move down one space."),
-        nameof(InstableFloorEvent) => ("Unstable Floor", "A random column shakes: all its pawns move down one space."),
         nameof(StormEvent) => ("Storm", "An entire column is cleared."),
         nameof(TremblingHandEvent) => ("Trembling Hand", "The active player's pawn may fall in an adjacent column."),
         nameof(AdrenalineEvent) => ("Adrenaline", "The player takes two consecutive turns."),
