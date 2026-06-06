@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using Plugin.Maui.Audio; // <-- 1. AJOUT ICI
 using RPower.Views;
 
 namespace RPower;
@@ -14,11 +15,16 @@ public static class MauiProgram
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                fonts.AddFont("Mosart.ttf", "Mosart");
             });
 
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
+
+        // --- 2. AJOUT DE L'AUDIO ICI ---
+        builder.Services.AddSingleton(AudioManager.Current);
+        // -------------------------------
 
         // MAUI views
         builder.Services.AddTransient<MainPage>();
