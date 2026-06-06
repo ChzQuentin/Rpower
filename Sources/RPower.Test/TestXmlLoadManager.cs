@@ -1,7 +1,4 @@
 ﻿using RPower.Xml;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace RPower.Test
 {
@@ -27,6 +24,7 @@ namespace RPower.Test
                 if (File.Exists(historyPath)) File.Delete(historyPath);
             }
         }
+
         [Fact]
         public void LoadGame_WhenFileDoesNotExist_ReturnsNull()
         {

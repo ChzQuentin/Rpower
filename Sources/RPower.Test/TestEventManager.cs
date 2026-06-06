@@ -1,8 +1,5 @@
 ﻿using RPower.Lib.Managers;
 using RPower.Lib.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace RPower.Test
 {
@@ -16,7 +13,7 @@ namespace RPower.Test
             string[] playerNames = { "Joueur1", "Joueur2" };
 
             
-            var game = new Game(playerNames, isBot: false);
+            var game = new Game(playerNames, false);
             game.CurrentPlayerName = "Joueur1";
 
             GameEvent[] envEvents = { new StormEvent() };
@@ -39,8 +36,6 @@ namespace RPower.Test
             Assert.True(eventWasRaised);
             Assert.False(string.IsNullOrEmpty(raisedEventName));
         }
-
-
 
         [Fact]
         public void LaunchEvent_WhenPlayerEventSelected_PassesCurrentPlayerInArgs()
@@ -87,6 +82,5 @@ namespace RPower.Test
                 Assert.Equal("Joueur1", playerReceivedInArgs.Name);
             }
         }
-
     }
 }
