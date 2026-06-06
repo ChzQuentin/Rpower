@@ -7,17 +7,14 @@ namespace RPower.Views;
 public partial class SavedGamePage : ContentPage
 {
     private readonly GameManager gameManager = App.Current.GameManager;
-
     private readonly ILoadManager loadManager = App.Current.LoadManager;
 
     private readonly Label[] labels;
-
     private readonly Button[] buttons;
 
     public SavedGamePage()
     {
         InitializeComponent();
-
         labels = [SlotLabel1, SlotLabel2, SlotLabel3, SlotLabel4, SlotLabel5];
         buttons = [SlotButton1, SlotButton2, SlotButton3, SlotButton4, SlotButton5];
     }
@@ -62,16 +59,13 @@ public partial class SavedGamePage : ContentPage
         if (!int.TryParse(btn.CommandParameter?.ToString(), out int displaySlot)) return;
 
         int slotIndex = displaySlot - 1;
-
         Game? game = loadManager.LoadGame(slotIndex);
 
         if (game != null)
         {
             gameManager.Game = game;
-
             bool hasBot = game.Players.Any(p => p.IsBot);
             string mode = hasBot ? "BvH" : "HvH";
-
             await Shell.Current.GoToAsync($"{nameof(GamePage)}?mode={mode}");
         }
         else

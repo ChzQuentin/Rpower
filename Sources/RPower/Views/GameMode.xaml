@@ -5,68 +5,74 @@
              Title="RPower"
              BackgroundImageSource="home_page.png">
 
-    <Grid HorizontalOptions="Center"
-          VerticalOptions="Center">
+    <Grid>
+
         
-        <VerticalStackLayout Spacing="16"
-                             HorizontalOptions="Center"
-                             VerticalOptions="Center">
 
-            <Label Text="SELECT MODE"
-                   TextColor="White"
-                   FontFamily="Mosart"
-                   FontSize="32"
-                   FontAttributes="Bold"
-                   HorizontalOptions="Center"/>
+        <Grid HorizontalOptions="Center"
+              VerticalOptions="Center">
 
-            <Button Text="HUMAN VS HUMAN"
-                    BackgroundColor="#1A1A1A"
-                    BorderColor="#A9A9A9"
-                    BorderWidth="1"
-                    TextColor="White"
-                    FontFamily="Mosart"
-                    FontSize="20"
-                    WidthRequest="220"
-                    HeightRequest="55"
-                    CornerRadius="8"
-                    Clicked="OnHumanVsHumanClicked"/>
+            <VerticalStackLayout Spacing="16"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center">
 
-            <Button Text="BOT VS HUMAN"
-                    BackgroundColor="#1A1A1A"
-                    BorderColor="#A9A9A9"
-                    BorderWidth="1"
-                    TextColor="White"
-                    FontFamily="Mosart"
-                    FontSize="20"
-                    WidthRequest="220"
-                    HeightRequest="55"
-                    CornerRadius="8"
-                    Clicked="OnBotVsHumanClicked"/>
+                <Label Text="SELECT MODE"
+                       TextColor="White"
+                       FontFamily="Mosart"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
 
-            <Button Text="LOAD GAME"
-                    BackgroundColor="#1A1A1A"
-                    BorderColor="#A9A9A9"
-                    BorderWidth="1"
-                    TextColor="White"
-                    FontFamily="Mosart"
-                    FontSize="20"
-                    WidthRequest="220"
-                    HeightRequest="55"
-                    CornerRadius="8"
-                    Clicked="OnSavedGameClicked"/>
+                <Button Text="HUMAN VS HUMAN"
+                        BackgroundColor="#1A1A1A"
+                        BorderColor="#A9A9A9"
+                        BorderWidth="1"
+                        TextColor="White"
+                        FontFamily="Mosart"
+                        FontSize="20"
+                        WidthRequest="220"
+                        HeightRequest="55"
+                        CornerRadius="8"
+                        Clicked="OnHumanVsHumanClicked"/>
 
-            <Button Text="BACK"
-                    BackgroundColor="Transparent"
-                    BorderColor="Transparent"
-                    TextColor="#A9A9A9"
-                    FontFamily="Mosart"
-                    FontSize="18"
-                    WidthRequest="220"
-                    HeightRequest="40"
-                    Clicked="OnBackClicked"/>
+                <Button Text="BOT VS HUMAN"
+                        BackgroundColor="#1A1A1A"
+                        BorderColor="#A9A9A9"
+                        BorderWidth="1"
+                        TextColor="White"
+                        FontFamily="Mosart"
+                        FontSize="20"
+                        WidthRequest="220"
+                        HeightRequest="55"
+                        CornerRadius="8"
+                        Clicked="OnBotVsHumanClicked"/>
 
-        </VerticalStackLayout>
-        
+                <Button Text="LOAD GAME"
+                        BackgroundColor="#1A1A1A"
+                        BorderColor="#A9A9A9"
+                        BorderWidth="1"
+                        TextColor="White"
+                        FontFamily="Mosart"
+                        FontSize="20"
+                        WidthRequest="220"
+                        HeightRequest="55"
+                        CornerRadius="8"
+                        Clicked="OnSavedGameClicked"/>
+
+                <Button Text="BACK"
+                        BackgroundColor="Transparent"
+                        BorderColor="Transparent"
+                        TextColor="#A9A9A9"
+                        FontFamily="Mosart"
+                        FontSize="18"
+                        WidthRequest="220"
+                        HeightRequest="40"
+                        Clicked="OnBackClicked"/>
+
+            </VerticalStackLayout>
+
+        </Grid>
+
     </Grid>
 
 </ContentPage>

@@ -3,6 +3,7 @@ using RPower.Lib.EventArgs;
 using RPower.Lib.Managers;
 using RPower.Lib.Models;
 using RPower.Lib.Persistence;
+using System.Security.Cryptography;
 using System.Windows.Input;
 using GameGrid = RPower.Lib.Models.Grid;
 using ModelColor = RPower.Lib.Models.Color;
@@ -12,27 +13,33 @@ namespace RPower.Views;
 [QueryProperty(nameof(Mode), "mode")]
 public partial class GamePage : ContentPage
 {
+    // --- AJOUT DE LA PROPRIÉTÉ MANQUANTE POUR CORRIGER LES ERREURS ---
+    public static readonly BindableProperty TagProperty =
+        BindableProperty.CreateAttached("Tag", typeof(string), typeof(GamePage), string.Empty);
+    // ------------------------------------------------------------------
+
     public string Mode { get; set; } = "HvH";
 
     private readonly GameManager gameManager = App.Current.GameManager;
-
     private readonly ISaveManager saveManager = App.Current.SaveManager;
+    private readonly IScoreManager scoreManager = App.Current.ScoreManager;
 
     private bool currentPlayerIsBot = false;
-
     private bool partieTerminee = false;
-
     private bool botPlaying = false;
-
     private ModelColor botColor = ModelColor.YELLOW;
+    private bool isColorblind = false;
 
-    private readonly bool[] localBlocked = new bool[7];
-
-    // Board matix
+    private bool _isProcessingDrop = false;
 
     private readonly string[,] previousColors = new string[6, 7];
+    private string[,]? snapshotAvantEvent = null;
+    private string _dernierEvent = "";
 
-    // Bindables properties
+    // --- VARIABLES AUDIO PRÉCHARGÉES ---
+    private Plugin.Maui.Audio.IAudioPlayer? _pawnPlayer;
+    private Plugin.Maui.Audio.IAudioPlayer? _victoirePlayer;
+    // -----------------------------------
 
     public static readonly BindableProperty Player1NameProperty =
         BindableProperty.Create(nameof(Player1Name), typeof(string), typeof(GamePage), "PLAYER 1");
@@ -98,35 +105,13 @@ public partial class GamePage : ContentPage
         set => SetValue(GameOverMessageProperty, value);
     }
 
-    // Blocked Columns
-
-    private static BindableProperty MakeBlockedProp(string name) =>
-        BindableProperty.Create(name, typeof(bool), typeof(GamePage), false);
-
-    public static readonly BindableProperty Col0BlockedProperty = MakeBlockedProp(nameof(Col0Blocked));
-    public static readonly BindableProperty Col1BlockedProperty = MakeBlockedProp(nameof(Col1Blocked));
-    public static readonly BindableProperty Col2BlockedProperty = MakeBlockedProp(nameof(Col2Blocked));
-    public static readonly BindableProperty Col3BlockedProperty = MakeBlockedProp(nameof(Col3Blocked));
-    public static readonly BindableProperty Col4BlockedProperty = MakeBlockedProp(nameof(Col4Blocked));
-    public static readonly BindableProperty Col5BlockedProperty = MakeBlockedProp(nameof(Col5Blocked));
-    public static readonly BindableProperty Col6BlockedProperty = MakeBlockedProp(nameof(Col6Blocked));
-
-    public bool Col0Blocked { get => (bool)GetValue(Col0BlockedProperty); set => SetValue(Col0BlockedProperty, value); }
-    public bool Col1Blocked { get => (bool)GetValue(Col1BlockedProperty); set => SetValue(Col1BlockedProperty, value); }
-    public bool Col2Blocked { get => (bool)GetValue(Col2BlockedProperty); set => SetValue(Col2BlockedProperty, value); }
-    public bool Col3Blocked { get => (bool)GetValue(Col3BlockedProperty); set => SetValue(Col3BlockedProperty, value); }
-    public bool Col4Blocked { get => (bool)GetValue(Col4BlockedProperty); set => SetValue(Col4BlockedProperty, value); }
-    public bool Col5Blocked { get => (bool)GetValue(Col5BlockedProperty); set => SetValue(Col5BlockedProperty, value); }
-    public bool Col6Blocked { get => (bool)GetValue(Col6BlockedProperty); set => SetValue(Col6BlockedProperty, value); }
-
-    private static readonly BindableProperty[] _blockedProperties =
+    public static readonly BindableProperty GameOverSubtitleProperty =
+        BindableProperty.Create(nameof(GameOverSubtitle), typeof(string), typeof(GamePage), "");
+    public string GameOverSubtitle
     {
-        Col0BlockedProperty, Col1BlockedProperty, Col2BlockedProperty,
-        Col3BlockedProperty, Col4BlockedProperty, Col5BlockedProperty,
-        Col6BlockedProperty
-    };
-
-    // Commands
+        get => (string)GetValue(GameOverSubtitleProperty);
+        set => SetValue(GameOverSubtitleProperty, value);
+    }
 
     public static readonly BindableProperty DropCommandProperty =
         BindableProperty.Create(nameof(DropCommand), typeof(ICommand), typeof(GamePage), null);
@@ -152,12 +137,9 @@ public partial class GamePage : ContentPage
         private set => SetValue(DismissGameOverCommandProperty, value);
     }
 
-    // Constructor
-
     public GamePage()
     {
         InitializeComponent();
-
         BindingContext = this;
 
         DropCommand = new Command<string>(OnDrop);
@@ -165,193 +147,382 @@ public partial class GamePage : ContentPage
         DismissGameOverCommand = new Command(OnDismissGameOver);
 
         InitializePreviousColors();
-        AbonnerEvenements();
+        SubscribeEvents();
+        BuildEmptyBoard();
     }
 
     private void InitializePreviousColors()
     {
         for (int r = 0; r < 6; r++)
             for (int c = 0; c < 7; c++)
-                previousColors[r, c] = "#0D2B6E";
+                previousColors[r, c] = "empty";
     }
 
-    // Event subsciption
+    private void BuildEmptyBoard()
+    {
+        BoardGrid.Children.Clear();
 
-    private void AbonnerEvenements()
+        for (int row = 0; row < 6; row++)
+        {
+            for (int col = 0; col < 7; col++)
+            {
+                var container = new Microsoft.Maui.Controls.Grid
+                {
+                    WidthRequest = 50,
+                    HeightRequest = 50,
+                    InputTransparent = true,
+                    HorizontalOptions = LayoutOptions.Center,
+                    VerticalOptions = LayoutOptions.Center
+                };
+
+                var cell = new Border
+                {
+                    BackgroundColor = Microsoft.Maui.Graphics.Color.FromArgb("#0D2B6E"),
+                    StrokeThickness = 0,
+                    StrokeShape = new RoundRectangle { CornerRadius = 30 },
+                    InputTransparent = true,
+                    HorizontalOptions = LayoutOptions.Fill,
+                    VerticalOptions = LayoutOptions.Fill
+                };
+                cell.SetValue(TagProperty, "cell");
+
+                var emojiLabel = new Label
+                {
+                    Text = "",
+                    FontSize = 20,
+                    HorizontalOptions = LayoutOptions.Center,
+                    VerticalOptions = LayoutOptions.Center,
+                    InputTransparent = true,
+                    IsVisible = false
+                };
+                emojiLabel.SetValue(TagProperty, "emoji");
+
+                container.Add(cell);
+                container.Add(emojiLabel);
+
+                Microsoft.Maui.Controls.Grid.SetRow(container, row);
+                Microsoft.Maui.Controls.Grid.SetColumn(container, col);
+                BoardGrid.Children.Add(container);
+            }
+        }
+    }
+
+    private Microsoft.Maui.Controls.Grid? GetContainer(int row, int col)
+        => BoardGrid.Children
+            .OfType<Microsoft.Maui.Controls.Grid>()
+            .FirstOrDefault(g =>
+                Microsoft.Maui.Controls.Grid.GetRow(g) == row &&
+                Microsoft.Maui.Controls.Grid.GetColumn(g) == col);
+
+    private Border? GetCellBorder(Microsoft.Maui.Controls.Grid container)
+        => container.Children.OfType<Border>()
+            .FirstOrDefault(b => (string?)b.GetValue(TagProperty) == "cell");
+
+    private Label? GetEmojiLabel(Microsoft.Maui.Controls.Grid container)
+        => container.Children.OfType<Label>()
+            .FirstOrDefault(l => (string?)l.GetValue(TagProperty) == "emoji");
+
+    private void SetEmoji(int visualRow, int col, string emoji)
+    {
+        var container = GetContainer(visualRow, col);
+        if (container == null) return;
+        var label = GetEmojiLabel(container);
+        if (label == null) return;
+        label.Text = emoji;
+        label.IsVisible = true;
+    }
+
+    private void ClearEmoji(int visualRow, int col)
+    {
+        var container = GetContainer(visualRow, col);
+        if (container == null) return;
+        var label = GetEmojiLabel(container);
+        if (label == null) return;
+        label.Text = "";
+        label.IsVisible = false;
+    }
+
+    private void SyncEmojis()
+    {
+        if (gameManager.Game == null) return;
+
+        for (int col = 0; col < GameGrid.COLUMNS; col++)
+        {
+            bool isBlocked = false;
+            try { isBlocked = gameManager.Game.Grid.IsColumnBlocked(col); } catch { }
+
+            for (int row = 0; row < GameGrid.ROWS; row++)
+            {
+                int lv = (GameGrid.ROWS - 1) - row;
+
+                if (isBlocked)
+                {
+                    Pawn? pawn = null;
+                    try { pawn = gameManager.Game.Grid.Pawns[col, row]; } catch { }
+                    if (pawn == null)
+                        SetEmoji(lv, col, "🚫");
+                }
+                else
+                {
+                    var container = GetContainer(lv, col);
+                    if (container == null) continue;
+                    var label = GetEmojiLabel(container);
+                    if (label != null && label.Text == "🚫")
+                    {
+                        label.Text = "";
+                        label.IsVisible = false;
+                    }
+                }
+            }
+        }
+    }
+
+    private void AppliquerEmojiEvent(string eventName)
+    {
+        if (gameManager.Game == null || snapshotAvantEvent == null) return;
+
+        string emoji = eventName switch
+        {
+            nameof(StormEvent) => "🌪️",
+            nameof(RatPassageEvent) => "🐀",
+            nameof(UnstableFloorEvent) => "⚠️",
+            _ => ""
+        };
+
+        if (string.IsNullOrEmpty(emoji)) return;
+
+        for (int col = 0; col < GameGrid.COLUMNS; col++)
+        {
+            for (int visualRow = 0; visualRow < GameGrid.ROWS; visualRow++)
+            {
+                string avant = snapshotAvantEvent[visualRow, col];
+                string apres = previousColors[visualRow, col];
+
+                bool etaitPion = avant == "red" || avant == "yellow";
+                bool estVideMaintenant = apres == "empty" || apres == "scarred";
+
+                if (etaitPion && estVideMaintenant)
+                    SetEmoji(visualRow, col, emoji);
+            }
+        }
+    }
+
+    private void SubscribeEvents()
     {
         gameManager.TurnChanged += OnTurnChanged;
         gameManager.EventManager.GameEventPlayed += OnGameEventPlayed;
     }
 
-    // Handlers
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+        gameManager.TurnChanged -= OnTurnChanged;
+        gameManager.EventManager.GameEventPlayed -= OnGameEventPlayed;
+    }
 
     private void OnTurnChanged(object? sender, TurnChangedEventArgs e)
     {
-        currentPlayerIsBot = e.CurrentPlayer.IsBot;
-        if (e.CurrentPlayer.IsBot)
-            botColor = e.CurrentPlayer.Color;
-
-        CurrentTurnLabel = e.CurrentPlayer.Name.ToUpper();
-
-        // Rafraîchir l'affichage visuel du plateau à chaque changement de tour
-        SyncGrille();
-        SyncColonnesBloquees();
-
-        // Vérification de fin de partie via le WinManager du moteur de jeu
-        VerifierFinDePartie();
-
-        if (!partieTerminee)
+        MainThread.BeginInvokeOnMainThread(() =>
         {
-            _ = TriggerBotSiNecessaire();
-        }
+            currentPlayerIsBot = e.CurrentPlayer.IsBot;
+            if (e.CurrentPlayer.IsBot)
+                botColor = e.CurrentPlayer.Color;
+
+            CurrentTurnLabel = $"► {e.CurrentPlayer.Name.ToUpper()}";
+
+            SyncGrille();
+            SyncEmojis();
+            HighlightActivePlayer(e.CurrentPlayer.Color);
+            VerifierFinDePartie();
+
+            if (!partieTerminee)
+                _ = TriggerBotSiNecessaire();
+        });
     }
 
     private void OnGameEventPlayed(object? sender, GameEventPlayedEventArgs e)
     {
-        (string nom, string effet) = GetEventInfo(e.Name);
-        EventName = nom;
-        EventDescription = e.Player != null
-            ? $"{effet}\nAffected: {e.Player.Name}"
-            : effet;
+        MainThread.BeginInvokeOnMainThread(() =>
+        {
+            (string nom, string effet) = GetEventInfo(e.Name);
+            EventName = nom;
+            EventDescription = e.Player != null
+                ? $"{effet}\nAffected: {e.Player.Name}"
+                : effet;
 
-        SyncGrille();
-        SyncColonnesBloquees();
-        IsEventOverlayVisible = true;
+            snapshotAvantEvent = (string[,])previousColors.Clone();
+            _dernierEvent = e.Name;
+
+            SyncGrille();
+            AppliquerEmojiEvent(e.Name);
+            SyncEmojis();
+
+            snapshotAvantEvent = null;
+            IsEventOverlayVisible = true;
+        });
+    }
+
+    private void HighlightActivePlayer(ModelColor color)
+    {
+        bool p1Active = color == ModelColor.RED;
+        Player1Card.Stroke = p1Active
+            ? Microsoft.Maui.Graphics.Color.FromArgb("#CC0000")
+            : Microsoft.Maui.Graphics.Color.FromArgb("#4A3C2A");
+        Player2Card.Stroke = !p1Active
+            ? Microsoft.Maui.Graphics.Color.FromArgb("#DDAA00")
+            : Microsoft.Maui.Graphics.Color.FromArgb("#4A3C2A");
+        Player1Card.StrokeThickness = p1Active ? 4 : 3;
+        Player2Card.StrokeThickness = !p1Active ? 4 : 3;
     }
 
     private void VerifierFinDePartie()
     {
         if (gameManager.Game == null) return;
 
-        if (gameManager.IsGameOver())
+        try
         {
+            if (!gameManager.IsGameOver()) return;
+
             partieTerminee = true;
 
-            string? winnerName = gameManager.WinManager.GetWinnerName(gameManager.Game);
-            bool isWin = gameManager.WinManager.IsWinner(gameManager.Game.Grid);
+            string? winnerName = null;
+            bool isWin = false;
+
+            try
+            {
+                winnerName = gameManager.WinManager.GetWinnerName(gameManager.Game);
+                isWin = gameManager.WinManager.IsWinner(gameManager.Game.Grid);
+            }
+            catch { }
 
             if (isWin && !string.IsNullOrEmpty(winnerName))
             {
-                GameOverMessage = $"{winnerName.ToUpper()} WINS!";
+                PlaySound("victoire.mp3"); // --- APPEL AUDIO VICTOIRE ---
+
+                string loserName = gameManager.Game.Players
+                    .FirstOrDefault(p => p.Name != winnerName)?.Name ?? "";
+
+                try { scoreManager.AddResult(winnerName, loserName, isDraw: false); } catch { }
+
+                GameOverMessage = winnerName.ToUpper();
+                GameOverSubtitle = "YOU WIN!";
             }
             else
             {
-                GameOverMessage = "NO WINNER (DRAW)!";
+                string p1 = gameManager.Game.Players[0].Name;
+                string p2 = gameManager.Game.Players[1].Name;
+
+                try { scoreManager.AddResult(p1, p2, isDraw: true); } catch { }
+
+                GameOverMessage = "DRAW!";
+                GameOverSubtitle = "";
             }
 
-            IsGameOverVisible = true;
+            MainThread.BeginInvokeOnMainThread(() => { IsGameOverVisible = true; });
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Anti-Crash] Erreur VerifierFinDePartie : {ex.Message}");
         }
     }
-
-    // Synchronisation
 
     private void SyncGrille()
     {
         if (gameManager.Game == null) return;
 
-        var elementsAEnlever = BoardGrid.Children.OfType<Border>().ToList();
-        foreach (var item in elementsAEnlever)
-        {
-            BoardGrid.Children.Remove(item);
-        }
-
         for (int col = 0; col < GameGrid.COLUMNS; col++)
         {
             for (int row = 0; row < GameGrid.ROWS; row++)
             {
-                Pawn? pawn = gameManager.Game.Grid.Pawns[col, row];
+                Pawn? pawn = null;
+                bool isScarred = false;
+
+                try
+                {
+                    pawn = gameManager.Game.Grid.Pawns[col, row];
+                    isScarred = gameManager.Game.Grid.ScarredPawns[col, row];
+                }
+                catch { continue; }
+
                 string couleur;
-
                 if (pawn == null)
-                    couleur = gameManager.Game.Grid.ScarredPawns[col, row] ? "#660066" : "#0D2B6E";
+                    couleur = isScarred ? "scarred" : "empty";
                 else
-                    couleur = pawn.Color == ModelColor.RED ? "#CC0000" : "#DDAA00";
+                    couleur = pawn.Color == ModelColor.RED ? "red" : "yellow";
 
-                int ligneVisuelle = (GameGrid.ROWS - 1) - row;
+                int lv = (GameGrid.ROWS - 1) - row;
 
-                if (previousColors[ligneVisuelle, col] == "#0D2B6E" && (couleur == "#CC0000" || couleur == "#DDAA00"))
-                {
-                    AnimerChutePion(ligneVisuelle, col, couleur);
-                }
-                else if (couleur != "#0D2B6E")
-                {
-                    CreerPionFixeImmediat(ligneVisuelle, col, couleur);
-                }
+                if (previousColors[lv, col] == couleur) continue;
 
-                previousColors[ligneVisuelle, col] = couleur;
+                previousColors[lv, col] = couleur;
+                UpdateCell(lv, col, couleur);
             }
         }
     }
 
-    private void CreerPionFixeImmediat(int row, int col, string colorHex)
+    private void UpdateCell(int visualRow, int col, string couleur)
     {
-        var staticPawn = GenereVisuelPion(colorHex);
-        Microsoft.Maui.Controls.Grid.SetRow(staticPawn, row);
-        Microsoft.Maui.Controls.Grid.SetColumn(staticPawn, col);
-        BoardGrid.Children.Add(staticPawn);
-    }
+        var container = GetContainer(visualRow, col);
+        if (container == null) return;
+        var cell = GetCellBorder(container);
+        if (cell == null) return;
 
-    private async void AnimerChutePion(int row, int col, string colorHex)
-    {
-        var fallingPawn = GenereVisuelPion(colorHex);
-
-        Microsoft.Maui.Controls.Grid.SetRow(fallingPawn, 0);
-        Microsoft.Maui.Controls.Grid.SetColumn(fallingPawn, col);
-
-        fallingPawn.TranslationY = -400;
-        BoardGrid.Children.Add(fallingPawn);
-
-        double distanceParLigne = 50 + BoardGrid.RowSpacing;
-        double targetTranslationY = row * distanceParLigne;
-
-        await fallingPawn.TranslateToAsync(0, targetTranslationY, 400, Easing.BounceOut);
-
-        fallingPawn.TranslationY = 0;
-        Microsoft.Maui.Controls.Grid.SetRow(fallingPawn, row);
-    }
-
-    private Border GenereVisuelPion(string colorHex)
-    {
-        return new Border
+        string hexColor = couleur switch
         {
-            WidthRequest = 50,
-            HeightRequest = 50,
-            BackgroundColor = Microsoft.Maui.Graphics.Color.FromArgb(colorHex),
-            Stroke = Microsoft.Maui.Graphics.Color.FromArgb("#1E5FCC"),
-            StrokeThickness = 2,
-            StrokeShape = new RoundRectangle { CornerRadius = 30 },
-            InputTransparent = true,
-            HorizontalOptions = LayoutOptions.Center,
-            VerticalOptions = LayoutOptions.Center
+            "red" => isColorblind ? "#E69F00" : "#CC0000",
+            "yellow" => isColorblind ? "#56B4E9" : "#DDAA00",
+            "scarred" => "#660066",
+            _ => "#0D2B6E"
         };
+
+        if (couleur == "red" || couleur == "yellow")
+        {
+            ClearEmoji(visualRow, col);
+            AnimerChutePion(cell, visualRow, col, hexColor);
+        }
+        else
+        {
+            cell.BackgroundColor = Microsoft.Maui.Graphics.Color.FromArgb(hexColor);
+        }
     }
 
-    private void SyncColonnesBloquees()
+    private async void AnimerChutePion(Border cell, int targetRow, int col, string colorHex)
     {
-        if (gameManager.Game == null) return;
-
-        for (int i = 0; i < GameGrid.COLUMNS; i++)
-            localBlocked[i] = gameManager.Game.Grid.IsColumnBlocked(i);
-
-        AppliquerColonnesBloquees();
+        cell.BackgroundColor = Microsoft.Maui.Graphics.Color.FromArgb(colorHex);
+        cell.TranslationY = -(targetRow * 55);
+        await cell.TranslateToAsync(0, 0, 400, Easing.BounceOut);
     }
 
-    private void AppliquerColonnesBloquees()
+    private async void OnDrop(string colStr)
     {
-        for (int i = 0; i < GameGrid.COLUMNS; i++)
-            SetValue(_blockedProperties[i], localBlocked[i]);
-    }
-
-    // User commands
-
-    private void OnDrop(string colStr)
-    {
+        if (_isProcessingDrop) return;
         if (gameManager.Game == null || partieTerminee) return;
         if (IsEventOverlayVisible) return;
         if (currentPlayerIsBot) return;
         if (!int.TryParse(colStr, out int col)) return;
+        if (gameManager.Game.Grid.IsColumnBlocked(col)) return;
 
-        gameManager.PlayTurn(col);
+        _isProcessingDrop = true;
+        try
+        {
+            PlaySound("pawn.mp3"); // --- APPEL AUDIO PION (JOUEUR) ---
+
+            await Task.Run(() => gameManager.PlayTurn(col));
+
+            if (gameManager.Game != null && gameManager.IsGameOver())
+                partieTerminee = true;
+
+            await Task.Delay(400);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Anti-Crash] Erreur PlayTurn Joueur : {ex.Message}");
+            SyncGrille();
+        }
+        finally
+        {
+            _isProcessingDrop = false;
+        }
     }
 
     private void OnDismissEvent()
@@ -360,9 +531,11 @@ public partial class GamePage : ContentPage
         _ = TriggerBotSiNecessaire();
     }
 
-    private void OnDismissGameOver()
+    private async void OnDismissGameOver()
     {
         IsGameOverVisible = false;
+        gameManager.ResetGame();
+        await Shell.Current.GoToAsync("///MainPage");
     }
 
     private async Task TriggerBotSiNecessaire()
@@ -375,20 +548,50 @@ public partial class GamePage : ContentPage
         botPlaying = true;
         try
         {
-            await Task.Delay(1500);
-            int col = gameManager.BotManager.ChooseColumn(gameManager.Game.Grid, botColor);
+            await Task.Delay(1200);
+            if (gameManager.Game == null || partieTerminee) return;
 
-            if (localBlocked[col])
+            int col = -1;
+            try
             {
-                col = -1;
+                col = gameManager.BotManager.ChooseColumn(gameManager.Game.Grid, botColor);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"[Anti-Crash] L'I.A. a planté au calcul : {ex.Message}");
                 for (int i = 0; i < GameGrid.COLUMNS; i++)
-                {
-                    if (!localBlocked[i]) { col = i; break; }
-                }
-                if (col == -1) return;
+                    if (!gameManager.Game.Grid.IsColumnBlocked(i)) { col = i; break; }
             }
 
-            gameManager.PlayTurn(col);
+            if (col != -1)
+            {
+                if (gameManager.Game.Grid.IsColumnBlocked(col))
+                {
+                    col = -1;
+                    for (int i = 0; i < GameGrid.COLUMNS; i++)
+                        if (!gameManager.Game.Grid.IsColumnBlocked(i)) { col = i; break; }
+                }
+
+                if (col != -1)
+                {
+                    try
+                    {
+                        PlaySound("pawn.mp3"); // --- APPEL AUDIO PION (BOT) ---
+
+                        await Task.Run(() => gameManager.PlayTurn(col));
+                        if (gameManager.Game != null && gameManager.IsGameOver())
+                            partieTerminee = true;
+                    }
+                    catch (Exception ex)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"[Anti-Crash] Erreur PlayTurn I.A. : {ex.Message}");
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Anti-Crash] Erreur générale Bot : {ex.Message}");
         }
         finally
         {
@@ -396,23 +599,19 @@ public partial class GamePage : ContentPage
         }
     }
 
-    // Quit and save
-
     private async void OnQuitClicked(object? sender, EventArgs e)
     {
         if (gameManager.Game == null || partieTerminee)
         {
-            await Shell.Current.GoToAsync(nameof(MainPage));
+            await Shell.Current.GoToAsync("///MainPage");
             return;
         }
 
-        string action = await DisplayActionSheetAsync(
-            "Save before quitting?",
-            "Cancel",
-            null,
+        string? action = await DisplayActionSheetAsync(
+            "Save before quitting?", "Cancel", null,
             "Slot 1", "Slot 2", "Slot 3", "Slot 4", "Slot 5");
 
-        if (action == "Cancel" || action == null) return;
+        if (action == null || action == "Cancel") return;
 
         int slot = action switch
         {
@@ -426,15 +625,19 @@ public partial class GamePage : ContentPage
 
         if (slot == -1) return;
 
-        saveManager.SaveGame(slot, gameManager.Game);
-        await Shell.Current.GoToAsync(nameof(MainPage));
+        try { saveManager.SaveGame(slot, gameManager.Game); } catch { }
+        await Shell.Current.GoToAsync("///MainPage");
     }
 
-    // Start game
-
-    protected override void OnAppearing()
+    protected override async void OnAppearing() // MODIFIÉ ICI POUR ASYNC
     {
         base.OnAppearing();
+
+        gameManager.TurnChanged -= OnTurnChanged;
+        gameManager.EventManager.GameEventPlayed -= OnGameEventPlayed;
+        gameManager.TurnChanged += OnTurnChanged;
+        gameManager.EventManager.GameEventPlayed += OnGameEventPlayed;
+
         bool isBotMode = Mode == "BvH";
         Player2Label.Text = isBotMode ? "Player 2 (BOT - YELLOW)" : "Player 2 (YELLOW)";
         Player2NameEntry.Text = isBotMode ? "BOT" : "Player 2";
@@ -442,12 +645,61 @@ public partial class GamePage : ContentPage
 
         if (gameManager.Game != null)
         {
-            partieTerminee = gameManager.IsGameOver();
-            Player1Name = gameManager.Game.Players[0].Name.ToUpper();
-            Player2Name = gameManager.Game.Players[1].Name.ToUpper();
+            try
+            {
+                partieTerminee = gameManager.IsGameOver();
+                Player1Name = gameManager.Game.Players[0].Name.ToUpper();
+                Player2Name = gameManager.Game.Players[1].Name.ToUpper();
+            }
+            catch { }
             NameInputOverlay.IsVisible = false;
-            SyncGrille();
-            SyncColonnesBloquees();
+            InitializePreviousColors();
+            BuildEmptyBoard();
+            SyncGrilleComplete();
+            SyncEmojis();
+        }
+
+        await InitAudio(); // --- APPEL DU CHARGEMENT AUDIO ---
+    }
+
+    private void SyncGrilleComplete()
+    {
+        if (gameManager.Game == null) return;
+
+        for (int col = 0; col < GameGrid.COLUMNS; col++)
+        {
+            for (int row = 0; row < GameGrid.ROWS; row++)
+            {
+                Pawn? pawn = null;
+                bool isScarred = false;
+                try
+                {
+                    pawn = gameManager.Game.Grid.Pawns[col, row];
+                    isScarred = gameManager.Game.Grid.ScarredPawns[col, row];
+                }
+                catch { continue; }
+
+                string couleur = pawn == null
+                    ? (isScarred ? "scarred" : "empty")
+                    : (pawn.Color == ModelColor.RED ? "red" : "yellow");
+
+                int lv = (GameGrid.ROWS - 1) - row;
+                previousColors[lv, col] = couleur;
+
+                string hexColor = couleur switch
+                {
+                    "red" => isColorblind ? "#E69F00" : "#CC0000",
+                    "yellow" => isColorblind ? "#56B4E9" : "#DDAA00",
+                    "scarred" => "#660066",
+                    _ => "#0D2B6E"
+                };
+
+                var container = GetContainer(lv, col);
+                if (container == null) continue;
+                var cell = GetCellBorder(container);
+                if (cell != null)
+                    cell.BackgroundColor = Microsoft.Maui.Graphics.Color.FromArgb(hexColor);
+            }
         }
     }
 
@@ -461,37 +713,17 @@ public partial class GamePage : ContentPage
         botPlaying = false;
         IsGameOverVisible = false;
         IsEventOverlayVisible = false;
+        CurrentTurnLabel = "";
 
         InitializePreviousColors();
+        BuildEmptyBoard();
 
-        var elementsAEnlever = BoardGrid.Children.OfType<Border>().ToList();
-        foreach (var item in elementsAEnlever)
-        {
-            BoardGrid.Children.Remove(item);
-        }
-
-        for (int i = 0; i < GameGrid.COLUMNS; i++)
-        {
-            localBlocked[i] = false;
-            SetValue(_blockedProperties[i], false);
-        }
-
-        string[] players = { p1, p2 };
-        bool isBot = Mode == "BvH";
-
-        gameManager.NewGame(players, isBot);
+        try { gameManager.NewGame([p1, p2], Mode == "BvH"); } catch { }
 
         Player1Name = p1.ToUpper();
         Player2Name = p2.ToUpper();
         NameInputOverlay.IsVisible = false;
     }
-
-    private async void OnMenuClicked(object? sender, EventArgs e)
-    {
-        await Shell.Current.GoToAsync(nameof(MainPage));
-    }
-
-    // Event description
 
     private static (string nom, string effet) GetEventInfo(string eventName) => eventName switch
     {
@@ -505,4 +737,42 @@ public partial class GamePage : ContentPage
         nameof(FatigueEvent) => ("Fatigue", "The player skips their turn."),
         _ => (eventName, "Unknown effect.")
     };
+
+    // --- NOUVELLES MÉTHODES AUDIO SÉCURISÉES ---
+    private async Task InitAudio()
+    {
+        try
+        {
+            var pawnStream = await FileSystem.OpenAppPackageFileAsync("pawn.mp3");
+            _pawnPlayer = Plugin.Maui.Audio.AudioManager.Current.CreatePlayer(pawnStream);
+
+            var victoireStream = await FileSystem.OpenAppPackageFileAsync("victoire.mp3");
+            _victoirePlayer = Plugin.Maui.Audio.AudioManager.Current.CreatePlayer(victoireStream);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Audio Init Error] Impossible de charger les sons : {ex.Message}");
+        }
+    }
+
+    private void PlaySound(string fileName)
+    {
+        try
+        {
+            if (fileName == "pawn.mp3" && _pawnPlayer != null)
+            {
+                _pawnPlayer.Seek(0);
+                _pawnPlayer.Play();
+            }
+            else if (fileName == "victoire.mp3" && _victoirePlayer != null)
+            {
+                _victoirePlayer.Seek(0);
+                _victoirePlayer.Play();
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Audio Play Error] : {ex.Message}");
+        }
+    }
 }
