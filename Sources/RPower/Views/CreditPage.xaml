@@ -10,7 +10,7 @@
         <HorizontalStackLayout HorizontalOptions="End"
                                VerticalOptions="Start"
                                Padding="10">
-            
+
         </HorizontalStackLayout>
 
         <VerticalStackLayout Spacing="20" Padding="30" VerticalOptions="Center">
@@ -34,12 +34,29 @@
                    HorizontalOptions="Center"
                    TextColor="White"/>
 
-            <VerticalStackLayout Spacing="10" Margin="0,10,0,0">
-                <Label Text="Quentin - Core Logic &amp; Management &amp; Xaml design" HorizontalOptions="Center" TextColor="White"/>
-                <Label Text="Rayane - Models &amp; Game Events" HorizontalOptions="Center" TextColor="White"/>
-                <Label Text="Axel - Architecture &amp; CI/CD" HorizontalOptions="Center" TextColor="White"/>
-                <Label Text="Suno IA - Music(not implemented)" HorizontalOptions="Center" TextColor="White"/>
-                <Label Text="Thanks to Mr Chevaldonne for his IHM documentation " HorizontalOptions="Center" TextColor="White"/>
+            <VerticalStackLayout Spacing="10"
+                                 Margin="0,10,0,0">
+                
+                <Label Text="Quentin - Core Logic &amp; Management &amp; Xaml design"
+                       HorizontalOptions="Center"
+                       TextColor="White"/>
+                
+                <Label Text="Rayane - Models &amp; Game Events"
+                       HorizontalOptions="Center"
+                       TextColor="White"/>
+                
+                <Label Text="Axel - Architecture &amp; CI/CD"
+                       HorizontalOptions="Center"
+                       TextColor="White"/>
+                
+                <Label Text="Suno IA - Music"
+                       HorizontalOptions="Center"
+                       TextColor="White"/>
+                
+                <Label Text="Thanks to Mr Chevaldonne for his IHM documentation "
+                       HorizontalOptions="Center"
+                       TextColor="White"/>
+                
             </VerticalStackLayout>
 
         </VerticalStackLayout>
@@ -47,6 +64,7 @@
         <HorizontalStackLayout HorizontalOptions="End"
                                VerticalOptions="End"
                                Padding="10">
+            
             <Button Text="EXIT"
                     BackgroundColor="#1A1A1A"
                     BorderColor="#A9A9A9"
@@ -57,6 +75,7 @@
                     WidthRequest="120"
                     HeightRequest="45"
                     Clicked="OnExitClicked"/>
+            
         </HorizontalStackLayout>
 
     </Grid>

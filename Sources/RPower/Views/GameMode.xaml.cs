@@ -7,7 +7,6 @@ public partial class GameModePage : ContentPage
         InitializeComponent();
     }
 
-
     private async void OnHumanVsHumanClicked(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync($"{nameof(GamePage)}?mode=HvH");

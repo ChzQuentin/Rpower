@@ -3,7 +3,6 @@ using RPower.Lib.EventArgs;
 using RPower.Lib.Managers;
 using RPower.Lib.Models;
 using RPower.Lib.Persistence;
-using System.Security.Cryptography;
 using System.Windows.Input;
 using GameGrid = RPower.Lib.Models.Grid;
 using ModelColor = RPower.Lib.Models.Color;
@@ -13,10 +12,8 @@ namespace RPower.Views;
 [QueryProperty(nameof(Mode), "mode")]
 public partial class GamePage : ContentPage
 {
-    // --- AJOUT DE LA PROPRIÉTÉ MANQUANTE POUR CORRIGER LES ERREURS ---
     public static readonly BindableProperty TagProperty =
         BindableProperty.CreateAttached("Tag", typeof(string), typeof(GamePage), string.Empty);
-    // ------------------------------------------------------------------
 
     public string Mode { get; set; } = "HvH";
 
@@ -36,10 +33,12 @@ public partial class GamePage : ContentPage
     private string[,]? snapshotAvantEvent = null;
     private string _dernierEvent = "";
 
-    // --- VARIABLES AUDIO PRÉCHARGÉES ---
+    // Audio
+
     private Plugin.Maui.Audio.IAudioPlayer? _pawnPlayer;
     private Plugin.Maui.Audio.IAudioPlayer? _victoirePlayer;
-    // -----------------------------------
+
+    // Bindables properties
 
     public static readonly BindableProperty Player1NameProperty =
         BindableProperty.Create(nameof(Player1Name), typeof(string), typeof(GamePage), "PLAYER 1");
@@ -137,6 +136,8 @@ public partial class GamePage : ContentPage
         private set => SetValue(DismissGameOverCommandProperty, value);
     }
 
+    // Constructor
+
     public GamePage()
     {
         InitializeComponent();
@@ -150,6 +151,8 @@ public partial class GamePage : ContentPage
         SubscribeEvents();
         BuildEmptyBoard();
     }
+
+    // Game Core
 
     private void InitializePreviousColors()
     {
@@ -397,7 +400,7 @@ public partial class GamePage : ContentPage
 
             if (isWin && !string.IsNullOrEmpty(winnerName))
             {
-                PlaySound("victoire.mp3"); // --- APPEL AUDIO VICTOIRE ---
+                PlaySound("victoire.mp3");
 
                 string loserName = gameManager.Game.Players
                     .FirstOrDefault(p => p.Name != winnerName)?.Name ?? "";
@@ -422,7 +425,7 @@ public partial class GamePage : ContentPage
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[Anti-Crash] Erreur VerifierFinDePartie : {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"Erreur VerifierFinDePartie: {ex.Message}");
         }
     }
 
@@ -505,7 +508,7 @@ public partial class GamePage : ContentPage
         _isProcessingDrop = true;
         try
         {
-            PlaySound("pawn.mp3"); // --- APPEL AUDIO PION (JOUEUR) ---
+            PlaySound("pawn.mp3");
 
             await Task.Run(() => gameManager.PlayTurn(col));
 
@@ -516,7 +519,7 @@ public partial class GamePage : ContentPage
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[Anti-Crash] Erreur PlayTurn Joueur : {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"Erreur PlayTurn Joueur: {ex.Message}");
             SyncGrille();
         }
         finally
@@ -558,7 +561,7 @@ public partial class GamePage : ContentPage
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"[Anti-Crash] L'I.A. a planté au calcul : {ex.Message}");
+                System.Diagnostics.Debug.WriteLine($"L'I.A. a planté au calcul : {ex.Message}");
                 for (int i = 0; i < GameGrid.COLUMNS; i++)
                     if (!gameManager.Game.Grid.IsColumnBlocked(i)) { col = i; break; }
             }
@@ -576,7 +579,7 @@ public partial class GamePage : ContentPage
                 {
                     try
                     {
-                        PlaySound("pawn.mp3"); // --- APPEL AUDIO PION (BOT) ---
+                        PlaySound("pawn.mp3");
 
                         await Task.Run(() => gameManager.PlayTurn(col));
                         if (gameManager.Game != null && gameManager.IsGameOver())
@@ -584,14 +587,14 @@ public partial class GamePage : ContentPage
                     }
                     catch (Exception ex)
                     {
-                        System.Diagnostics.Debug.WriteLine($"[Anti-Crash] Erreur PlayTurn I.A. : {ex.Message}");
+                        System.Diagnostics.Debug.WriteLine($"Erreur PlayTurn I.A. : {ex.Message}");
                     }
                 }
             }
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[Anti-Crash] Erreur générale Bot : {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"Erreur générale Bot : {ex.Message}");
         }
         finally
         {
@@ -629,7 +632,7 @@ public partial class GamePage : ContentPage
         await Shell.Current.GoToAsync("///MainPage");
     }
 
-    protected override async void OnAppearing() // MODIFIÉ ICI POUR ASYNC
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
 
@@ -659,7 +662,7 @@ public partial class GamePage : ContentPage
             SyncEmojis();
         }
 
-        await InitAudio(); // --- APPEL DU CHARGEMENT AUDIO ---
+        await InitAudio();
     }
 
     private void SyncGrilleComplete()
@@ -738,7 +741,6 @@ public partial class GamePage : ContentPage
         _ => (eventName, "Unknown effect.")
     };
 
-    // --- NOUVELLES MÉTHODES AUDIO SÉCURISÉES ---
     private async Task InitAudio()
     {
         try
@@ -751,7 +753,7 @@ public partial class GamePage : ContentPage
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[Audio Init Error] Impossible de charger les sons : {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"Impossible de charger les sons : {ex.Message}");
         }
     }
 
@@ -772,7 +774,7 @@ public partial class GamePage : ContentPage
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[Audio Play Error] : {ex.Message}");
+            System.Diagnostics.Debug.WriteLine($"Audio Play Error: {ex.Message}");
         }
     }
 }
