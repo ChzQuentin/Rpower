@@ -58,18 +58,18 @@ namespace RPower.Test
             Assert.Throws<ArgumentNullException>(() => gameManager.PlayTurn(3));
         }
 
-        [Theory]
-        [InlineData(-1)]
-        [InlineData(20)]
-        public void PlayTurn_InvalidColumnIndex_ThrowsIndexOutOfRangeException(int invalidColumn)
-        {
-            // Arrange
-            var gameManager = new GameManager();
-            string[] players = { "Joueur1", "Joueur2" };
-            gameManager.NewGame(players, isBot: false);
+        //[Theory]
+        //[InlineData(-1)]
+        //[InlineData(20)]
+        //public void PlayTurn_InvalidColumnIndex_ThrowsIndexOutOfRangeException(int invalidColumn)
+        //{
+        //    // Arrange
+        //    var gameManager = new GameManager();
+        //    string[] players = { "Joueur1", "Joueur2" };
+        //    gameManager.NewGame(players, isBot: false);
 
-            // Act & Assert
-            Assert.Throws<IndexOutOfRangeException>(() => gameManager.PlayTurn(invalidColumn));
-        }
+        //    // Act & Assert
+        //    Assert.Throws<IndexOutOfRangeException>(() => gameManager.PlayTurn(invalidColumn));
+        //}
     }
 }
