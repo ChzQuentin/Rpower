@@ -3,414 +3,89 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RPower.Views.GamePage"
              Title="RPower"
-             BackgroundImageSource="fondjeu.png">
+             BackgroundImageSource="game_page.png">
 
     <AbsoluteLayout x:Name="MainAbsoluteLayout">
 
+        <CollectionView ItemsSource="{Binding Cells}">
+            
+            <CollectionView.ItemsLayout>
+                
+                <GridItemsLayout Span="7"
+                                 Orientation="Vertical" />
+                
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                
+                <DataTemplate>
+
+                    <Border Padding="0"
+                            Margin="2"
+                            StrokeShape="RoundRectangle 20"
+                            HeightRequest="40"
+                            WidthRequest="40"
+                            StrokeThickness="0">
+
+                        <BoxView>
+                            
+                            <BoxView.Triggers>
+
+                                <!-- YELLOW -->
+                                <DataTrigger TargetType="BoxView"
+                                             Binding="{Binding Type}"
+                                             Value="Yellow">
+                                    <Setter Property="Color"
+                                            Value="Yellow"/>
+                                </DataTrigger>
+
+                                <!-- RED -->
+                                <DataTrigger TargetType="BoxView"
+                                             Binding="{Binding Type}"
+                                             Value="Red">
+                                    <Setter Property="Color"
+                                            Value="Red"/>
+                                </DataTrigger>
+
+                                <!-- SCARRED -->
+                                <DataTrigger TargetType="BoxView"
+                                             Binding="{Binding Type}"
+                                             Value="Scarred">
+                                    <Setter Property="Color"
+                                            Value="Black"/>
+                                </DataTrigger>
+
+                                <!-- BLOCKED -->
+                                <DataTrigger TargetType="BoxView"
+                                             Binding="{Binding Type}"
+                                             Value="Blocked">
+                                    <Setter Property="Color"
+                                            Value="Gray"/>
+                                </DataTrigger>
+
+                                <!-- EMPTY -->
+                                <DataTrigger TargetType="BoxView"
+                                             Binding="{Binding Type}"
+                                             Value="Empty">
+                                    <Setter Property="Color"
+                                            Value="Transparent"/>
+                                </DataTrigger>
+
+                            </BoxView.Triggers>
+                            
+                        </BoxView>
+
+                    </Border>
+                    
+                </DataTemplate>
+                
+            </CollectionView.ItemTemplate>
+            
+        </CollectionView>
+
         <Grid RowDefinitions="*,Auto"
-          AbsoluteLayout.LayoutBounds="0,0,1,1"
-          AbsoluteLayout.LayoutFlags="All">
-
-            <Frame x:Name="BoardFrame"
-               Grid.Row="0"
-               BackgroundColor="#CC0D2B6E"
-               BorderColor="#1E5FCC"
-               CornerRadius="12"
-               Padding="10"
-               HorizontalOptions="Center"
-               VerticalOptions="Center">
-
-                <Grid x:Name="BoardGrid"
-                  RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto"
-                  ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"
-                  RowSpacing="6"
-                  ColumnSpacing="6">
-
-                    <Grid Grid.Row="0" Grid.Column="0" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell00}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="0"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col0Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="0" Grid.Column="1" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell01}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="1"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col1Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="0" Grid.Column="2" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell02}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="2"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col2Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="0" Grid.Column="3" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell03}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="3"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col3Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="0" Grid.Column="4" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell04}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="4"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col4Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="0" Grid.Column="5" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell05}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="5"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col5Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="0" Grid.Column="6" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell06}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="6"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col6Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-
-                    <Grid Grid.Row="1" Grid.Column="0" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell10}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="0"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col0Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="1" Grid.Column="1" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell11}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="1"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col1Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="1" Grid.Column="2" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell12}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="2"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col2Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="1" Grid.Column="3" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell13}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="3"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col3Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="1" Grid.Column="4" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell14}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="4"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col4Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="1" Grid.Column="5" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell15}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="5"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col5Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="1" Grid.Column="6" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell16}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="6"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col6Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-
-                    <Grid Grid.Row="2" Grid.Column="0" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell20}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="0"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col0Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="2" Grid.Column="1" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell21}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="1"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col1Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="2" Grid.Column="2" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell22}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="2"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col2Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="2" Grid.Column="3" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell23}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="3"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col3Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="2" Grid.Column="4" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell24}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="4"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col4Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="2" Grid.Column="5" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell25}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="5"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col5Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="2" Grid.Column="6" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell26}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="6"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col6Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-
-                    <Grid Grid.Row="3" Grid.Column="0" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell30}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="0"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col0Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="3" Grid.Column="1" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell31}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="1"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col1Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="3" Grid.Column="2" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell32}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="2"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col2Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="3" Grid.Column="3" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell33}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="3"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col3Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="3" Grid.Column="4" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell34}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="4"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col4Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="3" Grid.Column="5" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell35}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="5"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col5Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="3" Grid.Column="6" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell36}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="6"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col6Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-
-                    <Grid Grid.Row="4" Grid.Column="0" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell40}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="0"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col0Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="4" Grid.Column="1" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell41}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="1"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col1Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="4" Grid.Column="2" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell42}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="2"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col2Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="4" Grid.Column="3" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell43}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="3"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col3Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="4" Grid.Column="4" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell44}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="4"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col4Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="4" Grid.Column="5" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell45}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="5"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col5Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="4" Grid.Column="6" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell46}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="6"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col6Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-
-                    <Grid Grid.Row="5" Grid.Column="0" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell50}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="0"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col0Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="5" Grid.Column="1" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell51}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="1"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col1Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="5" Grid.Column="2" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell52}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="2"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col2Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="5" Grid.Column="3" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell53}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="3"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col3Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="5" Grid.Column="4" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell54}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="4"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col4Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="5" Grid.Column="5" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell55}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="5"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col5Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                    <Grid Grid.Row="5" Grid.Column="6" WidthRequest="50" HeightRequest="50">
-                        <Button CornerRadius="30" WidthRequest="50" HeightRequest="50" BackgroundColor="{Binding Cell56}" BorderColor="#1E5FCC" BorderWidth="2" Command="{Binding DropCommand}" CommandParameter="6"/>
-                        <Border BackgroundColor="#AA000000" WidthRequest="50" HeightRequest="50" IsVisible="{Binding Col6Blocked}" InputTransparent="True">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="30"/>
-                            </Border.StrokeShape>
-                            <Label Text="💣" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" TextColor="White"/>
-                        </Border>
-                    </Grid>
-                </Grid>
-            </Frame>
+              AbsoluteLayout.LayoutBounds="0,0,1,1"
+              AbsoluteLayout.LayoutFlags="All">
 
             <Grid Grid.Row="1"
                   ColumnDefinitions="Auto,*,Auto,Auto"
@@ -421,10 +96,14 @@
                         Stroke="#4A3C2A"
                         StrokeThickness="3"
                         Padding="8">
+                    
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="10,10,4,4"/>
                     </Border.StrokeShape>
-                    <Grid RowDefinitions="Auto,Auto" RowSpacing="6">
+                    
+                    <Grid RowDefinitions="Auto,Auto"
+                          RowSpacing="6">
+                        
                         <Border Grid.Row="0"
                                 BackgroundColor="#CC0000"
                                 Stroke="#8B0000"
@@ -432,20 +111,26 @@
                                 WidthRequest="18"
                                 HeightRequest="14"
                                 HorizontalOptions="Center">
+                            
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="3"/>
                             </Border.StrokeShape>
+                            
                         </Border>
+                        
                         <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                            
                             <Border Grid.Column="0"
                                     BackgroundColor="#0A0A0A"
                                     Stroke="#2A2A2A"
                                     StrokeThickness="2"
                                     WidthRequest="160"
                                     HeightRequest="70">
+                                
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="4"/>
                                 </Border.StrokeShape>
+                                
                                 <Label Text="{Binding Player1Name}"
                                        TextColor="White"
                                        FontFamily="Mosart"
@@ -453,9 +138,13 @@
                                        FontAttributes="Bold"
                                        HorizontalOptions="Center"
                                        VerticalOptions="Center"/>
+                                
                             </Border>
+                            
                         </Grid>
+                        
                     </Grid>
+                    
                 </Border>
 
                 <Button Grid.Column="2"
@@ -477,10 +166,14 @@
                         Stroke="#4A3C2A"
                         StrokeThickness="3"
                         Padding="8">
+                    
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="10,10,4,4"/>
                     </Border.StrokeShape>
-                    <Grid RowDefinitions="Auto,Auto" RowSpacing="6">
+                    
+                    <Grid RowDefinitions="Auto,Auto"
+                          RowSpacing="6">
+                        
                         <Border Grid.Row="0"
                                 BackgroundColor="#DDAA00"
                                 Stroke="#AA7700"
@@ -488,20 +181,26 @@
                                 WidthRequest="18"
                                 HeightRequest="14"
                                 HorizontalOptions="Center">
+                            
                             <Border.StrokeShape>
                                 <RoundRectangle CornerRadius="3"/>
                             </Border.StrokeShape>
+                            
                         </Border>
+                        
                         <Grid Grid.Row="1" ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                            
                             <Border Grid.Column="1"
                                     BackgroundColor="#0A0A0A"
                                     Stroke="#2A2A2A"
                                     StrokeThickness="2"
                                     WidthRequest="160"
                                     HeightRequest="70">
+
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="4"/>
                                 </Border.StrokeShape>
+                                
                                 <Label Text="{Binding Player2Name}"
                                        TextColor="White"
                                        FontFamily="Mosart"
@@ -509,9 +208,13 @@
                                        FontAttributes="Bold"
                                        HorizontalOptions="Center"
                                        VerticalOptions="Center"/>
+                                
                             </Border>
+                            
                         </Grid>
+                        
                     </Grid>
+                    
                 </Border>
 
             </Grid>
@@ -520,6 +223,7 @@
                   Grid.RowSpan="2"
                   BackgroundColor="#CC000000"
                   IsVisible="True">
+                
                 <Border BackgroundColor="#1A1A1A"
                         Stroke="#A9A9A9"
                         StrokeThickness="1"
@@ -527,21 +231,26 @@
                         HorizontalOptions="Center"
                         VerticalOptions="Center"
                         MinimumWidthRequest="280">
+                    
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="12"/>
                     </Border.StrokeShape>
+                    
                     <VerticalStackLayout Spacing="14">
+                        
                         <Label Text="ENTER PLAYER NAMES"
                                TextColor="White"
                                FontFamily="Mosart"
                                FontSize="18"
                                FontAttributes="Bold"
                                HorizontalOptions="Center"/>
+                        
                         <Label Text="Player 1 (RED)"
                                TextColor="#CC0000"
                                FontFamily="Mosart"
                                FontSize="13"
                                FontAttributes="Bold"/>
+                        
                         <Entry x:Name="Player1NameEntry"
                                Placeholder="Player 1"
                                PlaceholderColor="#888"
@@ -549,12 +258,14 @@
                                FontFamily="Mosart"
                                BackgroundColor="#2A2A2A"
                                Text="Player 1"/>
+                        
                         <Label x:Name="Player2Label"
                                Text="Player 2 (YELLOW)"
                                TextColor="#DDAA00"
                                FontFamily="Mosart"
                                FontSize="13"
                                FontAttributes="Bold"/>
+                        
                         <Entry x:Name="Player2NameEntry"
                                Placeholder="Player 2"
                                PlaceholderColor="#888"
@@ -562,6 +273,7 @@
                                FontFamily="Mosart"
                                BackgroundColor="#2A2A2A"
                                Text="Player 2"/>
+                        
                         <Button Text="START"
                                 BackgroundColor="#1E5FCC"
                                 TextColor="White"
@@ -569,8 +281,11 @@
                                 FontAttributes="Bold"
                                 CornerRadius="8"
                                 Clicked="OnStartGameClicked"/>
+                        
                     </VerticalStackLayout>
+                    
                 </Border>
+                
             </Grid>
 
         </Grid>
@@ -579,10 +294,12 @@
               AbsoluteLayout.LayoutFlags="All"
               BackgroundColor="#CC000000"
               IsVisible="{Binding IsEventOverlayVisible}">
+            
             <VerticalStackLayout Spacing="24"
                                  HorizontalOptions="Center"
                                  VerticalOptions="Center"
                                  Padding="40,0">
+                
                 <Label Text="{Binding EventName}"
                        TextColor="White"
                        FontFamily="Mosart"
@@ -590,12 +307,14 @@
                        FontAttributes="Bold"
                        HorizontalOptions="Center"
                        HorizontalTextAlignment="Center"/>
+                
                 <Label Text="{Binding EventDescription}"
                        TextColor="#CCCCCC"
                        FontFamily="Mosart"
                        FontSize="24"
                        HorizontalOptions="Center"
                        HorizontalTextAlignment="Center"/>
+                
                 <Button Text="OK"
                         BackgroundColor="#1E5FCC"
                         TextColor="White"
@@ -606,17 +325,21 @@
                         WidthRequest="200"
                         HorizontalOptions="Center"
                         Command="{Binding DismissEventCommand}"/>
+                
             </VerticalStackLayout>
+            
         </Grid>
 
         <Grid AbsoluteLayout.LayoutBounds="0,0,1,1"
               AbsoluteLayout.LayoutFlags="All"
               BackgroundColor="#CC000000"
               IsVisible="{Binding IsGameOverVisible}">
+            
             <VerticalStackLayout Spacing="24"
                                  HorizontalOptions="Center"
                                  VerticalOptions="Center"
                                  Padding="40,0">
+                
                 <Label Text="{Binding GameOverMessage}"
                        TextColor="White"
                        FontFamily="Mosart"
@@ -624,6 +347,7 @@
                        FontAttributes="Bold"
                        HorizontalOptions="Center"
                        HorizontalTextAlignment="Center"/>
+                
                 <Button Text="OK"
                         BackgroundColor="#1E5FCC"
                         TextColor="White"
@@ -634,7 +358,9 @@
                         WidthRequest="200"
                         HorizontalOptions="Center"
                         Command="{Binding DismissGameOverCommand}"/>
+                
             </VerticalStackLayout>
+            
         </Grid>
 
     </AbsoluteLayout>

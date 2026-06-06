@@ -1,13 +1,10 @@
 ﻿using RPower.Lib.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace RPower.Test
 {
     public class TestStormEvent
     {
-        [Fact]   /// verifie si la colonne est réellment vide 
+        [Fact]
         public void Execute_ColumnHasPawns_RemovesAllPawnsInThatColumn()
         {
             // Arrange
@@ -15,7 +12,6 @@ namespace RPower.Test
             var game = new Game(playerNames, isBot: false);
             var player = game.Players[0];
 
-            // On remplit TOUTES les colonnes de pions pour être sûr que,  peu importe la colonne choisie par le Random, elle contienne des pions.
             for (int col = 0; col < Grid.COLUMNS; col++)
             {
                 for (int row = 0; row < Grid.ROWS; row++)
@@ -30,7 +26,6 @@ namespace RPower.Test
             stormEvent.Execute(game);
 
             // Assert
-            // On cherche s'il existe une colonne désormais complètement vide (toutes les lignes à null)
             bool anEmptyColumnExists = false;
 
             for (int col = 0; col < Grid.COLUMNS; col++)
@@ -51,16 +46,15 @@ namespace RPower.Test
                 }
             }
 
-            // La tempête a dû vider entièrement au moins une colonne
             Assert.True(anEmptyColumnExists);
         }
-        [Fact]  // execution sur une grille vide 
+
+        [Fact]
         public void Execute_GridIsEmpty_DoesNotCrashAndGridRemainsEmpty()
         {
             // Arrange
             string[] playerNames = { "Joueur1", "Joueur2" };
             var game = new Game(playerNames, isBot: false);
-            // game.Grid.Pawns est laissé entièrement vide (tous à null)
 
             var stormEvent = new StormEvent();
 
@@ -68,9 +62,8 @@ namespace RPower.Test
             var exception = Record.Exception(() => stormEvent.Execute(game));
 
             // Assert
-            Assert.Null(exception); // Pas de crash
+            Assert.Null(exception);
 
-            // Vérifier que tout est resté à null
             for (int col = 0; col < Grid.COLUMNS; col++)
             {
                 for (int row = 0; row < Grid.ROWS; row++)
@@ -79,6 +72,7 @@ namespace RPower.Test
                 }
             }
         }
+
         [Theory]
         [InlineData(-1)]
         [InlineData(20)]
@@ -89,7 +83,6 @@ namespace RPower.Test
             var game = new Game(playerNames, isBot: false);
             var player = game.Players[0];
 
-            // Ajouter un coup hors limites dans l'historique
             game.AddMove(new Move(player.Name, invalidColumn));
             game.Turn = 1;
 

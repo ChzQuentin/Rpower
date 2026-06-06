@@ -1,7 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
 using RPower.Views;
-using RPower.Lib.Managers;
-using RPower.Lib.Persistence;
 
 namespace RPower;
 
@@ -22,14 +20,7 @@ public static class MauiProgram
         builder.Logging.AddDebug();
 #endif
 
-        // ── 1. SERVICES & BACKEND SINGLETONS ──────────────────────────────────
-        builder.Services.AddSingleton<GameManager>();
-
-        // Liaison explicite avec ton autre projet RPower.Xml pour ILoadManager et ISaveManager
-        builder.Services.AddSingleton<ILoadManager, RPower.Xml.XmlLoadManager>();
-        builder.Services.AddSingleton<ISaveManager, RPower.Xml.XmlSaveManager>();
-
-        // ── 2. PAGES MAUI ────────────────────────────────────────────────────
+        // MAUI views
         builder.Services.AddTransient<MainPage>();
         builder.Services.AddTransient<GameModePage>();
         builder.Services.AddTransient<GamePage>();
@@ -40,7 +31,7 @@ public static class MauiProgram
 
         var app = builder.Build();
 
-        // ── 3. ENREGISTREMENT DES ROUTES DE NAVIGATION ────────────────────────
+        // Navigation routes
         Routing.RegisterRoute(nameof(GameModePage), typeof(GameModePage));
         Routing.RegisterRoute(nameof(GamePage), typeof(GamePage));
         Routing.RegisterRoute(nameof(SavedGamePage), typeof(SavedGamePage));
