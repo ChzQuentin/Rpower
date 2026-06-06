@@ -1,13 +1,7 @@
 <Solution>
   <Project Path="RPower.Console/RPower.Console.csproj" />
   <Project Path="RPower.Lib/RPower.Lib.csproj" />
-  <Project Path="RPower.Stub/RPower.Stub.csproj">
-    <Build Solution="Debug|*" Project="false" />
-  </Project>
-  <Project Path="RPower.Test/RPower.Test.csproj">
-    <Build Solution="Debug|*" Project="false" />
-  </Project>
-  <Project Path="RPower.Xml/RPower.Xml.csproj">
-    <Build Solution="Debug|*" Project="false" />
-  </Project>
+  <Project Path="RPower.Stub/RPower.Stub.csproj" />
+  <Project Path="RPower.Test/RPower.Test.csproj" />
+  <Project Path="RPower.Xml/RPower.Xml.csproj" />
 </Solution>

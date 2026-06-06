@@ -14,20 +14,25 @@ public partial class GamePage : ContentPage
 {
     public string Mode { get; set; } = "HvH";
 
-    private readonly GameManager _gameMgr;
-    private readonly ISaveManager _saveManager;
-    private Game? _currentGame;
+    private readonly GameManager gameManager = App.Current.GameManager;
 
-    private bool _currentPlayerIsBot = false;
-    private bool _partieTerminee = false;
-    private bool _botPlaying = false;
-    private ModelColor _botColor = ModelColor.YELLOW;
-    private readonly bool[] _localBlocked = new bool[7];
+    private readonly ISaveManager saveManager = App.Current.SaveManager;
 
-    // Matrice pour suivre l'état de la grille et savoir où ajouter un nouveau pion
-    private readonly string[,] _previousColors = new string[6, 7];
+    private bool currentPlayerIsBot = false;
 
-    // ── Propriétés bindables ─────────────────────────────────────────────────
+    private bool partieTerminee = false;
+
+    private bool botPlaying = false;
+
+    private ModelColor botColor = ModelColor.YELLOW;
+
+    private readonly bool[] localBlocked = new bool[7];
+
+    // Board matix
+
+    private readonly string[,] previousColors = new string[6, 7];
+
+    // Bindables properties
 
     public static readonly BindableProperty Player1NameProperty =
         BindableProperty.Create(nameof(Player1Name), typeof(string), typeof(GamePage), "PLAYER 1");
@@ -93,7 +98,7 @@ public partial class GamePage : ContentPage
         set => SetValue(GameOverMessageProperty, value);
     }
 
-    // ── Colonnes bloquées ────────────────────────────────────────────────────
+    // Blocked Columns
 
     private static BindableProperty MakeBlockedProp(string name) =>
         BindableProperty.Create(name, typeof(bool), typeof(GamePage), false);
@@ -121,7 +126,7 @@ public partial class GamePage : ContentPage
         Col6BlockedProperty
     };
 
-    // ── Commandes ────────────────────────────────────────────────────────────
+    // Commands
 
     public static readonly BindableProperty DropCommandProperty =
         BindableProperty.Create(nameof(DropCommand), typeof(ICommand), typeof(GamePage), null);
@@ -147,14 +152,11 @@ public partial class GamePage : ContentPage
         private set => SetValue(DismissGameOverCommandProperty, value);
     }
 
-    // ── Constructeur ─────────────────────────────────────────────────────────
+    // Constructor
 
-    public GamePage(GameManager gameManager, ISaveManager saveManager)
+    public GamePage()
     {
         InitializeComponent();
-
-        _gameMgr = gameManager;
-        _saveManager = saveManager;
 
         BindingContext = this;
 
@@ -170,24 +172,24 @@ public partial class GamePage : ContentPage
     {
         for (int r = 0; r < 6; r++)
             for (int c = 0; c < 7; c++)
-                _previousColors[r, c] = "#0D2B6E";
+                previousColors[r, c] = "#0D2B6E";
     }
 
-    // ── Abonnements aux événements (vrais événements du backend) ──────────────
+    // Event subsciption
 
     private void AbonnerEvenements()
     {
-        _gameMgr.TurnChanged += OnTurnChanged;
-        _gameMgr.EventManager.GameEventPlayed += OnGameEventPlayed;
+        gameManager.TurnChanged += OnTurnChanged;
+        gameManager.EventManager.GameEventPlayed += OnGameEventPlayed;
     }
 
-    // ── Handlers ────────────────────────────────────────────────────────────
+    // Handlers
 
     private void OnTurnChanged(object? sender, TurnChangedEventArgs e)
     {
-        _currentPlayerIsBot = e.CurrentPlayer.IsBot;
+        currentPlayerIsBot = e.CurrentPlayer.IsBot;
         if (e.CurrentPlayer.IsBot)
-            _botColor = e.CurrentPlayer.Color;
+            botColor = e.CurrentPlayer.Color;
 
         CurrentTurnLabel = e.CurrentPlayer.Name.ToUpper();
 
@@ -198,7 +200,7 @@ public partial class GamePage : ContentPage
         // Vérification de fin de partie via le WinManager du moteur de jeu
         VerifierFinDePartie();
 
-        if (!_partieTerminee)
+        if (!partieTerminee)
         {
             _ = TriggerBotSiNecessaire();
         }
@@ -219,14 +221,14 @@ public partial class GamePage : ContentPage
 
     private void VerifierFinDePartie()
     {
-        if (_gameMgr.Game == null) return;
+        if (gameManager.Game == null) return;
 
-        if (_gameMgr.IsGameOver())
+        if (gameManager.IsGameOver())
         {
-            _partieTerminee = true;
+            partieTerminee = true;
 
-            string? winnerName = _gameMgr.WinManager.GetWinnerName(_gameMgr.Game);
-            bool isWin = _gameMgr.WinManager.IsWinner(_gameMgr.Game.Grid);
+            string? winnerName = gameManager.WinManager.GetWinnerName(gameManager.Game);
+            bool isWin = gameManager.WinManager.IsWinner(gameManager.Game.Grid);
 
             if (isWin && !string.IsNullOrEmpty(winnerName))
             {
@@ -241,11 +243,11 @@ public partial class GamePage : ContentPage
         }
     }
 
-    // ── Synchronisation visuelle & Animation de chute ────────────────────────
+    // Synchronisation
 
     private void SyncGrille()
     {
-        if (_gameMgr.Game == null) return;
+        if (gameManager.Game == null) return;
 
         var elementsAEnlever = BoardGrid.Children.OfType<Border>().ToList();
         foreach (var item in elementsAEnlever)
@@ -257,18 +259,17 @@ public partial class GamePage : ContentPage
         {
             for (int row = 0; row < GameGrid.ROWS; row++)
             {
-                // Correction : Utilisation des tableaux directs .Pawns et .ScarredPawns du backend
-                Pawn? pawn = _gameMgr.Game.Grid.Pawns[col, row];
+                Pawn? pawn = gameManager.Game.Grid.Pawns[col, row];
                 string couleur;
 
                 if (pawn == null)
-                    couleur = _gameMgr.Game.Grid.ScarredPawns[col, row] ? "#660066" : "#0D2B6E";
+                    couleur = gameManager.Game.Grid.ScarredPawns[col, row] ? "#660066" : "#0D2B6E";
                 else
                     couleur = pawn.Color == ModelColor.RED ? "#CC0000" : "#DDAA00";
 
                 int ligneVisuelle = (GameGrid.ROWS - 1) - row;
 
-                if (_previousColors[ligneVisuelle, col] == "#0D2B6E" && (couleur == "#CC0000" || couleur == "#DDAA00"))
+                if (previousColors[ligneVisuelle, col] == "#0D2B6E" && (couleur == "#CC0000" || couleur == "#DDAA00"))
                 {
                     AnimerChutePion(ligneVisuelle, col, couleur);
                 }
@@ -277,7 +278,7 @@ public partial class GamePage : ContentPage
                     CreerPionFixeImmediat(ligneVisuelle, col, couleur);
                 }
 
-                _previousColors[ligneVisuelle, col] = couleur;
+                previousColors[ligneVisuelle, col] = couleur;
             }
         }
     }
@@ -303,7 +304,7 @@ public partial class GamePage : ContentPage
         double distanceParLigne = 50 + BoardGrid.RowSpacing;
         double targetTranslationY = row * distanceParLigne;
 
-        await fallingPawn.TranslateTo(0, targetTranslationY, 400, Easing.BounceOut);
+        await fallingPawn.TranslateToAsync(0, targetTranslationY, 400, Easing.BounceOut);
 
         fallingPawn.TranslationY = 0;
         Microsoft.Maui.Controls.Grid.SetRow(fallingPawn, row);
@@ -327,11 +328,10 @@ public partial class GamePage : ContentPage
 
     private void SyncColonnesBloquees()
     {
-        if (_gameMgr.Game == null) return;
+        if (gameManager.Game == null) return;
 
-        // Correction : Le moteur vérifie si la colonne est bloquée via IsColumnBlocked(i)
         for (int i = 0; i < GameGrid.COLUMNS; i++)
-            _localBlocked[i] = _gameMgr.Game.Grid.IsColumnBlocked(i);
+            localBlocked[i] = gameManager.Game.Grid.IsColumnBlocked(i);
 
         AppliquerColonnesBloquees();
     }
@@ -339,20 +339,19 @@ public partial class GamePage : ContentPage
     private void AppliquerColonnesBloquees()
     {
         for (int i = 0; i < GameGrid.COLUMNS; i++)
-            SetValue(_blockedProperties[i], _localBlocked[i]);
+            SetValue(_blockedProperties[i], localBlocked[i]);
     }
 
-    // ── Commandes utilisateur ────────────────────────────────────────────────
+    // User commands
 
     private void OnDrop(string colStr)
     {
-        if (_gameMgr.Game == null || _partieTerminee) return;
+        if (gameManager.Game == null || partieTerminee) return;
         if (IsEventOverlayVisible) return;
-        if (_currentPlayerIsBot) return;
+        if (currentPlayerIsBot) return;
         if (!int.TryParse(colStr, out int col)) return;
 
-        // Correction : PlayTurn ne prend que l'index de la colonne dans ton GameManager
-        _gameMgr.PlayTurn(col);
+        gameManager.PlayTurn(col);
     }
 
     private void OnDismissEvent()
@@ -368,47 +367,46 @@ public partial class GamePage : ContentPage
 
     private async Task TriggerBotSiNecessaire()
     {
-        if (_gameMgr.Game == null || _partieTerminee) return;
+        if (gameManager.Game == null || partieTerminee) return;
         if (IsEventOverlayVisible) return;
-        if (!_currentPlayerIsBot) return;
-        if (_botPlaying) return;
+        if (!currentPlayerIsBot) return;
+        if (botPlaying) return;
 
-        _botPlaying = true;
+        botPlaying = true;
         try
         {
             await Task.Delay(1500);
-            int col = _gameMgr.BotManager.ChooseColumn(_gameMgr.Game.Grid, _botColor);
+            int col = gameManager.BotManager.ChooseColumn(gameManager.Game.Grid, botColor);
 
-            if (_localBlocked[col])
+            if (localBlocked[col])
             {
                 col = -1;
                 for (int i = 0; i < GameGrid.COLUMNS; i++)
                 {
-                    if (!_localBlocked[i]) { col = i; break; }
+                    if (!localBlocked[i]) { col = i; break; }
                 }
                 if (col == -1) return;
             }
 
-            // Correction : Appel conforme à ton GameManager d'origine
-            _gameMgr.PlayTurn(col);
+            gameManager.PlayTurn(col);
         }
         finally
         {
-            _botPlaying = false;
+            botPlaying = false;
         }
     }
 
-    // ── Quitter et sauvegarder avec ISaveManager injecté ──────────────────────
+    // Quit and save
 
-    private async void OnQuitClicked(object sender, EventArgs e)
+    private async void OnQuitClicked(object? sender, EventArgs e)
     {
-        if (_gameMgr.Game == null || _partieTerminee)
+        if (gameManager.Game == null || partieTerminee)
         {
-            await Shell.Current.GoToAsync("//MainPage");
+            await Shell.Current.GoToAsync(nameof(MainPage));
             return;
         }
 
-        string action = await DisplayActionSheet(
+        string action = await DisplayActionSheetAsync(
             "Save before quitting?",
             "Cancel",
             null,
@@ -418,7 +416,7 @@ public partial class GamePage : ContentPage
 
         int slot = action switch
         {
-            "Slot 1" => 0, // Les index commencent généralement à 0 dans ton XmlSaveManager (Slot 1 = index 0)
+            "Slot 1" => 0,
             "Slot 2" => 1,
             "Slot 3" => 2,
             "Slot 4" => 3,
@@ -428,11 +426,11 @@ public partial class GamePage : ContentPage
 
         if (slot == -1) return;
 
-        _saveManager.SaveGame(slot, _gameMgr.Game);
-        await Shell.Current.GoToAsync("//MainPage");
+        saveManager.SaveGame(slot, gameManager.Game);
+        await Shell.Current.GoToAsync(nameof(MainPage));
     }
 
-    // ── Démarrage de la partie ───────────────────────────────────────────────
+    // Start game
 
     protected override void OnAppearing()
     {
@@ -442,26 +440,25 @@ public partial class GamePage : ContentPage
         Player2NameEntry.Text = isBotMode ? "BOT" : "Player 2";
         Player2NameEntry.IsEnabled = !isBotMode;
 
-        // Si une partie est déjà pré-chargée (via le menu charger), on synchronise immédiatement
-        if (_gameMgr.Game != null)
+        if (gameManager.Game != null)
         {
-            _partieTerminee = _gameMgr.IsGameOver();
-            Player1Name = _gameMgr.Game.Players[0].Name.ToUpper();
-            Player2Name = _gameMgr.Game.Players[1].Name.ToUpper();
+            partieTerminee = gameManager.IsGameOver();
+            Player1Name = gameManager.Game.Players[0].Name.ToUpper();
+            Player2Name = gameManager.Game.Players[1].Name.ToUpper();
             NameInputOverlay.IsVisible = false;
             SyncGrille();
             SyncColonnesBloquees();
         }
     }
 
-    private void OnStartGameClicked(object sender, EventArgs e)
+    private void OnStartGameClicked(object? sender, EventArgs e)
     {
         string p1 = string.IsNullOrWhiteSpace(Player1NameEntry.Text) ? "Player 1" : Player1NameEntry.Text.Trim();
         string p2 = string.IsNullOrWhiteSpace(Player2NameEntry.Text) ? "Player 2" : Player2NameEntry.Text.Trim();
 
-        _partieTerminee = false;
-        _currentPlayerIsBot = false;
-        _botPlaying = false;
+        partieTerminee = false;
+        currentPlayerIsBot = false;
+        botPlaying = false;
         IsGameOverVisible = false;
         IsEventOverlayVisible = false;
 
@@ -475,27 +472,26 @@ public partial class GamePage : ContentPage
 
         for (int i = 0; i < GameGrid.COLUMNS; i++)
         {
-            _localBlocked[i] = false;
+            localBlocked[i] = false;
             SetValue(_blockedProperties[i], false);
         }
 
         string[] players = { p1, p2 };
         bool isBot = Mode == "BvH";
 
-        // Alignement exact avec la méthode NewGame(string[] players, bool isBot) de ton GameManager console
-        _gameMgr.NewGame(players, isBot);
+        gameManager.NewGame(players, isBot);
 
         Player1Name = p1.ToUpper();
         Player2Name = p2.ToUpper();
         NameInputOverlay.IsVisible = false;
     }
 
-    private async void OnMenuClicked(object sender, EventArgs e)
+    private async void OnMenuClicked(object? sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync("//MainPage");
+        await Shell.Current.GoToAsync(nameof(MainPage));
     }
 
-    // ── Descriptions des événements ──────────────────────────────────────────
+    // Event description
 
     private static (string nom, string effet) GetEventInfo(string eventName) => eventName switch
     {
