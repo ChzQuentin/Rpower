@@ -1,4 +1,4 @@
-﻿using RPower.Lib.EventArgs;
+using RPower.Lib.EventArgs;
 using RPower.Lib.Models;
 
 namespace RPower.Lib.Managers
@@ -172,7 +172,6 @@ namespace RPower.Lib.Managers
                 TurnChanged?.Invoke(this, new TurnChangedEventArgs(nextPlayer));
             }
         }
-
         /// <summary>
         /// Method to check if the game is over by determining if there is a winner or if the grid is full (resulting in a draw).
         /// </summary>
