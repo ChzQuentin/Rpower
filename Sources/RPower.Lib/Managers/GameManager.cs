@@ -94,11 +94,6 @@ namespace RPower.Lib.Managers
         {
             ArgumentNullException.ThrowIfNull(Game);
 
-            if (playerChoiceColumn < 0 || playerChoiceColumn >= Grid.COLUMNS)
-            {
-                throw new IndexOutOfRangeException();
-            }
-
             System.Diagnostics.Debug.WriteLine($"[PlayTurn] ENTREE col={playerChoiceColumn} joueur={Game.CurrentPlayerName} turn={Game.Turn}");
 
             bool shouldFireEvent = false;
