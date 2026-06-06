@@ -19,27 +19,27 @@ namespace RPower.Lib.Managers
         /// <param name="game"></param>
         public void LaunchEvent(Game game, GameEvent[] environmentalEvents, GameEvent[] playerEvents)
         {
-            if (environmentalEvents.Length == 0 || playerEvents.Length == 0 || environmentalEvents == null || playerEvents == null) return;
+            if (environmentalEvents == null || playerEvents == null || environmentalEvents.Length == 0 || playerEvents.Length == 0) return;
 
             bool isEnvironmental = Random.Shared.NextDouble() < 0.5;
 
             if (isEnvironmental)
             {
-                int index = Random.Shared.Next(0, environmentalEvents.Length - 1);
+                int index = Random.Shared.Next(0, environmentalEvents.Length);
+
                 GameEvent selectedEvent = environmentalEvents[index];
                 selectedEvent.Execute(game);
+
                 GameEventPlayed?.Invoke(this, new GameEventPlayedEventArgs(selectedEvent.GetType().Name, null));
             }
             else
             {
                 int index = Random.Shared.Next(0, playerEvents.Length);
+
                 GameEvent selectedEvent = playerEvents[index];
-
-                Player? currentPlayer = null;
-                foreach (Player p in game.Players)
-                    if (p.Name == game.CurrentPlayerName) { currentPlayer = p; break; }
-
                 selectedEvent.Execute(game);
+
+                Player currentPlayer = game.CurrentPlayerName == game.Players[0].Name ? game.Players[0] : game.Players[1];
                 GameEventPlayed?.Invoke(this, new GameEventPlayedEventArgs(selectedEvent.GetType().Name, currentPlayer));
             }
         }
