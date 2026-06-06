@@ -10,14 +10,15 @@ namespace RPower.Test
         {
             // Arrange
             var eventManager = new EventManager();
-            string[] playerNames = { "Joueur1", "Joueur2" };
+            string[] playerNames = { "Player1", "Player2" };
 
-            
             var game = new Game(playerNames, false);
-            game.CurrentPlayerName = "Joueur1";
+            game.AddMove(new Move("Player1", 3));
+            game.Grid.Pawns[3, 0] = new Pawn(Color.RED);
+            game.Turn++;
 
-            GameEvent[] envEvents = { new StormEvent() };
-            GameEvent[] playEvents = { new PanicEvent() };
+            GameEvent[] envEvents = [ new StormEvent() ];
+            GameEvent[] playEvents = [ new PanicEvent() ];
 
             bool eventWasRaised = false;
             string? raisedEventName = null;
