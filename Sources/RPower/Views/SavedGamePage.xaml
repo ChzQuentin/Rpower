@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RPower.Views.SavedGamePage"
              Title="Saved Games"
-             BackgroundImageSource="homepage.png">
+             BackgroundImageSource="home_page.png">
 
     <Grid RowDefinitions="Auto,*,Auto"
           Padding="30,20"
@@ -21,54 +21,184 @@
                              Spacing="12"
                              VerticalOptions="Center">
 
-            <Border BackgroundColor="#1A1A1A" Stroke="#A9A9A9" StrokeThickness="1" Padding="20,14">
+            <Border BackgroundColor="#1A1A1A"
+                    Stroke="#A9A9A9"
+                    StrokeThickness="1"
+                    Padding="20,14">
+                
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="8"/>
                 </Border.StrokeShape>
+                
                 <Grid ColumnDefinitions="*,Auto">
-                    <Label x:Name="SlotLabel1" Grid.Column="0" Text="Slot 1 : Empty" FontFamily="Mosart" FontSize="20" TextColor="#A9A9A9" VerticalOptions="Center"/>
-                    <Button x:Name="SlotButton1" Grid.Column="1" Text="LOAD" FontFamily="Mosart" FontSize="16" BackgroundColor="#1E5FCC" TextColor="White" CornerRadius="6" WidthRequest="90" IsEnabled="False" CommandParameter="1" Clicked="OnLoadClicked"/>
+                    
+                    <Label x:Name="SlotLabel1"
+                           Grid.Column="0"
+                           Text="Slot 1 : Empty"
+                           FontFamily="Mosart"
+                           FontSize="20"
+                           TextColor="#A9A9A9"
+                           VerticalOptions="Center"/>
+                    
+                    <Button x:Name="SlotButton1"
+                            Grid.Column="1"
+                            Text="LOAD"
+                            FontFamily="Mosart"
+                            FontSize="16"
+                            BackgroundColor="#1E5FCC"
+                            TextColor="White"
+                            CornerRadius="6"
+                            WidthRequest="90"
+                            IsEnabled="False"
+                            CommandParameter="1"
+                            Clicked="OnLoadClicked"/>
+                
                 </Grid>
+                
             </Border>
 
-            <Border BackgroundColor="#1A1A1A" Stroke="#A9A9A9" StrokeThickness="1" Padding="20,14">
+            <Border BackgroundColor="#1A1A1A"
+                    Stroke="#A9A9A9"
+                    StrokeThickness="1"
+                    Padding="20,14">
+                
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="8"/>
                 </Border.StrokeShape>
+
                 <Grid ColumnDefinitions="*,Auto">
-                    <Label x:Name="SlotLabel2" Grid.Column="0" Text="Slot 2 : Empty" FontFamily="Mosart" FontSize="20" TextColor="#A9A9A9" VerticalOptions="Center"/>
-                    <Button x:Name="SlotButton2" Grid.Column="1" Text="LOAD" FontFamily="Mosart" FontSize="16" BackgroundColor="#1E5FCC" TextColor="White" CornerRadius="6" WidthRequest="90" IsEnabled="False" CommandParameter="2" Clicked="OnLoadClicked"/>
+
+                    <Label x:Name="SlotLabel2"
+                           Grid.Column="0"
+                           Text="Slot 2 : Empty"
+                           FontFamily="Mosart"
+                           FontSize="20"
+                           TextColor="#A9A9A9"
+                           VerticalOptions="Center"/>
+
+                    <Button x:Name="SlotButton2"
+                            Grid.Column="1"
+                            Text="LOAD"
+                            FontFamily="Mosart"
+                            FontSize="16"
+                            BackgroundColor="#1E5FCC"
+                            TextColor="White"
+                            CornerRadius="6"
+                            WidthRequest="90"
+                            IsEnabled="False"
+                            CommandParameter="2"
+                            Clicked="OnLoadClicked"/>
+
                 </Grid>
+                
             </Border>
 
-            <Border BackgroundColor="#1A1A1A" Stroke="#A9A9A9" StrokeThickness="1" Padding="20,14">
+            <Border BackgroundColor="#1A1A1A"
+                    Stroke="#A9A9A9"
+                    StrokeThickness="1"
+                    Padding="20,14">
+                
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="8"/>
                 </Border.StrokeShape>
+                
                 <Grid ColumnDefinitions="*,Auto">
-                    <Label x:Name="SlotLabel3" Grid.Column="0" Text="Slot 3 : Empty" FontFamily="Mosart" FontSize="20" TextColor="#A9A9A9" VerticalOptions="Center"/>
-                    <Button x:Name="SlotButton3" Grid.Column="1" Text="LOAD" FontFamily="Mosart" FontSize="16" BackgroundColor="#1E5FCC" TextColor="White" CornerRadius="6" WidthRequest="90" IsEnabled="False" CommandParameter="3" Clicked="OnLoadClicked"/>
+                    
+                    <Label x:Name="SlotLabel3"
+                           Grid.Column="0"
+                           Text="Slot 3 : Empty"
+                           FontFamily="Mosart"
+                           FontSize="20"
+                           TextColor="#A9A9A9"
+                           VerticalOptions="Center"/>
+
+                    <Button x:Name="SlotButton3"
+                            Grid.Column="1"
+                            Text="LOAD"
+                            FontFamily="Mosart"
+                            FontSize="16"
+                            BackgroundColor="#1E5FCC"
+                            TextColor="White"
+                            CornerRadius="6"
+                            WidthRequest="90"
+                            IsEnabled="False"
+                            CommandParameter="3"
+                            Clicked="OnLoadClicked"/>
+                
                 </Grid>
+                
             </Border>
 
-            <Border BackgroundColor="#1A1A1A" Stroke="#A9A9A9" StrokeThickness="1" Padding="20,14">
+            <Border BackgroundColor="#1A1A1A"
+                    Stroke="#A9A9A9"
+                    StrokeThickness="1"
+                    Padding="20,14">
+                
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="8"/>
                 </Border.StrokeShape>
+                
                 <Grid ColumnDefinitions="*,Auto">
-                    <Label x:Name="SlotLabel4" Grid.Column="0" Text="Slot 4 : Empty" FontFamily="Mosart" FontSize="20" TextColor="#A9A9A9" VerticalOptions="Center"/>
-                    <Button x:Name="SlotButton4" Grid.Column="1" Text="LOAD" FontFamily="Mosart" FontSize="16" BackgroundColor="#1E5FCC" TextColor="White" CornerRadius="6" WidthRequest="90" IsEnabled="False" CommandParameter="4" Clicked="OnLoadClicked"/>
+                    
+                    <Label x:Name="SlotLabel4"
+                           Grid.Column="0"
+                           Text="Slot 4 : Empty"
+                           FontFamily="Mosart"
+                           FontSize="20"
+                           TextColor="#A9A9A9"
+                           VerticalOptions="Center"/>
+                    
+                    <Button x:Name="SlotButton4"
+                            Grid.Column="1"
+                            Text="LOAD"
+                            FontFamily="Mosart"
+                            FontSize="16"
+                            BackgroundColor="#1E5FCC"
+                            TextColor="White"
+                            CornerRadius="6"
+                            WidthRequest="90"
+                            IsEnabled="False"
+                            CommandParameter="4"
+                            Clicked="OnLoadClicked"/>
+                
                 </Grid>
+                
             </Border>
 
-            <Border BackgroundColor="#1A1A1A" Stroke="#A9A9A9" StrokeThickness="1" Padding="20,14">
+            <Border BackgroundColor="#1A1A1A"
+                    Stroke="#A9A9A9"
+                    StrokeThickness="1"
+                    Padding="20,14">
+                
                 <Border.StrokeShape>
                     <RoundRectangle CornerRadius="8"/>
                 </Border.StrokeShape>
+                
                 <Grid ColumnDefinitions="*,Auto">
-                    <Label x:Name="SlotLabel5" Grid.Column="0" Text="Slot 5 : Empty" FontFamily="Mosart" FontSize="20" TextColor="#A9A9A9" VerticalOptions="Center"/>
-                    <Button x:Name="SlotButton5" Grid.Column="1" Text="LOAD" FontFamily="Mosart" FontSize="16" BackgroundColor="#1E5FCC" TextColor="White" CornerRadius="6" WidthRequest="90" IsEnabled="False" CommandParameter="5" Clicked="OnLoadClicked"/>
+                    
+                    <Label x:Name="SlotLabel5"
+                           Grid.Column="0"
+                           Text="Slot 5 : Empty"
+                           FontFamily="Mosart"
+                           FontSize="20"
+                           TextColor="#A9A9A9"
+                           VerticalOptions="Center"/>
+                    
+                    <Button x:Name="SlotButton5"
+                            Grid.Column="1"
+                            Text="LOAD"
+                            FontFamily="Mosart"
+                            FontSize="16"
+                            BackgroundColor="#1E5FCC"
+                            TextColor="White"
+                            CornerRadius="6"
+                            WidthRequest="90"
+                            IsEnabled="False"
+                            CommandParameter="5"
+                            Clicked="OnLoadClicked"/>
+                
                 </Grid>
+                
             </Border>
 
         </VerticalStackLayout>
@@ -87,4 +217,5 @@
                 Clicked="OnBackClicked"/>
 
     </Grid>
+    
 </ContentPage>

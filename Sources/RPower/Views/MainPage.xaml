@@ -3,60 +3,64 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RPower.Views.MainPage"
              Title="RPower"
-             BackgroundImageSource="homepage.png">
+             BackgroundImageSource="home_page.png">
 
     <VerticalStackLayout>
+        
         <Grid HorizontalOptions="Fill"
               VerticalOptions="Fill">
+            
             <AbsoluteLayout HorizontalOptions="Fill"
                             VerticalOptions="Fill">
 
                 <Button Text="PLAY"
-                TextColor="White"
-                FontFamily="Mosart"
-                FontSize="30"
-                AbsoluteLayout.LayoutBounds="0.18, 10, 165, 90"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                BackgroundColor="#1A1A1A"
-                BorderColor="#A9A9A9"
-                BorderWidth="1"
-                Clicked="OnPlayClicked"/>
+                        TextColor="White"
+                        FontFamily="Mosart"
+                        FontSize="30"
+                        AbsoluteLayout.LayoutBounds="0.18, 10, 165, 90"
+                        AbsoluteLayout.LayoutFlags="PositionProportional"
+                        BackgroundColor="#1A1A1A"
+                        BorderColor="#A9A9A9"
+                        BorderWidth="1"
+                        Clicked="OnPlayClicked"/>
 
                 <Button Text="CREDIT"
-                TextColor="White"
-                FontFamily="Mosart"
-                FontSize="30"
-                AbsoluteLayout.LayoutBounds="0.45, 10, 165, 90"
-                AbsoluteLayout.LayoutFlags="PositionProportional" 
-                BackgroundColor="#1A1A1A"
-                BorderColor="#A9A9A9"
-                BorderWidth="1"
-                Clicked="OnCreditClicked"/>
+                        TextColor="White"
+                        FontFamily="Mosart"
+                        FontSize="30"
+                        AbsoluteLayout.LayoutBounds="0.45, 10, 165, 90"
+                        AbsoluteLayout.LayoutFlags="PositionProportional" 
+                        BackgroundColor="#1A1A1A"
+                        BorderColor="#A9A9A9"
+                        BorderWidth="1"
+                        Clicked="OnCreditClicked"/>
 
                 <Button Text="RULES"
-                TextColor="White"
-                FontFamily="Mosart"
-                FontSize="30"
-                AbsoluteLayout.LayoutBounds="0.18, 16, 165, 90"
-                AbsoluteLayout.LayoutFlags="PositionProportional"
-                BackgroundColor="#1A1A1A"
-                BorderColor="#A9A9A9"
-                BorderWidth="1"
-                Clicked="OnRulesClicked"/>
+                        TextColor="White"
+                        FontFamily="Mosart"
+                        FontSize="30"
+                        AbsoluteLayout.LayoutBounds="0.18, 16, 165, 90"
+                        AbsoluteLayout.LayoutFlags="PositionProportional"
+                        BackgroundColor="#1A1A1A"
+                        BorderColor="#A9A9A9"
+                        BorderWidth="1"
+                        Clicked="OnRulesClicked"/>
 
                 <Button Text="SCORE"   
-                TextColor="White"
-                FontFamily="Mosart"
-                FontSize="30"
-                AbsoluteLayout.LayoutBounds="0.45, 16, 165, 90"
-                AbsoluteLayout.LayoutFlags="PositionProportional" 
-                BackgroundColor="#1A1A1A"
-                BorderColor="#A9A9A9"
-                BorderWidth="1"
-                Clicked="OnScoreClicked"/>
+                        TextColor="White"
+                        FontFamily="Mosart"
+                        FontSize="30"
+                        AbsoluteLayout.LayoutBounds="0.45, 16, 165, 90"
+                        AbsoluteLayout.LayoutFlags="PositionProportional" 
+                        BackgroundColor="#1A1A1A"
+                        BorderColor="#A9A9A9"
+                        BorderWidth="1"
+                        Clicked="OnScoreClicked"/>
 
             </AbsoluteLayout>
+            
         </Grid>
+        
     </VerticalStackLayout>
 
 </ContentPage>
