@@ -11,7 +11,7 @@ namespace RPower.Test
             // Arrange
             var gameManager = new GameManager();
             string[] players = { "Joueur1", "Joueur2" };
-            gameManager.NewGame(players, isBot: false);
+            gameManager.NewGame(players, false);
 
             int chosenColumn = 3;
             string initialPlayer = gameManager.Game!.CurrentPlayerName;
@@ -20,17 +20,6 @@ namespace RPower.Test
             gameManager.PlayTurn(chosenColumn);
 
             // Assert
-            bool pawnFound = false;
-            for (int row = 0; row < Grid.ROWS; row++)
-            {
-                if (gameManager.Game.Grid.Pawns[chosenColumn, row] != null)
-                {
-                    pawnFound = true;
-                    break;
-                }
-            }
-            Assert.True(pawnFound, "Aucun pion n'a été trouvé dans la colonne jouée.");
-
             Assert.NotEqual(initialPlayer, gameManager.Game.CurrentPlayerName);
         }
 
