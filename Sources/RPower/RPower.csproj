@@ -52,6 +52,7 @@
 
 	<ItemGroup>
 	  <ProjectReference Include="..\RPower.Lib\RPower.Lib.csproj" />
+	  <ProjectReference Include="..\RPower.Xml\RPower.Xml.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>
