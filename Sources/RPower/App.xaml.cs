@@ -14,6 +14,8 @@ namespace RPower
 
         public readonly ISaveManager SaveManager;
 
+        public readonly IScoreManager ScoreManager;
+
         public App()
         {
             InitializeComponent();
@@ -21,6 +23,7 @@ namespace RPower
             GameManager = new GameManager();
             LoadManager = new XmlLoadManager();
             SaveManager = new XmlSaveManager();
+            ScoreManager = new XmlScoreManager();
         }
 
         protected override Window CreateWindow(IActivationState? activationState)

@@ -1,66 +1,73 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="RPower.Views.MainPage"
              Title="RPower"
              BackgroundImageSource="home_page.png">
 
-    <VerticalStackLayout>
+    <Grid>
+
         
-        <Grid HorizontalOptions="Fill"
-              VerticalOptions="Fill">
-            
-            <AbsoluteLayout HorizontalOptions="Fill"
-                            VerticalOptions="Fill">
 
-                <Button Text="PLAY"
-                        TextColor="White"
-                        FontFamily="Mosart"
-                        FontSize="30"
-                        AbsoluteLayout.LayoutBounds="0.18, 10, 165, 90"
-                        AbsoluteLayout.LayoutFlags="PositionProportional"
-                        BackgroundColor="#1A1A1A"
-                        BorderColor="#A9A9A9"
-                        BorderWidth="1"
-                        Clicked="OnPlayClicked"/>
+        <VerticalStackLayout HorizontalOptions="Fill"
+                             VerticalOptions="Fill">
 
-                <Button Text="CREDIT"
-                        TextColor="White"
-                        FontFamily="Mosart"
-                        FontSize="30"
-                        AbsoluteLayout.LayoutBounds="0.45, 10, 165, 90"
-                        AbsoluteLayout.LayoutFlags="PositionProportional" 
-                        BackgroundColor="#1A1A1A"
-                        BorderColor="#A9A9A9"
-                        BorderWidth="1"
-                        Clicked="OnCreditClicked"/>
+            <Grid HorizontalOptions="Fill"
+                  VerticalOptions="Fill">
 
-                <Button Text="RULES"
-                        TextColor="White"
-                        FontFamily="Mosart"
-                        FontSize="30"
-                        AbsoluteLayout.LayoutBounds="0.18, 16, 165, 90"
-                        AbsoluteLayout.LayoutFlags="PositionProportional"
-                        BackgroundColor="#1A1A1A"
-                        BorderColor="#A9A9A9"
-                        BorderWidth="1"
-                        Clicked="OnRulesClicked"/>
+                <AbsoluteLayout HorizontalOptions="Fill"
+                                VerticalOptions="Fill">
 
-                <Button Text="SCORE"   
-                        TextColor="White"
-                        FontFamily="Mosart"
-                        FontSize="30"
-                        AbsoluteLayout.LayoutBounds="0.45, 16, 165, 90"
-                        AbsoluteLayout.LayoutFlags="PositionProportional" 
-                        BackgroundColor="#1A1A1A"
-                        BorderColor="#A9A9A9"
-                        BorderWidth="1"
-                        Clicked="OnScoreClicked"/>
+                    <Button Text="PLAY"
+                            TextColor="White"
+                            FontFamily="Mosart"
+                            FontSize="30"
+                            AbsoluteLayout.LayoutBounds="0.18, 10, 165, 90"
+                            AbsoluteLayout.LayoutFlags="PositionProportional"
+                            BackgroundColor="#1A1A1A"
+                            BorderColor="#A9A9A9"
+                            BorderWidth="1"
+                            Clicked="OnPlayClicked"/>
 
-            </AbsoluteLayout>
-            
-        </Grid>
-        
-    </VerticalStackLayout>
+                    <Button Text="CREDIT"
+                            TextColor="White"
+                            FontFamily="Mosart"
+                            FontSize="30"
+                            AbsoluteLayout.LayoutBounds="0.45, 10, 165, 90"
+                            AbsoluteLayout.LayoutFlags="PositionProportional"
+                            BackgroundColor="#1A1A1A"
+                            BorderColor="#A9A9A9"
+                            BorderWidth="1"
+                            Clicked="OnCreditClicked"/>
+
+                    <Button Text="RULES"
+                            TextColor="White"
+                            FontFamily="Mosart"
+                            FontSize="30"
+                            AbsoluteLayout.LayoutBounds="0.18, 16, 165, 90"
+                            AbsoluteLayout.LayoutFlags="PositionProportional"
+                            BackgroundColor="#1A1A1A"
+                            BorderColor="#A9A9A9"
+                            BorderWidth="1"
+                            Clicked="OnRulesClicked"/>
+
+                    <Button Text="SCORE"
+                            TextColor="White"
+                            FontFamily="Mosart"
+                            FontSize="30"
+                            AbsoluteLayout.LayoutBounds="0.45, 16, 165, 90"
+                            AbsoluteLayout.LayoutFlags="PositionProportional"
+                            BackgroundColor="#1A1A1A"
+                            BorderColor="#A9A9A9"
+                            BorderWidth="1"
+                            Clicked="OnScoreClicked"/>
+
+                </AbsoluteLayout>
+
+            </Grid>
+
+        </VerticalStackLayout>
+
+    </Grid>
 
 </ContentPage>

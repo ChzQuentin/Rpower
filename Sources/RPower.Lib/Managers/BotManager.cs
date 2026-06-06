@@ -1,18 +1,31 @@
 using RPower.Lib.Models;
+using System;
+using System.Collections.Generic;
 
 namespace RPower.Lib.Managers
 {
     public class BotManager : IBotManager
     {
-        /// <summary>
-        /// Helper to check if a position is valid in the grid
-        /// </summary>
-        /// <param name="col"></param>
-        /// <param name="row"></param>
-        /// <returns></returns>
-        private static bool IsValidPosition(int col, int row)
+        // AJOUTS : Sécurisation absolue pour empêcher l'I.A. de faire planter l'application
+        private static Pawn? SafeGetPawn(Grid grid, int col, int row)
         {
-            return col >= 0 && col < Grid.COLUMNS && row >= 0 && row < Grid.ROWS;
+            if (grid?.Pawns == null) return null;
+            if (col < 0 || col >= grid.Pawns.GetLength(0) || row < 0 || row >= grid.Pawns.GetLength(1)) return null;
+            return grid.Pawns[col, row];
+        }
+
+        private static bool SafeSetPawn(Grid grid, int col, int row, Pawn? pawn)
+        {
+            if (grid?.Pawns == null) return false;
+            if (col < 0 || col >= grid.Pawns.GetLength(0) || row < 0 || row >= grid.Pawns.GetLength(1)) return false;
+            grid.Pawns[col, row] = pawn;
+            return true;
+        }
+
+        private static bool IsValidPosition(Grid grid, int col, int row)
+        {
+            if (grid?.Pawns == null) return false;
+            return col >= 0 && col < grid.Pawns.GetLength(0) && row >= 0 && row < grid.Pawns.GetLength(1);
         }
 
         public bool HasThreeInRow(Grid grid, Color botColor)
@@ -28,27 +41,44 @@ namespace RPower.Lib.Managers
 
         public int ChooseColumn(Grid grid, Color botColor)
         {
-            // Winning Shot
-            int? winningColumn = FindWinningColumn(grid, botColor);
-            if (winningColumn.HasValue) return winningColumn.Value;
+            if (grid == null) return 0;
 
-            // Block the opponent
-            Color opponentColor = botColor == Color.RED ? Color.YELLOW : Color.RED;
-            int? blockingColumn = FindWinningColumn(grid, opponentColor);
-            if (blockingColumn.HasValue) return blockingColumn.Value;
+            try
+            {
+                // Winning Shot
+                int? winningColumn = FindWinningColumn(grid, botColor);
+                if (winningColumn.HasValue) return winningColumn.Value;
 
-            // Random column available
-            List<int> available = new List<int>();
-            for (int col = 0; col < Grid.COLUMNS; col++) if (!grid.IsColumnFull(col) && !grid.IsColumnBlocked(col)) available.Add(col);
+                // Block the opponent
+                Color opponentColor = botColor == Color.RED ? Color.YELLOW : Color.RED;
+                int? blockingColumn = FindWinningColumn(grid, opponentColor);
+                if (blockingColumn.HasValue) return blockingColumn.Value;
 
-            if (available.Count == 0) return 0;
-            return available[Random.Shared.Next(available.Count)];
+                // Random column available
+                List<int> available = new List<int>();
+                for (int col = 0; col < Grid.COLUMNS; col++)
+                {
+                    if (!grid.IsColumnFull(col) && !grid.IsColumnBlocked(col))
+                        available.Add(col);
+                }
+
+                if (available.Count == 0) return 0;
+                return available[Random.Shared.Next(available.Count)];
+            }
+            catch
+            {
+                // Anti-crash de secours si une erreur mathématique survient
+                for (int col = 0; col < Grid.COLUMNS; col++)
+                {
+                    if (!grid.IsColumnFull(col) && !grid.IsColumnBlocked(col)) return col;
+                }
+                return 0;
+            }
         }
 
         private static int CountMax(Grid grid, Color color)
         {
             int maxCount = 0;
-
             for (int col = 0; col < Grid.COLUMNS; col++)
             {
                 for (int row = 0; row < Grid.ROWS; row++)
@@ -56,14 +86,12 @@ namespace RPower.Lib.Managers
                     maxCount = Math.Max(maxCount, CountFromCell(grid, color, col, row));
                 }
             }
-
             return maxCount;
         }
 
         private static int CountFromCell(Grid grid, Color color, int col, int row)
         {
             int maxCount = 0;
-
             int[] dc = { 1, 0, 1, 1 };
             int[] dr = { 0, 1, 1, -1 };
 
@@ -73,9 +101,9 @@ namespace RPower.Lib.Managers
                 int c = col;
                 int r = row;
 
-                while (IsValidPosition(c, r))
+                while (IsValidPosition(grid, c, r))
                 {
-                    Pawn? p = grid.Pawns[c, r];
+                    Pawn? p = SafeGetPawn(grid, c, r);
                     if (p == null || p.Color != color) break;
 
                     count++;
@@ -96,15 +124,17 @@ namespace RPower.Lib.Managers
                 if (grid.IsColumnFull(col) || grid.IsColumnBlocked(col)) continue;
 
                 int row = 0;
-                while (row < Grid.ROWS && grid.Pawns[col, row] != null) row++;
+                while (row < Grid.ROWS && SafeGetPawn(grid, col, row) != null) row++;
 
                 if (row >= Grid.ROWS) continue;
 
-                grid.Pawns[col, row] = new Pawn(color);
-                bool wins = CheckAlignment(grid, col, row, 4, color);
-                grid.Pawns[col, row] = null;
-
-                if (wins) return col;
+                // Test du coup de manière sécurisée
+                if (SafeSetPawn(grid, col, row, new Pawn(color)))
+                {
+                    bool wins = CheckAlignment(grid, col, row, 4, color);
+                    SafeSetPawn(grid, col, row, null); // On retire le pion après test
+                    if (wins) return col;
+                }
             }
 
             return null;
@@ -118,7 +148,6 @@ namespace RPower.Lib.Managers
             for (int d = 0; d < 4; d++)
             {
                 int count = 1 + CountDirection(grid, col, row, dc[d], dr[d], color) + CountDirection(grid, col, row, -dc[d], -dr[d], color);
-
                 if (count >= required) return true;
             }
 
@@ -131,9 +160,9 @@ namespace RPower.Lib.Managers
             int c = col + dc;
             int r = row + dr;
 
-            while (IsValidPosition(c, r))
+            while (IsValidPosition(grid, c, r))
             {
-                Pawn? p = grid.Pawns[c, r];
+                Pawn? p = SafeGetPawn(grid, c, r);
                 if (p == null || p.Color != color) break;
 
                 count++;
