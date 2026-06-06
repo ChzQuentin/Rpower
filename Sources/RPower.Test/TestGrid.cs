@@ -1,7 +1,4 @@
 ﻿using RPower.Lib.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace RPower.Test
 {
@@ -13,7 +10,6 @@ namespace RPower.Test
             // Arrange
             var grid = new Grid();
             int col = 2;
-            // On place un pion sur la ligne la plus haute index 5
             grid.Pawns[col, Grid.ROWS - 1] = new Pawn(Color.RED);
 
             // Act
@@ -68,18 +64,17 @@ namespace RPower.Test
                 Assert.False(grid.IsColumnBlocked(i));
             }
         }
+
         [Fact]
         public void IsGridFull_AllColumnsAreEitherFullOrBlocked_ReturnsTrue()
         {
             // Arrange
             var grid = new Grid();
 
-            // On remplit les 4 premières colonnes
             for (int col = 0; col < 4; col++)
             {
                 grid.Pawns[col, Grid.ROWS - 1] = new Pawn(Color.RED);
             }
-            // On bloque les 3 colonnes restantes
             for (int col = 4; col < Grid.COLUMNS; col++)
             {
                 grid.BlockColumn(col);
@@ -113,7 +108,6 @@ namespace RPower.Test
             var grid = new Grid();
 
             // Act & Assert
-            // blockedColumns étant un Dictionary<int, bool>, chercher une clé inexistante lève un KeyNotFoundException
             Assert.Throws<KeyNotFoundException>(() => grid.IsColumnBlocked(invalidCol));
         }
     }
