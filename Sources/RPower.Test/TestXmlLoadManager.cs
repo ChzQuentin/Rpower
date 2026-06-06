@@ -2,35 +2,16 @@
 
 namespace RPower.Test
 {
-    public class TestXmlLoadManager : System.IDisposable 
+    public class TestXmlLoadManager
     {
-        public TestXmlLoadManager()
-        {
-            if (!Directory.Exists(XmlSaveManager.SaveDirectory))
-            {
-                Directory.CreateDirectory(XmlSaveManager.SaveDirectory);
-            }
-        }
-
-        public void Dispose()
-        {
-            
-            if (Directory.Exists(XmlSaveManager.SaveDirectory))
-            {
-                var files = Directory.GetFiles(XmlSaveManager.SaveDirectory, "Game_*.xml");
-                foreach (var file in files) File.Delete(file);
-
-                var historyPath = XmlSaveManager.GetHistoryPath();
-                if (File.Exists(historyPath)) File.Delete(historyPath);
-            }
-        }
-
         [Fact]
         public void LoadGame_WhenFileDoesNotExist_ReturnsNull()
         {
+            Thread.Sleep(50);
+
             // Arrange
             var loadManager = new XmlLoadManager();
-            int nonExistentSlot = 999; // Un slot qui n'existe pas
+            int nonExistentSlot = 999;
 
             // Act
             var result = loadManager.LoadGame(nonExistentSlot);
@@ -42,6 +23,8 @@ namespace RPower.Test
         [Fact]
         public void LoadHistory_WhenFileDoesNotExist_ReturnsNull()
         {
+            Thread.Sleep(100);
+
             // Arrange
             var loadManager = new XmlLoadManager();
             var historyPath = XmlSaveManager.GetHistoryPath();
@@ -60,8 +43,15 @@ namespace RPower.Test
         {
             // Arrange
             var loadManager = new XmlLoadManager();
-           
-            Dispose();
+
+            if (Directory.Exists(XmlSaveManager.SaveDirectory))
+            {
+                var files = Directory.GetFiles(XmlSaveManager.SaveDirectory, "Game_*.xml");
+                foreach (var file in files) File.Delete(file);
+
+                var historyPath = XmlSaveManager.GetHistoryPath();
+                if (File.Exists(historyPath)) File.Delete(historyPath);
+            }
 
             // Act
             var result = loadManager.ListGames();

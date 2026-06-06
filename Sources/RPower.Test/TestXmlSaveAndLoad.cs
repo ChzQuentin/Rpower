@@ -3,25 +3,8 @@ using RPower.Xml;
 
 namespace RPower.Test
 {
-    public class TestXmlSaveAndLoad : System.IDisposable
+    public class TestXmlSaveAndLoad
     {
-        public TestXmlSaveAndLoad()
-        {
-            Directory.CreateDirectory(XmlSaveManager.SaveDirectory);
-        }
-
-        public void Dispose()
-        {
-            if (Directory.Exists(XmlSaveManager.SaveDirectory))
-            {
-                var files = Directory.GetFiles(XmlSaveManager.SaveDirectory, "Game_*.xml");
-                foreach (var file in files) File.Delete(file);
-
-                var historyPath = XmlSaveManager.GetHistoryPath();
-                if (File.Exists(historyPath)) File.Delete(historyPath);
-            }
-        }
-
         [Fact]
         public void SaveGame_And_LoadGame_FullFlow_WorksPerfectly()
         {
