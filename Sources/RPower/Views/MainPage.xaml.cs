@@ -7,8 +7,6 @@ namespace RPower.Views
             InitializeComponent();
         }
 
-        
-
         private async void OnCreditClicked(object? sender, EventArgs e)
         {
             await Shell.Current.GoToAsync(nameof(CreditPage));

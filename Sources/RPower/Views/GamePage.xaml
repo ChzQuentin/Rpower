@@ -7,7 +7,6 @@
 
     <AbsoluteLayout x:Name="MainAbsoluteLayout">
 
-        <!-- Main layout: board + bottom bar -->
         <Grid RowDefinitions="*,Auto"
               AbsoluteLayout.LayoutBounds="0,0,1,1"
               AbsoluteLayout.LayoutFlags="All">
@@ -38,7 +37,6 @@
                           VerticalOptions="Center"/>
                 </Border>
 
-                <!-- Column tap buttons overlaid on the board (transparent, full-height) -->
                 <Grid x:Name="ColumnTapGrid"
                       ColumnDefinitions="55,55,55,55,55,55,55"
                       ColumnSpacing="0"
@@ -63,7 +61,6 @@
 
             </Grid>
 
-            <!-- Bottom bar: player cards + quit -->
             <Grid Grid.Row="1"
                   ColumnDefinitions="Auto,*,Auto,Auto"
                   Padding="8,6,8,8">
@@ -316,7 +313,6 @@
 
                 <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
 
-                    <!-- Nom du joueur (ou "DRAW!") en grand -->
                     <Label Text="{Binding GameOverMessage}"
                            TextColor="White"
                            FontFamily="Mosart"
@@ -325,7 +321,6 @@
                            HorizontalOptions="Center"
                            HorizontalTextAlignment="Center"/>
 
-                    <!-- "YOU WIN!" affiché uniquement si non vide -->
                     <Label Text="{Binding GameOverSubtitle}"
                            TextColor="#88AAFF"
                            FontFamily="Mosart"
@@ -346,8 +341,11 @@
                             Margin="0,12,0,0"
                             HorizontalOptions="Center"
                             Command="{Binding DismissGameOverCommand}"/>
+
                 </VerticalStackLayout>
+
             </Border>
+
         </Grid>
 
     </AbsoluteLayout>

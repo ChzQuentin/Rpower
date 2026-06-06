@@ -1,5 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
-using Plugin.Maui.Audio; // <-- 1. AJOUT ICI
+using Plugin.Maui.Audio;
 using RPower.Views;
 
 namespace RPower;
@@ -22,9 +22,8 @@ public static class MauiProgram
         builder.Logging.AddDebug();
 #endif
 
-        // --- 2. AJOUT DE L'AUDIO ICI ---
+        // Singletons
         builder.Services.AddSingleton(AudioManager.Current);
-        // -------------------------------
 
         // MAUI views
         builder.Services.AddTransient<MainPage>();

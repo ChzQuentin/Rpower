@@ -7,8 +7,6 @@
 
     <Grid>
 
-        
-
         <VerticalStackLayout HorizontalOptions="Fill"
                              VerticalOptions="Fill">
 
