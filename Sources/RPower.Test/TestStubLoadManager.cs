@@ -1,8 +1,5 @@
 ﻿using RPower.Lib.Models;
 using RPower.Stub;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace RPower.Test
 {
@@ -52,7 +49,7 @@ namespace RPower.Test
 
             // Act et Assert
          
-            Assert.Throws<System.IndexOutOfRangeException>(() => loadManager.LoadGame(5));
+            Assert.Throws<IndexOutOfRangeException>(() => loadManager.LoadGame(5));
         }
 
         [Fact]

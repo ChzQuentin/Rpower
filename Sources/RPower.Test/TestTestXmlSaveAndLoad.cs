@@ -1,8 +1,5 @@
 ﻿using RPower.Lib.Models;
 using RPower.Xml;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace RPower.Test
 {
@@ -10,13 +7,11 @@ namespace RPower.Test
     {
         public TestXmlSaveAndLoad()
         {
-            
             Directory.CreateDirectory(XmlSaveManager.SaveDirectory);
         }
 
         public void Dispose()
         {
-           
             if (Directory.Exists(XmlSaveManager.SaveDirectory))
             {
                 var files = Directory.GetFiles(XmlSaveManager.SaveDirectory, "Game_*.xml");
