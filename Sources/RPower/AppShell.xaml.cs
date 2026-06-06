@@ -1,4 +1,4 @@
-﻿namespace RPower
+namespace RPower
 {
     public partial class AppShell : Shell
     {
@@ -10,6 +10,7 @@
             Routing.RegisterRoute(nameof(Views.ScorePage), typeof(Views.ScorePage));
             Routing.RegisterRoute(nameof(Views.RulesPage), typeof(Views.RulesPage));
             Routing.RegisterRoute(nameof(Views.GameModePage), typeof(Views.GameModePage));
+
         }
     }
 }
