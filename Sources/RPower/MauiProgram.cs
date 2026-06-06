@@ -1,7 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
 using RPower.Views;
-using RPower.Lib.Managers;
-using RPower.Lib.Persistence;
 
 namespace RPower;
 
@@ -21,11 +19,6 @@ public static class MauiProgram
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
-
-        // Services and backend singletons
-        builder.Services.AddSingleton<GameManager>();
-        builder.Services.AddSingleton<ILoadManager, RPower.Xml.XmlLoadManager>();
-        builder.Services.AddSingleton<ISaveManager, RPower.Xml.XmlSaveManager>();
 
         // MAUI views
         builder.Services.AddTransient<MainPage>();

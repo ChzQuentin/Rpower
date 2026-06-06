@@ -26,9 +26,9 @@ namespace RPower.Test
                 }
             }
 
-            // L'événement doit toujours bloquer exactement 3 colonnes
             Assert.Equal(3, blockedColumnsCount);
         }
+
         [Fact]
         public void Execute_ExistingBlockedColumns_ResetsOldBlocksBeforeAddingNewOnes()
         {
@@ -36,7 +36,6 @@ namespace RPower.Test
             string[] playerNames = { "Joueur1", "Joueur2" };
             var game = new Game(playerNames, isBot: false);
 
-            // On bloque manuellement toutes les colonnes au départ
             for (int col = 0; col < Grid.COLUMNS; col++)
             {
                 game.Grid.BlockColumn(col);
@@ -54,7 +53,6 @@ namespace RPower.Test
                 if (game.Grid.IsColumnBlocked(col)) blockedColumnsCount++;
             }
 
-            // Les anciens blocages ont été effacés, il ne reste que les 3 nouveaux
             Assert.Equal(3, blockedColumnsCount);
         }
 
@@ -68,7 +66,6 @@ namespace RPower.Test
             var game = new Game(playerNames, isBot: false);
             var player = game.Players[0];
 
-            // Ajouter un coup hors limites pour vérifier qu'il n'interfère pas
             game.AddMove(new Move(player.Name, invalidColumn));
             game.Turn = 1;
 

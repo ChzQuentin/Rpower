@@ -4,7 +4,7 @@ namespace RPower.Test
 {
     public class TestFatigueEvent
     {
-        [Theory]  // teste de colonnes invalides 
+        [Theory]
         [InlineData(-1)]
         [InlineData(20)]
         public void Execute_InvalidColumnIndex_ReturnsImmediatelyWithoutErrorOrModification(int invalidColumn)
@@ -14,7 +14,6 @@ namespace RPower.Test
             var game = new Game(playerNames, isBot: false);
             var player = game.Players[0];
 
-            // Simuler le coup invalide
             game.AddMove(new Move(player.Name, invalidColumn));
             game.Turn = 1;
             game.CurrentPlayerName = player.Name;
@@ -26,7 +25,7 @@ namespace RPower.Test
 
             // Assert
             Assert.Null(exception);
-            Assert.Single(game.Moves); // Le coup n'est pas retiré de la liste car abandon immédiat
+            Assert.Single(game.Moves);
         }
 
         [Fact]
@@ -38,10 +37,8 @@ namespace RPower.Test
             var player = game.Players[0];
             int targetColumn = 3;
 
-            // Placer un premier pion "ancien" au sol
             game.Grid.Pawns[targetColumn, 0] = new Pawn(player.Color);
 
-            // Placer le deuxième pion (le coup actuel qui va subir la fatigue)
             game.Grid.Pawns[targetColumn, 1] = new Pawn(player.Color);
             game.AddMove(new Move(player.Name, targetColumn));
             game.Turn = 1;
@@ -53,9 +50,9 @@ namespace RPower.Test
             fatigueEvent.Execute(game);
 
             // Assert
-            Assert.Null(game.Grid.Pawns[targetColumn, 1]); // Le dernier pion posé doit être supprimé (devenu null)
-            Assert.NotNull(game.Grid.Pawns[targetColumn, 0]); // Le premier pion plus ancien doit rester intact
-            Assert.Empty(game.Moves); // Le coup doit être retiré de l'historique
+            Assert.Null(game.Grid.Pawns[targetColumn, 1]);
+            Assert.NotNull(game.Grid.Pawns[targetColumn, 0]);
+            Assert.Empty(game.Moves);
         }
     }
 }

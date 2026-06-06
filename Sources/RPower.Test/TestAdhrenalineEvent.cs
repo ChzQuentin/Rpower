@@ -4,7 +4,7 @@ namespace RPower.Test
 {
     public class TestAdhrenalineEvent
     {
-        [Fact]     // Colonne déjà pleine ,Le 2ème pion déborde
+        [Fact]
         public void Execute_ColumnIsFull_DoesNotPlacePawnOrCrash()
         {
             // Arrange
@@ -13,13 +13,11 @@ namespace RPower.Test
             var player = game.Players[0];
             int targetColumn = 0;
 
-            // Remplir complètement la colonne cible
             for (int row = 0; row < Grid.ROWS; row++)
             {
                 game.Grid.Pawns[targetColumn, row] = new Pawn(player.Color);
             }
 
-            // Ajouter le dernier coup via le constructeur et la méthode AddMove
             game.AddMove(new Move(player.Name, targetColumn));
             game.Turn = 1;
             game.CurrentPlayerName = player.Name;
@@ -30,7 +28,6 @@ namespace RPower.Test
             adrenalineEvent.Execute(game);
 
             // Assert
-            // On vérifie que le sommet de la colonne n'a pas été écrasé ou modifié hors limite
             Assert.Equal(player.Color, game.Grid.Pawns[targetColumn, Grid.ROWS - 1]!.Color);
         }
 
@@ -43,13 +40,11 @@ namespace RPower.Test
             var player = game.Players[0];
             int targetColumn = 2;
 
-            // Remplir la colonne sauf la toute dernière ligne (Grid.ROWS - 1)
             for (int row = 0; row < Grid.ROWS - 1; row++)
             {
                 game.Grid.Pawns[targetColumn, row] = new Pawn(player.Color);
             }
 
-            // Ajouter le dernier coup
             game.AddMove(new Move(player.Name, targetColumn));
             game.Turn = 1;
             game.CurrentPlayerName = player.Name;
@@ -60,14 +55,13 @@ namespace RPower.Test
             adrenalineEvent.Execute(game);
 
             // Assert
-            // Le pion doit être placé sur la dernière ligne disponible
             Assert.NotNull(game.Grid.Pawns[targetColumn, Grid.ROWS - 1]);
             Assert.Equal(player.Color, game.Grid.Pawns[targetColumn, Grid.ROWS - 1]!.Color);
         }
 
-        [Theory]   // test avec des colonnes invalides
+        [Theory]
         [InlineData(-1)]
-        [InlineData(20)] // Test avec une colonne très grande hors limites (ex: 20 alors qu'il y a 7 colonnes)
+        [InlineData(20)]
         public void Execute_InvalidColumnIndex_ReturnsImmediatelyWithoutError(int invalidColumn)
         {
             // Arrange
@@ -75,7 +69,6 @@ namespace RPower.Test
             var game = new Game(playerNames, isBot: false);
             var player = game.Players[0];
 
-            // Simuler un coup hors limites
             game.AddMove(new Move(player.Name, invalidColumn));
             game.Turn = 1;
             game.CurrentPlayerName = player.Name;
@@ -83,12 +76,8 @@ namespace RPower.Test
             var adrenalineEvent = new AdrenalineEvent();
 
             
-            // Le test réussit si aucune exception n'est levée le return a fonctionné
             var exception = Record.Exception(() => adrenalineEvent.Execute(game));
             Assert.Null(exception);
         }
-
-
-
     }
 }

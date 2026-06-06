@@ -20,7 +20,6 @@ namespace RPower.Test
             gameManager.PlayTurn(chosenColumn);
 
             // Assert
-            // 1. Vérification  de la présence du pion
             bool pawnFound = false;
             for (int row = 0; row < Grid.ROWS; row++)
             {
@@ -32,7 +31,6 @@ namespace RPower.Test
             }
             Assert.True(pawnFound, "Aucun pion n'a été trouvé dans la colonne jouée.");
 
-            // 2. Vérification du changement de joueur l'essentiel du tour
             Assert.NotEqual(initialPlayer, gameManager.Game.CurrentPlayerName);
         }
 
@@ -47,8 +45,6 @@ namespace RPower.Test
             int winningColumn = 1;
             var currentPlayerColor = gameManager.Game!.Players[0].Color;
 
-            // On place 3 pions de la couleur du Joueur1 dans la colonne 1
-            // pour que le 4e coup déclenché par PlayTurn soit gagnant
             gameManager.Game.Grid.Pawns[winningColumn, 0] = new Pawn(currentPlayerColor);
             gameManager.Game.Grid.Pawns[winningColumn, 1] = new Pawn(currentPlayerColor);
             gameManager.Game.Grid.Pawns[winningColumn, 2] = new Pawn(currentPlayerColor);
@@ -59,7 +55,6 @@ namespace RPower.Test
             gameManager.PlayTurn(winningColumn);
 
             // Assert
-            // Le jeu étant fini, le manager s'arrête avant de changer le nom du joueur actif
             Assert.Equal(currentPlayerBeforeMove, gameManager.Game.CurrentPlayerName);
         }
 
@@ -85,7 +80,6 @@ namespace RPower.Test
             gameManager.NewGame(players, isBot: false);
 
             // Act & Assert
-            // Le code va planter sur : Game.Grid.Pawns[playerChoiceColumn, destinationRow]
             Assert.Throws<IndexOutOfRangeException>(() => gameManager.PlayTurn(invalidColumn));
         }
     }
