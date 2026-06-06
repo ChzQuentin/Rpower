@@ -6,6 +6,7 @@ namespace RPower.Lib.Managers
     /// <summary>
     /// Manages the overall game flow, including starting and ending games, processing player turns, checking for win conditions, and coordinating interactions between different managers (win, replay, grid, bot, event).
     /// </summary>
+    
     public class GameManager
     {
         // Verrou pour empêcher les accès concurrents lors du spam
