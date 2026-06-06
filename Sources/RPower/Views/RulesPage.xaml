@@ -10,7 +10,7 @@
         <HorizontalStackLayout HorizontalOptions="End"
                                VerticalOptions="Start"
                                Padding="10">
-            
+
         </HorizontalStackLayout>
 
         <VerticalStackLayout HorizontalOptions="Center"

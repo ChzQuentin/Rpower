@@ -18,8 +18,6 @@ public partial class RulesPage : ContentPage
     private void OnRule3Tapped(object? sender, EventArgs e) => Toggle(Rule3Content, Arrow3);
     private void OnRule4Tapped(object? sender, EventArgs e) => Toggle(Rule4Content, Arrow4);
 
-    
-
     private async void OnExitClicked(object? sender, EventArgs e)
     {
     await Shell.Current.GoToAsync("///MainPage");

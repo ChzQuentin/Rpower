@@ -9,7 +9,9 @@ namespace RPower.Lib.Managers
     
     public class GameManager
     {
-        // Verrou pour empêcher les accès concurrents lors du spam
+        /// <summary>
+        /// Lock to prevent concurrent access during spam
+        /// </summary>
         private readonly object _gameLock = new object();
 
         /// <summary>
@@ -134,8 +136,6 @@ namespace RPower.Lib.Managers
                 Move move = new Move(currentPlayer.Name, playerChoiceColumn);
                 Game.AddMove(move);
 
-                // FIX : on note le game over mais on ne return pas tout de suite,
-                // on sort du lock proprement pour pouvoir fire TurnChanged
                 if (IsGameOver())
                 {
                     System.Diagnostics.Debug.WriteLine($"[PlayTurn] GAME OVER détecté après placement");
@@ -150,10 +150,7 @@ namespace RPower.Lib.Managers
                     System.Diagnostics.Debug.WriteLine($"[PlayTurn] FIN LOCK nextPlayer={nextPlayer.Name} shouldFireEvent={shouldFireEvent}");
                 }
             }
-            // ← Sorti du lock : on peut fire les events sans risque de deadlock
 
-            // FIX : on fire TurnChanged avec le joueur courant pour que l'UI
-            // appelle SyncGrille() + VerifierFinDePartie() et affiche le 4ème pion + le popup
             if (isGameOver && currentPlayer != null)
             {
                 System.Diagnostics.Debug.WriteLine($"[PlayTurn] FIRE TurnChanged GAME OVER pour {currentPlayer.Name}");

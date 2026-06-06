@@ -6,11 +6,9 @@ namespace RPower.Lib.Managers
 {
     public class WinManager : IWinManager
     {
-        // AJOUT : Sécurisation absolue de la lecture du tableau
         private static Pawn? SafeGetPawn(Grid grid, int col, int row)
         {
             if (grid?.Pawns == null) return null;
-            // On vérifie les vraies limites du tableau en mémoire pour éviter le crash
             if (col < 0 || col >= grid.Pawns.GetLength(0) || row < 0 || row >= grid.Pawns.GetLength(1)) return null;
             return grid.Pawns[col, row];
         }
@@ -63,7 +61,6 @@ namespace RPower.Lib.Managers
 
             for (int d = 0; d < 4; d++)
             {
-                // On compte le pion actuel (1) + les pions dans la direction + les pions dans la direction opposée
                 int count = 1 + CountDirection(grid, col, row, dc[d], dr[d], color)
                               + CountDirection(grid, col, row, -dc[d], -dr[d], color);
 
