@@ -1,6 +1,5 @@
 using RPower.Lib.Managers;
 using RPower.Lib.Models;
-using Xunit;
 
 namespace RPower.Test
 {

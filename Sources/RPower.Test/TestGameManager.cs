@@ -1,8 +1,5 @@
 ﻿using RPower.Lib.Managers;
 using RPower.Lib.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace RPower.Test
 {
@@ -17,7 +14,7 @@ namespace RPower.Test
             gameManager.NewGame(players, isBot: false);
 
             int chosenColumn = 3;
-            string initialPlayer = gameManager.Game.CurrentPlayerName;
+            string initialPlayer = gameManager.Game!.CurrentPlayerName;
 
             // Act
             gameManager.PlayTurn(chosenColumn);
@@ -48,7 +45,7 @@ namespace RPower.Test
             gameManager.NewGame(players, isBot: false);
 
             int winningColumn = 1;
-            var currentPlayerColor = gameManager.Game.Players[0].Color;
+            var currentPlayerColor = gameManager.Game!.Players[0].Color;
 
             // On place 3 pions de la couleur du Joueur1 dans la colonne 1
             // pour que le 4e coup déclenché par PlayTurn soit gagnant

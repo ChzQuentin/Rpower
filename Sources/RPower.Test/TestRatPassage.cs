@@ -1,11 +1,8 @@
 ﻿using RPower.Lib.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace RPower.Test
 {
-    public class TestRatDePassage
+    public class TestRatPassage
     {
         [Fact]   /// teste de si la grid est vide 
         public void Execute_GridIsEmpty_FinishesWithoutErrorOrChanges()

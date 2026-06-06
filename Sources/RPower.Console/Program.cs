@@ -6,7 +6,6 @@ using RPower.Lib.Managers;
 using RPower.Lib.Models;
 using RPower.Lib.Persistence;
 using RPower.Xml;
-using RPower.Stub;
 
 namespace RPower.Console
 {

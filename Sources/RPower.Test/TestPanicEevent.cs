@@ -1,7 +1,4 @@
 ﻿using RPower.Lib.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace RPower.Test
 {
@@ -59,7 +56,7 @@ namespace RPower.Test
             Assert.Null(game.Grid.Pawns[centralColumn, 0]);
             // Selon le code actuel , le pion doit atterrir en colonne 0, ligne 0
             Assert.NotNull(game.Grid.Pawns[0, 0]);
-            Assert.Equal(player.Color, game.Grid.Pawns[0, 0].Color);
+            Assert.Equal(player.Color, game.Grid.Pawns[0, 0]!.Color);
             // L'historique doit maintenant indiquer la colonne 0
             Assert.Equal(0, game.Moves[^1].YAxis);
         }

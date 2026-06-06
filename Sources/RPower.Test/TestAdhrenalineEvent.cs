@@ -1,7 +1,4 @@
 ﻿using RPower.Lib.Models;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace RPower.Test
 {
@@ -34,7 +31,7 @@ namespace RPower.Test
 
             // Assert
             // On vérifie que le sommet de la colonne n'a pas été écrasé ou modifié hors limite
-            Assert.Equal(player.Color, game.Grid.Pawns[targetColumn, Grid.ROWS - 1].Color);
+            Assert.Equal(player.Color, game.Grid.Pawns[targetColumn, Grid.ROWS - 1]!.Color);
         }
 
         [Fact]  
@@ -65,7 +62,7 @@ namespace RPower.Test
             // Assert
             // Le pion doit être placé sur la dernière ligne disponible
             Assert.NotNull(game.Grid.Pawns[targetColumn, Grid.ROWS - 1]);
-            Assert.Equal(player.Color, game.Grid.Pawns[targetColumn, Grid.ROWS - 1].Color);
+            Assert.Equal(player.Color, game.Grid.Pawns[targetColumn, Grid.ROWS - 1]!.Color);
         }
 
         [Theory]   // test avec des colonnes invalides
