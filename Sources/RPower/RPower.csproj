@@ -39,19 +39,17 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <None Remove="Resources\Raw\MusiqueDeFond1.mp3" />
 	  <None Remove="Resources\Raw\pawn.mp3" />
-	  <None Remove="Resources\Raw\victoire.mp3" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiAsset Include="Resources\Raw\MusiqueDeFond1.mp3">
+	  <MauiAsset Include="Resources\Raw\music.mp3">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </MauiAsset>
 	  <MauiAsset Include="Resources\Raw\pawn.mp3">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </MauiAsset>
-	  <MauiAsset Include="Resources\Raw\victoire.mp3">
+	  <MauiAsset Include="Resources\Raw\win.mp3">
 	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 	  </MauiAsset>
 	</ItemGroup>
@@ -92,6 +90,10 @@
 	  <MauiXaml Update="Views\ScorePage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Resources\AppIcon\" />
 	</ItemGroup>
 
 </Project>
